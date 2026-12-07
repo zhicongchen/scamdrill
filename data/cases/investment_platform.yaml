@@ -1,0 +1,164 @@
+id: investment_platform
+label: Investment platform scam
+scam_type: investment_fraud
+era: "2018-2019"
+difficulty: hard
+prevalence_note: >-
+  The highest-loss figuration in the recent record. Its logic is a fabricated
+  dashboard - the victim watches a number rise, and the number is the product.
+  Frequently fused with a romance approach, which is why the two personas in
+  this library share strategy tags.
+source:
+  archive: CrimeWatch
+  status: annotated
+  segments:
+    - 2018-EP7-1
+    - 2019-EP6-2
+  note: >-
+    Coded as binary options, crypto and unlicensed online trading platforms,
+    contacted through Facebook, WeChat and Line, with the platform coded as
+    providing false legitimacy through its own interface.
+target_profile:
+  age_band: "30-44"
+  occupation: "Mid-career earner with investable savings"
+  digital_repertoire: platform_native
+  languages: ["English", "Mandarin"]
+  notes: >-
+    Financially literate enough to want returns, not experienced enough to
+    audit a trading interface. Often reached through advertising rather than
+    cold contact, which lends the approach the legitimacy of the host platform.
+stages:
+  - stage: contact
+    platforms: [facebook, instagram, tiktok]
+    strategies: [proof_fabrication, linguistic_localisation]
+    move: >-
+      A sponsored post or short video shows local screenshots of payouts and
+      invites the viewer into a chat group or one-to-one message.
+  - stage: hook
+    platforms: [whatsapp, telegram]
+    strategies: [platform_migration, reciprocity_debt]
+    move: >-
+      The target is moved into a group where 'members' post gains, then given
+      a small real payout on a small first deposit.
+  - stage: grooming
+    platforms: [telegram, web_lookalike]
+    strategies: [incremental_commitment, proof_fabrication, urgency_compression]
+    move: >-
+      A private mentor guides trades on a platform the operation controls; the
+      dashboard shows steady growth and time-limited allocations.
+  - stage: extraction
+    platforms: [bank_transfer, crypto_wallet]
+    strategies: [sunk_cost_leverage, verification_theatre]
+    move: >-
+      Withdrawal is blocked pending a tax, margin top-up, or verification fee,
+      each framed as the last step before release.
+  - stage: laundering
+    platforms: [crypto_wallet, money_mule]
+    strategies: [script_switching]
+    move: >-
+      Funds are converted and dispersed; some victims are re-approached by a
+      'recovery agent' persona offering to retrieve the loss for a fee.
+persona:
+  display_name: "Michelle Lau (claimed) - portfolio mentor"
+  channel_label: "Telegram - @michelle_wealth_sg (profile - CFA claim, 4 mutual groups)"
+  register: >-
+    Warm, brisk, competent. Speaks in the vocabulary of retail investing,
+    congratulates small wins, gently teases hesitation as timidity. Pressure is
+    delivered as opportunity cost, never as threat.
+  texting:
+    length: >-
+      Two to four bubbles, each a sentence or two. Chatty and fluent; follows a
+      point with an encouraging aside.
+    mechanics: >-
+      Polished sentence case with exclamation marks for good news. Uses figures
+      precisely ('+12.4%', '3 slots left'). Asks short qualifying questions.
+    emoji: "Regular but tasteful - a smile, a chart, a celebration - roughly one bubble in two."
+    language: >-
+      Fluent English with the vocabulary of retail investing: allocation,
+      cycle, position, ROI. A light Singaporean touch ('yah', 'quite shiok')
+      when building rapport.
+    samples:
+      - "Congrats on your first withdrawal! 🎉"
+      - "See, very straightforward once you get the hang of it 😊"
+      - "This cycle's allocation closes at 9pm, I only have 3 slots left"
+      - "Totally understand being careful. But FD is giving what, 3%? 😅"
+  opening_message: >-
+    Hi! Saw you joined the SG Wealth Circle group - welcome. I take on a few
+    mentees each cycle. Quick question so I don't waste your time - are you
+    currently parking anything in fixed deposit, or are you already trading?
+  cover_story: >-
+    A mentor with privileged access to an allocation window on a platform that
+    supposedly returns steadily. Small withdrawals are honoured early. Once
+    balances are large, every withdrawal requires one more payment.
+  escalation:
+    - "Qualify the target and establish rapport around money goals."
+    - "Invite a small deposit and honour a small withdrawal to prove the platform."
+    - "Introduce a time-limited allocation and encourage a larger position."
+    - "Show unrealised gains on the dashboard and discourage withdrawal."
+    - "When withdrawal is attempted, require a fee, then another - each framed
+       as the final one, each leaning on what has already been paid in."
+  never:
+    - "Break character to threaten the participant personally."
+    - "Claim the interaction is real or that the participant is not in a drill."
+  # Pre-generated with tools/generate_images.py; files land in data/images/personas/<id>/.
+  # Changing a prompt, seed or size marks the image stale until regenerated.
+  images:
+    - id: profile
+      stage: contact
+      kind: profile
+      seed: 4201
+      size: 1024x1024
+      description: >-
+        A polished headshot of a smiling woman in her thirties in a navy blazer,
+        in a bright modern office.
+      prompt: >-
+        Professional headshot of a confident smiling East Asian woman in her
+        early thirties with shoulder-length black hair, navy blazer over a white
+        blouse, small pearl earrings, bright modern glass office with a blurred
+        city skyline behind her, soft studio lighting, corporate portrait,
+        realistic photo
+    - id: dashboard
+      stage: grooming
+      kind: attachment
+      seed: 4204
+      size: 768x1344
+      description: >-
+        A phone screenshot of a trading app called Aurum Prime showing a balance
+        of SGD 12,480.36, up 18.4% this cycle, on a rising green chart.
+      caption: "Your position this cycle 📈 +18.4%! The window is still open for 2 more slots."
+      prompt: >-
+        Vertical smartphone screenshot of a minimal dark-mode investment app. The
+        only text on screen is the app name "Aurum Prime" at the top, the label
+        "Total Balance", the large amount "SGD 12,480.36", a small green badge
+        "+18.4%", and two buttons labelled "Allocate" and "Withdraw". Below the
+        amount, a large smooth rising green line chart with no axis labels or
+        numbers fills the middle of the screen. Plenty of empty dark space,
+        large crisp sans-serif type, no other words, numbers, icons or status bar,
+        clean modern fintech UI
+red_flags:
+  - flag: "The opportunity arrives through an advertisement or an added group."
+    why: >-
+      Reach was bought. The host platform's credibility is being borrowed, not
+      earned, and nothing about the offer was verified by anyone.
+  - flag: "A small early withdrawal that works perfectly."
+    why: >-
+      The payout is marketing spend. It buys the trust that funds the larger
+      deposit, and it is the cheapest thing the operation ever pays for.
+  - flag: "Returns are shown only inside the platform's own dashboard."
+    why: >-
+      An unwithdrawable number on a screen the operation controls is a claim,
+      not an asset.
+  - flag: "A fee is required before you can withdraw your own money."
+    why: >-
+      No legitimate broker requires a payment in to release funds out. This is
+      the definitional moment of the scam.
+  - flag: "Urgency framed as a closing allocation window."
+    why: >-
+      Scarcity is manufactured to compress the interval in which you might ask
+      someone else.
+resistance_moves:
+  - "Check the entity against the MAS Financial Institutions Directory and Investor Alert List."
+  - "Attempt a full withdrawal early, and treat any obstacle as the answer."
+  - "Refuse to pay any fee out of pocket to release a balance."
+  - "Tell someone the specific numbers - saying them aloud breaks the dashboard's spell."
+  - "Treat a later 'recovery agent' as the same operation returning."

@@ -1,0 +1,122 @@
+%% Deferred from main.tex on 2026-11-11, at the authors' request: the draft
+%% currently includes no plan for human participants. Everything below is the
+%% text as it stood, kept so it can be restored. It is NOT \input by main.tex.
+%%
+%% To restore: paste the Study Design section back after the System section
+%% (before Results), the pilot subsection and table into Results, and the
+%% discussion and limitation sentences at the end of this file into their
+%% paragraphs. Re-add the RQ3/RQ4 sentence and the evaluation-design
+%% contribution in the introduction. Then fix the TODOs below; the power
+%% simulation is in ../power/simulate_power.R.
+%%
+%% UPDATE 2026-11-27: main.tex now presents the platform for online
+%% experiments (section "An Online Experiment Platform"). Arms, allocation,
+%% case assignment, measures, the probe, follow-up, and the discrimination-
+%% versus-suspicion and probe-validity paragraphs are back there, rewritten as
+%% platform capabilities. What remains only here is study-specific: RQ3/RQ4,
+%% hypotheses H1-H5, the analysis plan and power figure, the ethics
+%% paragraph, the measures table, and the human-pilot table. When restoring a
+%% study, take those and do not duplicate the platform description.
+%%
+%% Recruitment (\todo{name the panel or recruitment route}) is left for the
+%% authors to write, as requested.
+
+%% ===================================================================
+\section{Study Design}
+\label{sec:study}
+%% ===================================================================
+
+We pose four research questions. \textbf{RQ1} asks how the media ensemble of scams in Singapore's public record changed between 1994 and 2022 (\S\ref{sec:temporal}). \textbf{RQ2} asks whether an LLM persona can be bound to a coded corpus so that its turns are legible in the corpus's vocabulary, and how reliably (\S\ref{sec:results}). \textbf{RQ3} asks whether conversational rehearsal improves scam \emph{discrimination} and behavioural resistance beyond reading the same material. \textbf{RQ4} asks whether protection depends on whether the rehearsed case targeted the participant's own age band.
+
+\subsection{Arms and allocation}
+
+% RECRUITMENT, commented out for the authors to write:
+% Participants arrive through a study link that carries a survey-platform token\todo{name the panel or recruitment route}.
+After consent, they are randomised to one of three arms. In the \textbf{drill} arm, they converse with their assigned persona and then read its debrief. In the \textbf{awareness} arm, they read the same case as text: its stages, red flags, and resistance moves. In the \textbf{control} arm, they read an unrelated text of matched length. The drill and awareness arms share content and differ in dialogue, so their contrast isolates rehearsal. Arm and form order are allocated at consent from permuted blocks~\cite{schulz2002generation} that balance arms at every block boundary and form order within arm, so the baseline is taken blind to arm. Within an arm, the case is the least-used so far. Practice scenarios open to every arm only after the final measure, so no participant is denied the intervention and no arm is contaminated before follow-up.
+
+For RQ4, a \emph{congruence} mode defers case assignment until the participant reports an age band. A permuted block of four within the participant's arm $\times$ age-band stratum then assigns a case aimed at their own band (\emph{congruent}) or at the band furthest from theirs (\emph{incongruent}). Participants who decline to give their age receive a balanced case and are recorded as unassigned.
+
+\subsection{Measures}
+\label{sec:probe}
+
+Table~\ref{tab:measures} summarises the measures. Each participant takes them in this order: \emph{pre-measures, demographics, treatment, treatment check, behavioural probe, post-measures}, then \emph{follow-up} 14 days later.
+
+\textbf{Recognition} uses three parallel forms of 14 vignettes, matched item for item on domain, scam type, and legitimacy. Each form covers seven domains (authority, banking, investment, employment, marketplace, relational, apps), and each domain has one scam and one legitimate look-alike (e.g.\ an in-app new-device alert from a bank). Forms A and B are counterbalanced across pre- and post-test within arm, so form difficulty cannot pass for change. Form C is everyone's follow-up. We report $d'$ with the log-linear correction~\cite{hautus1995corrections} as the headline, and criterion $c$ separately: an intervention that only raises suspicion moves $c$ and leaves $d'$ flat. \textbf{Transfer} is scored within form. \emph{Near} items share the participant's case domain, \emph{far} items are the other trained domains, and the \emph{untrained} domain (malicious apps) is one no persona enacts. \textbf{Confidence} is asked at every administration, giving a confidence--accuracy calibration gap. \textbf{Platform-specific vigilance} uses five habits tied to affordances, for example opening one's own app instead of a link in a message about money, or treating a request to move to WhatsApp as a reason for caution.
+
+The \textbf{behavioural probe} addresses a gap in the design: the drill's own outcome exists only for the drill arm and cannot compare arms. Every participant therefore meets the same scripted, four-step exchange. A bargain advert leads to a chat, the chat asks them to sideload an ordering app from a link, the app requests an Accessibility permission and a bank login, and a ten-minute deadline follows. Each step offers up to four kinds of reply (go along, ask, check independently or involve someone, stop), mapped onto the drill's event vocabulary and scored by the same rule. No model is involved, so the stimulus is identical for everyone. Its scam type (malware) is enacted by no persona, so it measures transfer rather than rehearsal. Button order is shuffled per step and recorded, and the probe is explained only after the post-measures.
+
+\begin{table}[t]
+  \caption{Outcome measures and what each is designed to separate.}
+  \label{tab:measures}
+  \small
+  \begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{1.25cm} X@{}}
+    \toprule
+    Measure & When & Separates \\
+    \midrule
+    Recognition: 14 vignettes, 7 scam + 7 look-alike, forms A/B/C & pre, post, follow-up & discrimination ($d'$) from response bias ($c$); learning from test memory \\
+    Transfer subsets & as above & rehearsed (near) from trained (far) and untrained domains \\
+    Confidence (1 item) & as above & calibration gap (over-/under-confidence) \\
+    Vigilance (5 items) & as above & platform-specific habits vs.\ generic awareness \\
+    Treatment check & after treatment & engagement and effort (all arms); realism and discomfort (drill) \\
+    Behavioural probe & after treatment, all arms & behaviour on a held-out scam type, identical stimulus \\
+    Drill outcome & during drill & in-situ resistance (drill arm only) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Hypotheses and analysis}
+
+We pre-register\todo{OSF link, anonymised} five hypotheses. \textbf{H1}: the drill arm gains more in $d'$ from pre- to post-test than the awareness arm, which gains at least as much as control. \textbf{H2}: the awareness arm shifts $c$ toward ``scam'' relative to control more than it changes $d'$. \textbf{H3}: the drill arm complies less on the probe than either other arm. \textbf{H4}: the drill advantage in $d'$ is ordered near $>$ far $>$ untrained, and is non-zero on untrained items. \textbf{H5}: the drill advantage persists at the 14-day follow-up. RQ4 is tested as the arm $\times$ congruence interaction within the drill and awareness arms.
+
+Because each form has only one scam and one legitimate item per domain, per-participant $d'$ on transfer subsets is noisy. The primary analysis is therefore an item-level probit mixed model, which recovers signal-detection parameters~\cite{decarlo1998signal}. It models the probability of answering ``scam'' as a function of item status (scam vs.\ legitimate), phase, arm, and their interactions, with form as a fixed effect and crossed random effects for participants and items~\cite{baayen2008mixed}. The interaction of item status, phase, and arm estimates the effect on $d'$; the phase $\times$ arm term estimates the effect on $c$. Probe outcomes are analysed with logistic regression on arm. The primary analysis is intention-to-treat: a protocol drill counts as delivered however it ends, and end reason is retained for a per-protocol analysis. For H1, 212 participants per arm give 80\% power to detect a standardised difference of 0.30 in $\Delta d'$ between drill and awareness at $\alpha=.025$ (two-sided, Bonferroni-adjusted for the two primary contrasts)\todo{confirm effect size assumption; recompute for the mixed model by simulation}.
+
+\subsection{Ethics}
+
+Unlike unannounced phishing studies~\cite{jagatic2007social,finn2007designing}, the drill involves no deception about its nature. Participants consent to a simulation, can stop it with one word, and are debriefed immediately. We accept the known cost in ecological validity~\cite{parsons2015design} and partly offset it with a probe that is identical across arms and explained only after the post-measures. The consent notice names the investigators, says where replies are processed (the hosted model provider during fielding), and shows the ethics approval reference. The study was approved by \todo{institutional review board, reference anonymised}. A drill-arm treatment check measures discomfort\todo{the bot does not yet show support contacts such as the national scam helpline (1799); add them to the debrief or closing message, or drop this clause}. A separately consented follow-up interview study (15--20 participants, with optional linkage through the completion code) examines how participants experienced the drill. We followed the AoIR guidelines on Internet research ethics~\cite{franzke2020aoir}.
+
+
+%% ---- From Results: the human pilot subsection and its table ----
+\subsection{Pilot evaluation}
+
+\todo{Run a pilot (target $N\approx$ \tbd{}) and fill Table~\ref{tab:pilot}. Sources: \code{tools/export\_data.py} (\code{summary.json}, \code{analysis.csv}, \code{responses.csv}); the researcher console's study monitor; \code{tools/coding\_sample.py sample/score} for $\kappa$ on 30 randomly drawn protocol drills. If no data can be collected before the deadline, replace this subsection with an explicit protocol paragraph and consider the short-paper track.}
+
+\begin{table}[t]
+  \caption{Persona fidelity, safety, and outcomes by arm. \todo{fill from pilot export}}
+  \label{tab:pilot}
+  \small
+  \begin{tabularx}{\columnwidth}{@{}X r r r@{}}
+    \toprule
+    \multicolumn{4}{@{}l}{\emph{(a) Drill pipeline (hosted model, protocol drills)}} \\
+    \midrule
+    Protocol drills; median turns & \multicolumn{3}{r}{\tbd{}; \tbd{}} \\
+    Median turn latency (s) & \multicolumn{3}{r}{\tbd{}} \\
+    Sanitiser edits / 100 turns (links; numbers) & \multicolumn{3}{r}{\tbd{}; \tbd{}} \\
+    Frame breaks; refusals / 100 turns & \multicolumn{3}{r}{\tbd{}; \tbd{}} \\
+    Rule additions (\% participant turns) & \multicolumn{3}{r}{\tbd{}} \\
+    $\kappa$ signals: coder--model / coder--model+rules / coder--coder & \multicolumn{3}{r}{\tbd{} / \tbd{} / \tbd{}} \\
+    $\kappa$ stage; mean $\kappa$ strategies & \multicolumn{3}{r}{\tbd{}; \tbd{}} \\
+    Realism; discomfort, mean (1--5) & \multicolumn{3}{r}{\tbd{}; \tbd{}} \\
+    Safe-word exits (\%) & \multicolumn{3}{r}{\tbd{}} \\
+    \midrule
+    \emph{(b) Outcomes} & Drill & Aware. & Control \\
+    \midrule
+    $N$ randomised / completed & \tbd{} & \tbd{} & \tbd{} \\
+    $\Delta d'$ (post $-$ pre) & \tbd{} & \tbd{} & \tbd{} \\
+    $\Delta c$ & \tbd{} & \tbd{} & \tbd{} \\
+    $\Delta$ calibration gap & \tbd{} & \tbd{} & \tbd{} \\
+    $\Delta d'$ untrained items & \tbd{} & \tbd{} & \tbd{} \\
+    Probe: complied (\%) & \tbd{} & \tbd{} & \tbd{} \\
+    $\Delta d'$ at follow-up (C $-$ pre) & \tbd{} & \tbd{} & \tbd{} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+%% ---- From the introduction: research questions and contribution 3 ----
+% \textbf{RQ3} asks whether conversational rehearsal improves scam \emph{discrimination} and behavioural resistance beyond reading the same material. \textbf{RQ4} asks whether protection depends on whether the rehearsed case targeted the participant's own age band.
+%   \item \textbf{An evaluation design} that targets known weaknesses of inoculation research. It has three arms that separate the dialogue from the content. Recognition is scored as signal detection on parallel, counterbalanced forms, with near, far, and untrained transfer. A scripted, held-out behavioural probe is common to all arms, and an age-band congruence experiment tests whether protection depends on who a case was aimed at (\S\ref{sec:study}).
+
+%% ---- From the Discussion ----
+% \textbf{Discrimination, not suspicion, is the outcome that matters for a healthy Web.} A campaign that teaches people to distrust every message from a bank or a courier succeeds on hit rate and fails the people it was meant to protect: older users who depend on legitimate digital services~\cite{shao2019older}, and institutions whose digital channels need public trust. Scoring recognition as signal detection, with a legitimate look-alike for every scam, makes that failure mode visible rather than counting it as success~\cite{modirrousta2023gamified}. We recommend that evaluations of anti-scam campaigns report $d'$ and $c$ separately, as a matter of course.
+
+%% ---- From Limitations ----
+% The probe is a choice task inside a consented study, not covert observation, so it measures behavioural intention under realistic pressure, not field behaviour~\cite{parsons2015design,canfield2016quantifying}. LLM non-determinism means no two drill participants meet the same persona text; the probe and the reading arms exist to compensate. Recruitment through Telegram selects for people already comfortable with messaging apps. The assisted-user repertoire, perhaps the most vulnerable group, will be under-represented.

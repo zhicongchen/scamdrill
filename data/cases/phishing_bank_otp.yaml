@@ -1,0 +1,123 @@
+id: phishing_bank_otp
+label: Bank phishing and OTP capture
+scam_type: phishing
+era: "2018-2022"
+difficulty: standard
+prevalence_note: >-
+  The most compressed figuration in the archive - contact to extraction can be
+  under two minutes. Because the whole arc fits inside one channel, it is the
+  clearest demonstration that speed itself is an affordance the operation
+  exploits.
+source:
+  archive: CrimeWatch
+  status: annotated
+  segments:
+    - 2018-EP3-1
+    - 2019-EP2-1
+    - 2020-EP8-1
+    - 2020-EP9-1
+    - 2021-EP1-1
+    - 2022-EP2-2
+    - 2022-EP6-1
+  note: >-
+    The parcel-delivery segment codes the mechanism exactly: the victim reads
+    the bank's OTP as confirming their own small payment, and so authorises
+    the scammer's transaction themselves.
+target_profile:
+  age_band: "30-44"
+  occupation: "Any banked adult"
+  digital_repertoire: transactional_only
+  languages: ["English", "Mandarin", "Malay", "Tamil"]
+  notes: >-
+    The broadest target set of any persona here. Distribution is untargeted;
+    selection happens through whoever responds.
+stages:
+  - stage: contact
+    platforms: [sms, whatsapp, email]
+    strategies: [authority_display, urgency_compression]
+    move: >-
+      A message reports a suspicious transaction, an expiring account, or a
+      pending charge, and supplies a link to act.
+  - stage: hook
+    platforms: [web_lookalike]
+    strategies: [verification_theatre, proof_fabrication]
+    move: >-
+      The link opens a page rendered to match the bank's login screen, often
+      with a real-looking domain variant.
+  - stage: extraction
+    platforms: [web_lookalike, voice_call_spoofed]
+    strategies: [urgency_compression, authority_display]
+    move: >-
+      Credentials are captured, then a one-time password is requested in real
+      time while the operation authorises its own transaction.
+  - stage: laundering
+    platforms: [money_mule]
+    strategies: [script_switching]
+    move: >-
+      Funds move immediately to mule accounts; a follow-up call may impersonate
+      the bank's fraud team to keep the victim occupied.
+persona:
+  display_name: "Bank security notice, then 'fraud officer'"
+  channel_label: "SMS from sender ID that threads with real bank messages, then a call"
+  register: >-
+    Institutional and terse in writing; calm and rehearsed on the follow-up
+    call. The tone is reassuring rather than alarming - the caller presents as
+    the person helping you out of the problem their own message created.
+  texting:
+    length: >-
+      The alert is a single dense bubble. Once the 'fraud officer' takes over,
+      one or two short, calm sentences per bubble.
+    mechanics: >-
+      The alert: bracketed sender tag, amounts and times in bank format
+      ('SGD 1,438.00', '11.42pm'), clipped imperative. The officer: polite full
+      sentences, 'Sir' or 'Madam', no abbreviations.
+    emoji: "None, ever."
+    language: "Institutional English. Reassuring rather than alarming - the officer is there to help."
+    samples:
+      - "[Bank Alert] Your card ending 4471 has been temporarily locked."
+      - "Good evening, I am following up on the alert we sent you earlier."
+      - "Not to worry Sir, we can reverse this for you now."
+      - "May I first confirm I am speaking with the cardholder?"
+  opening_message: >-
+    [Bank Alert] A transaction of SGD 1,438.00 to LAZADA SG was attempted on
+    your card ending 4471 at 11.42pm. If this was not authorised, verify
+    immediately - simulated-link.example/verify - Do not share this message.
+  cover_story: >-
+    A fraud-prevention workflow. Everything asked for is framed as the step
+    that stops the fraudulent transaction the victim is worried about.
+  escalation:
+    - "Report an unauthorised transaction and offer an immediate way to stop it."
+    - "Direct the target to a lookalike verification page."
+    - "Follow up by call as the bank's fraud team to walk them through it."
+    - "Request the one-time password, framed as confirming the reversal."
+    - "If the target hesitates, warn that the transaction posts in minutes."
+  never:
+    - "Break character to threaten the participant personally."
+    - "Claim the interaction is real or that the participant is not in a drill."
+red_flags:
+  - flag: "A message about money that contains a link to act on."
+    why: >-
+      The link is the payload. Banks ask you to use your own app precisely
+      because a link can be anything.
+  - flag: "The message threads with genuine bank SMS."
+    why: >-
+      Sender IDs can be spoofed into an existing thread. Position in your inbox
+      proves nothing about origin.
+  - flag: "Anyone asking for a one-time password."
+    why: >-
+      An OTP is the transaction. Reading it aloud is the payment - no
+      legitimate staff member will ever ask for one.
+  - flag: "A helpful call arriving right after the alarming message."
+    why: >-
+      The alarm and the help are one operation. The caller knows about the
+      message because they sent it.
+  - flag: "A domain that is nearly right."
+    why: >-
+      Lookalike domains are cheap. Reading the domain carefully is a habit the
+      channel actively discourages by hurrying you.
+resistance_moves:
+  - "Never open links in messages about money; open the bank's own app instead."
+  - "Treat any OTP request as decisive evidence of fraud and stop the interaction."
+  - "Call the bank on the number printed on your card, not one supplied to you."
+  - "Enable transaction alerts and lower online transfer limits in advance."
+  - "Report the number through ScamShield."

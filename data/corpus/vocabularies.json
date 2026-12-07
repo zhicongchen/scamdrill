@@ -1,0 +1,232 @@
+{
+  "typologies": [
+    {
+      "value": "Impersonation",
+      "count": 37
+    },
+    {
+      "value": "Others",
+      "count": 15
+    },
+    {
+      "value": "E-commerce",
+      "count": 10
+    },
+    {
+      "value": "Phishing",
+      "count": 10
+    },
+    {
+      "value": "Lottery/prize",
+      "count": 9
+    },
+    {
+      "value": "Romance/relationship",
+      "count": 9
+    },
+    {
+      "value": "Investment",
+      "count": 7
+    },
+    {
+      "value": "Job/labour",
+      "count": 7
+    },
+    {
+      "value": "Loan",
+      "count": 6
+    },
+    {
+      "value": "Kidnap",
+      "count": 4
+    }
+  ],
+  "channels": [
+    {
+      "value": "Telephone (voice)",
+      "count": 35
+    },
+    {
+      "value": "Website/portal",
+      "count": 27
+    },
+    {
+      "value": "Messaging app",
+      "count": 26
+    },
+    {
+      "value": "Face-to-face",
+      "count": 24
+    },
+    {
+      "value": "SMS",
+      "count": 17
+    },
+    {
+      "value": "Social media platform",
+      "count": 17
+    },
+    {
+      "value": "Email",
+      "count": 13
+    },
+    {
+      "value": "Telephone (video)",
+      "count": 3
+    },
+    {
+      "value": "Cryptocurrency/payment platform",
+      "count": 2
+    },
+    {
+      "value": "Postal/written",
+      "count": 2
+    },
+    {
+      "value": "Dating app",
+      "count": 2
+    }
+  ],
+  "platform_functions": [
+    {
+      "value": "Enables first contact",
+      "count": 69
+    },
+    {
+      "value": "Sustains deception relationship",
+      "count": 41
+    },
+    {
+      "value": "Enables mass targeting",
+      "count": 21
+    },
+    {
+      "value": "Provides false legitimacy (fake website/interface)",
+      "count": 20
+    },
+    {
+      "value": "Processes payment/transfer",
+      "count": 9
+    }
+  ],
+  "trust_relationships": [
+    {
+      "value": "Commercial trust (legitimate-seeming business)",
+      "count": 32
+    },
+    {
+      "value": "Institutional authority (government agency, bank, police)",
+      "count": 27
+    },
+    {
+      "value": "Interpersonal trust",
+      "count": 17
+    },
+    {
+      "value": "Personal network (identified individual relationship like friend, family, romantic)",
+      "count": 13
+    },
+    {
+      "value": "Not applicable",
+      "count": 7
+    },
+    {
+      "value": "Community belonging (Diffused group membership without a specific identified relationship like ethnic, religious, occupational)",
+      "count": 2
+    }
+  ],
+  "vulnerability_framings": [
+    {
+      "value": "Emotional/psychological (susceptibility explained through internal states like loneliness, fear, greed)",
+      "count": 62
+    },
+    {
+      "value": "Relational/social (susceptibility explained through existing trust in a specific person or community)",
+      "count": 25
+    },
+    {
+      "value": "Cognitive (susceptibility explained through lack of knowledge or critical thinking)",
+      "count": 24
+    },
+    {
+      "value": "Structural (susceptibility explained through conditions that would defeat reasonable verification like institutional mimicry, data exposure)",
+      "count": 4
+    },
+    {
+      "value": "Not explained / not shown",
+      "count": 1
+    }
+  ],
+  "responsibility_framings": [
+    {
+      "value": "Victim (insufficient vigilance, greed, loneliness)",
+      "count": 75
+    },
+    {
+      "value": "Perpetrator (individual criminal agency)",
+      "count": 38
+    },
+    {
+      "value": "Unclear or multiple equally weighted",
+      "count": 1
+    },
+    {
+      "value": "Platform/technology (specific platform's design, policy, or inaction)",
+      "count": 1
+    }
+  ],
+  "platform_visibility": [
+    {
+      "value": "Platform named explicitly",
+      "count": 35
+    },
+    {
+      "value": "Described generically",
+      "count": 34
+    },
+    {
+      "value": "NA",
+      "count": 18
+    },
+    {
+      "value": "Treated as invisible background",
+      "count": 10
+    }
+  ],
+  "digital_constitutivity": [
+    {
+      "value": "No (the scam form is constitutively digital — it could not function via pre-digital channels)",
+      "count": 60
+    },
+    {
+      "value": "Yes (digital channels are incidental — the same scam could work by phone or post)",
+      "count": 14
+    },
+    {
+      "value": "Partially (digital platforms significantly amplified or transformed a pre-existing scam form)",
+      "count": 12
+    },
+    {
+      "value": "Yes (digital channels are incidental — the same scam could work by non-digital channels)",
+      "count": 10
+    },
+    {
+      "value": "Yes (digital channels are incidental — the scam primarily works via non-digital channels)",
+      "count": 1
+    }
+  ],
+  "criminal_justice_resolution": [
+    {
+      "value": "Not shown",
+      "count": 61
+    },
+    {
+      "value": "Resolved (arrest/conviction depicted)",
+      "count": 30
+    },
+    {
+      "value": "Unresolved",
+      "count": 7
+    }
+  ]
+}

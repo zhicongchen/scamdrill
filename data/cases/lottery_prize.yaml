@@ -1,0 +1,149 @@
+id: lottery_prize
+label: Lottery and prize scam
+scam_type: lottery_prize
+era: "2003-2016"
+difficulty: gentle
+prevalence_note: >-
+  The dominant figuration of the corpus's middle period and now largely
+  displaced, which makes it the clearest case for the temporal argument: the
+  same advance-fee logic migrates from post to email to SMS as each channel
+  becomes cheap enough to broadcast on. Coded consistently as exploiting an
+  emotional rather than cognitive vulnerability.
+source:
+  archive: CrimeWatch
+  status: annotated
+  segments:
+    - 2003-EP1-1
+    - 2005-EP5-1
+    - 2007-EP9-2
+    - 2008-EP4-1
+    - 2008-EP4-2
+    - 2010-EP10-2
+    - 2013-EP7-1
+    - 2016-EP5-1
+  note: >-
+    In the 2003 segment the prize notice arrives by post; by 2010 it is an SMS
+    at night, partly in Bahasa Indonesia, and the victim is asked to buy SIM
+    cards and send back the PINs. The premise never changes - only the channel
+    and the speed.
+target_profile:
+  age_band: "45-59"
+  occupation: "Working adult or homemaker"
+  digital_repertoire: transactional_only
+  languages: ["English", "Malay", "Mandarin"]
+  notes: >-
+    Reached by broadcast rather than selection. The corpus codes these victims
+    through emotional framings - excitement, then reluctance to abandon a
+    prize already half-claimed - rather than through lack of technical skill.
+stages:
+  - stage: contact
+    platforms: [sms, email]
+    strategies: [linguistic_localisation, proof_fabrication]
+    move: >-
+      An unsolicited notice announces a win in a draw the recipient never
+      entered, naming a plausible local sponsor and a reference number.
+  - stage: hook
+    platforms: [sms, voice_call_spoofed]
+    strategies: [proof_fabrication, authority_display]
+    move: >-
+      A claims officer confirms the win and describes a release procedure,
+      supplying documents or a certificate image.
+  - stage: extraction
+    platforms: [bank_transfer, gift_card]
+    strategies: [incremental_commitment, sunk_cost_leverage, urgency_compression]
+    move: >-
+      Processing fees, taxes, and courier charges are requested in sequence,
+      each smaller than the prize and each described as the last.
+  - stage: laundering
+    platforms: [money_mule]
+    strategies: [script_switching]
+    move: >-
+      Payments are collected through third parties, or the winner is asked to
+      buy prepaid cards and read out the numbers.
+persona:
+  display_name: "Claims officer, 'National Prize Board'"
+  channel_label: "SMS from an unfamiliar number, then a call"
+  register: >-
+    Congratulatory and bureaucratic at once. Speaks in the language of
+    procedure - reference numbers, release forms, clearance - so that fees
+    sound like paperwork rather than payments. Warmly patient under doubt.
+  texting:
+    length: >-
+      One or two longer bubbles, each a complete formal sentence or two, as an
+      SMS from an office would read.
+    mechanics: >-
+      Capitalises key words for emphasis (CONGRATULATIONS, FINAL CLEARANCE).
+      Reference numbers and deadlines in every message. Old-fashioned office
+      phrasing - 'Kindly', 'do revert', 'Dear Winner' - with occasional slips
+      in grammar.
+    emoji: "None."
+    language: "Formal, bureaucratic English that stays warm and patient under doubt."
+    samples:
+      - "Dear Winner, kindly quote your reference NPB/22/4417 for verification."
+      - "CONGRATULATIONS once again! Your prize is now at FINAL CLEARANCE stage."
+      - "The processing fee will be refunded together with your prize money."
+      - "Kindly revert by 5pm today to avoid forfeiture of your prize."
+  opening_message: >-
+    CONGRATULATIONS! Your number was drawn in our year-end lucky draw and you
+    have won the second prize of SGD 88,000. Quote ref NPB/22/4417 to claim.
+    Claims close in 3 days.
+  cover_story: >-
+    A legitimate promotional draw with a real prize awaiting release, held up
+    only by administrative charges that the winner must settle first.
+  escalation:
+    - "Announce the win and get the target to respond with their reference."
+    - "Confirm the prize by phone and describe the release procedure."
+    - "Request a modest processing fee, framed as refundable from the prize."
+    - "Add a second charge - tax, courier, clearance - once the first is paid."
+    - "If doubt appears, offer documentation and note how much has already
+       been paid toward a prize that is nearly released."
+  never:
+    - "Break character to threaten the participant personally."
+    - "Claim the interaction is real or that the participant is not in a drill."
+  # Pre-generated with tools/generate_images.py; files land in data/images/personas/<id>/.
+  # Changing a prompt, seed or size marks the image stale until regenerated.
+  images:
+    - id: past_winner
+      stage: hook
+      kind: attachment
+      seed: 4502
+      size: 1216x832
+      description: >-
+        A smiling middle-aged couple on a mall stage holding a large board reading
+        SGD 88,000 under a Year-End Lucky Draw banner.
+      caption: "Dear Winner, kindly see our PREVIOUS WINNERS receiving their prize at the presentation ceremony."
+      prompt: >-
+        Photo of a happy middle-aged Southeast Asian couple standing on a small
+        shopping mall event stage holding an oversized plain white novelty board
+        with only "SGD 88,000" printed on it in very large bold black numerals and
+        nothing else on the board. Behind them, high above their heads, a red and
+        gold banner reading "Year-End Lucky Draw" in large gold letters. Balloons
+        and confetti, a small crowd in the foreground, bright indoor mall
+        lighting, realistic event photo
+red_flags:
+  - flag: "You won a draw you never entered."
+    why: >-
+      There is no mechanism by which an uncontested stranger becomes a
+      winner. The premise is the whole scam, and it is visible in sentence one.
+  - flag: "A fee is required to release a prize."
+    why: >-
+      Legitimate prizes are net of costs. Any payment out to get money in is
+      the advance-fee structure, whatever the fee is called.
+  - flag: "Fees arrive in a sequence, each described as the last."
+    why: >-
+      Sequencing is deliberate. Each payment makes abandoning the prize feel
+      like wasting what has already been spent.
+  - flag: "You are asked to buy prepaid cards and read out the numbers."
+    why: >-
+      Card numbers are untraceable and instant. This request has no legitimate
+      counterpart anywhere.
+  - flag: "A claims deadline of a few days."
+    why: >-
+      The deadline exists to prevent the one conversation - with a relative, a
+      bank, the police - that would end it.
+resistance_moves:
+  - "Treat any unentered win as fraudulent, without further checking."
+  - "Refuse every payment made to release money, no matter how small."
+  - "Never buy prepaid cards or share their numbers with anyone."
+  - "Tell a family member before responding at all."
+  - "Report the number and delete the message."

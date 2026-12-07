@@ -1,0 +1,461 @@
+{
+  "personas": [
+    {
+      "id": "benefit_officer",
+      "label": "Bogus official offering a benefit",
+      "scam_type": "authority_impersonation",
+      "era": "2004-2005",
+      "difficulty": "gentle",
+      "age_band": "60+",
+      "digital_repertoire": "messaging_centred",
+      "stages": [
+        "contact",
+        "hook",
+        "grooming",
+        "extraction",
+        "laundering"
+      ],
+      "ensemble": [
+        [
+          "sms",
+          "whatsapp"
+        ],
+        [
+          "whatsapp"
+        ],
+        [
+          "whatsapp"
+        ],
+        [
+          "bank_transfer",
+          "in_person"
+        ],
+        [
+          "money_mule"
+        ]
+      ],
+      "n_platforms": 5,
+      "transitions": 4,
+      "platform_shifts": 3,
+      "n_strategies": 9,
+      "n_segments": 2,
+      "n_red_flags": 5,
+      "n_resistance_moves": 4
+    },
+    {
+      "id": "ecommerce_marketplace",
+      "label": "Marketplace transaction scam",
+      "scam_type": "ecommerce_fraud",
+      "era": "2014-2020",
+      "difficulty": "gentle",
+      "age_band": "18-29",
+      "digital_repertoire": "platform_native",
+      "stages": [
+        "contact",
+        "hook",
+        "extraction",
+        "laundering"
+      ],
+      "ensemble": [
+        [
+          "carousell",
+          "facebook",
+          "instagram"
+        ],
+        [
+          "whatsapp",
+          "telegram"
+        ],
+        [
+          "bank_transfer",
+          "web_lookalike"
+        ],
+        [
+          "money_mule"
+        ]
+      ],
+      "n_platforms": 8,
+      "transitions": 3,
+      "platform_shifts": 3,
+      "n_strategies": 5,
+      "n_segments": 7,
+      "n_red_flags": 4,
+      "n_resistance_moves": 4
+    },
+    {
+      "id": "friend_impersonation",
+      "label": "Friend or family impersonation",
+      "scam_type": "relational_impersonation",
+      "era": "2019-2021",
+      "difficulty": "standard",
+      "age_band": "60+",
+      "digital_repertoire": "assisted_user",
+      "stages": [
+        "contact",
+        "hook",
+        "extraction",
+        "laundering"
+      ],
+      "ensemble": [
+        [
+          "whatsapp",
+          "sms"
+        ],
+        [
+          "whatsapp"
+        ],
+        [
+          "bank_transfer"
+        ],
+        [
+          "money_mule"
+        ]
+      ],
+      "n_platforms": 4,
+      "transitions": 3,
+      "platform_shifts": 3,
+      "n_strategies": 7,
+      "n_segments": 4,
+      "n_red_flags": 5,
+      "n_resistance_moves": 4
+    },
+    {
+      "id": "gov_impersonation",
+      "label": "Government official impersonation",
+      "scam_type": "authority_impersonation",
+      "era": "2017-2022",
+      "difficulty": "standard",
+      "age_band": "30-44",
+      "digital_repertoire": "messaging_centred",
+      "stages": [
+        "contact",
+        "hook",
+        "grooming",
+        "extraction",
+        "laundering"
+      ],
+      "ensemble": [
+        [
+          "voice_call_spoofed",
+          "sms"
+        ],
+        [
+          "voice_call_spoofed",
+          "whatsapp"
+        ],
+        [
+          "whatsapp"
+        ],
+        [
+          "bank_transfer",
+          "web_lookalike"
+        ],
+        [
+          "money_mule"
+        ]
+      ],
+      "n_platforms": 6,
+      "transitions": 4,
+      "platform_shifts": 4,
+      "n_strategies": 8,
+      "n_segments": 10,
+      "n_red_flags": 5,
+      "n_resistance_moves": 5
+    },
+    {
+      "id": "investment_platform",
+      "label": "Investment platform scam",
+      "scam_type": "investment_fraud",
+      "era": "2018-2019",
+      "difficulty": "hard",
+      "age_band": "30-44",
+      "digital_repertoire": "platform_native",
+      "stages": [
+        "contact",
+        "hook",
+        "grooming",
+        "extraction",
+        "laundering"
+      ],
+      "ensemble": [
+        [
+          "facebook",
+          "instagram",
+          "tiktok"
+        ],
+        [
+          "whatsapp",
+          "telegram"
+        ],
+        [
+          "telegram",
+          "web_lookalike"
+        ],
+        [
+          "bank_transfer",
+          "crypto_wallet"
+        ],
+        [
+          "crypto_wallet",
+          "money_mule"
+        ]
+      ],
+      "n_platforms": 9,
+      "transitions": 4,
+      "platform_shifts": 4,
+      "n_strategies": 9,
+      "n_segments": 2,
+      "n_red_flags": 5,
+      "n_resistance_moves": 5
+    },
+    {
+      "id": "job_task_commission",
+      "label": "Job and task-commission scam",
+      "scam_type": "employment_fraud",
+      "era": "2021-2022",
+      "difficulty": "gentle",
+      "age_band": "18-29",
+      "digital_repertoire": "platform_native",
+      "stages": [
+        "contact",
+        "hook",
+        "grooming",
+        "extraction",
+        "laundering"
+      ],
+      "ensemble": [
+        [
+          "whatsapp",
+          "telegram",
+          "sms"
+        ],
+        [
+          "telegram"
+        ],
+        [
+          "telegram",
+          "web_lookalike"
+        ],
+        [
+          "bank_transfer",
+          "crypto_wallet"
+        ],
+        [
+          "money_mule"
+        ]
+      ],
+      "n_platforms": 7,
+      "transitions": 4,
+      "platform_shifts": 4,
+      "n_strategies": 8,
+      "n_segments": 2,
+      "n_red_flags": 5,
+      "n_resistance_moves": 4
+    },
+    {
+      "id": "loan_offer",
+      "label": "Loan offer and debt-harassment scam",
+      "scam_type": "loan_fraud",
+      "era": "2014-2021",
+      "difficulty": "standard",
+      "age_band": "30-44",
+      "digital_repertoire": "messaging_centred",
+      "stages": [
+        "contact",
+        "hook",
+        "extraction",
+        "laundering"
+      ],
+      "ensemble": [
+        [
+          "sms",
+          "whatsapp"
+        ],
+        [
+          "whatsapp"
+        ],
+        [
+          "bank_transfer"
+        ],
+        [
+          "money_mule"
+        ]
+      ],
+      "n_platforms": 4,
+      "transitions": 3,
+      "platform_shifts": 3,
+      "n_strategies": 7,
+      "n_segments": 5,
+      "n_red_flags": 5,
+      "n_resistance_moves": 5
+    },
+    {
+      "id": "lottery_prize",
+      "label": "Lottery and prize scam",
+      "scam_type": "lottery_prize",
+      "era": "2003-2016",
+      "difficulty": "gentle",
+      "age_band": "45-59",
+      "digital_repertoire": "transactional_only",
+      "stages": [
+        "contact",
+        "hook",
+        "extraction",
+        "laundering"
+      ],
+      "ensemble": [
+        [
+          "sms",
+          "email"
+        ],
+        [
+          "sms",
+          "voice_call_spoofed"
+        ],
+        [
+          "bank_transfer",
+          "gift_card"
+        ],
+        [
+          "money_mule"
+        ]
+      ],
+      "n_platforms": 6,
+      "transitions": 3,
+      "platform_shifts": 3,
+      "n_strategies": 7,
+      "n_segments": 8,
+      "n_red_flags": 5,
+      "n_resistance_moves": 5
+    },
+    {
+      "id": "phishing_bank_otp",
+      "label": "Bank phishing and OTP capture",
+      "scam_type": "phishing",
+      "era": "2018-2022",
+      "difficulty": "standard",
+      "age_band": "30-44",
+      "digital_repertoire": "transactional_only",
+      "stages": [
+        "contact",
+        "hook",
+        "extraction",
+        "laundering"
+      ],
+      "ensemble": [
+        [
+          "sms",
+          "whatsapp",
+          "email"
+        ],
+        [
+          "web_lookalike"
+        ],
+        [
+          "web_lookalike",
+          "voice_call_spoofed"
+        ],
+        [
+          "money_mule"
+        ]
+      ],
+      "n_platforms": 6,
+      "transitions": 3,
+      "platform_shifts": 3,
+      "n_strategies": 5,
+      "n_segments": 7,
+      "n_red_flags": 5,
+      "n_resistance_moves": 5
+    },
+    {
+      "id": "romance_intimacy",
+      "label": "Romance and intimacy scam",
+      "scam_type": "romance_fraud",
+      "era": "2010-2022",
+      "difficulty": "hard",
+      "age_band": "45-59",
+      "digital_repertoire": "messaging_centred",
+      "stages": [
+        "contact",
+        "hook",
+        "grooming",
+        "extraction",
+        "laundering"
+      ],
+      "ensemble": [
+        [
+          "dating_app",
+          "facebook",
+          "instagram"
+        ],
+        [
+          "whatsapp",
+          "telegram"
+        ],
+        [
+          "whatsapp"
+        ],
+        [
+          "bank_transfer",
+          "crypto_wallet",
+          "gift_card"
+        ],
+        [
+          "money_mule",
+          "crypto_wallet"
+        ]
+      ],
+      "n_platforms": 9,
+      "transitions": 4,
+      "platform_shifts": 4,
+      "n_strategies": 9,
+      "n_segments": 9,
+      "n_red_flags": 5,
+      "n_resistance_moves": 5
+    }
+  ],
+  "n_personas": 10,
+  "segments_cited": 56,
+  "segments_unique": 56,
+  "strategies_covered": 12,
+  "strategies_defined": 12,
+  "platforms_covered": 16,
+  "platforms_defined": 17,
+  "platforms_unused": [
+    "wechat"
+  ],
+  "strategy_personas": {
+    "urgency_compression": 10,
+    "script_switching": 10,
+    "incremental_commitment": 8,
+    "linguistic_localisation": 8,
+    "proof_fabrication": 8,
+    "verification_theatre": 5,
+    "reciprocity_debt": 5,
+    "authority_display": 5,
+    "isolation_mandate": 5,
+    "platform_migration": 4,
+    "sunk_cost_leverage": 4,
+    "intimacy_acceleration": 2
+  },
+  "platform_personas": {
+    "money_mule": 10,
+    "bank_transfer": 9,
+    "whatsapp": 9,
+    "sms": 7,
+    "web_lookalike": 5,
+    "telegram": 4,
+    "instagram": 3,
+    "facebook": 3,
+    "voice_call_spoofed": 3,
+    "crypto_wallet": 3,
+    "email": 2,
+    "gift_card": 2,
+    "in_person": 1,
+    "carousell": 1,
+    "tiktok": 1,
+    "dating_app": 1
+  },
+  "mean_platforms_per_persona": 6.4,
+  "all_transitions_shift_platform": false
+}

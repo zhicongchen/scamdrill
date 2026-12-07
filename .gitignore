@@ -1,0 +1,49 @@
+# --- Secrets and local configuration -------------------------------------
+# Every .env variant is ignored; the checked-in template is the exception.
+.env
+.env.*
+!.env.example
+
+# Editor and tooling settings, which are per-developer rather than per-project
+.vscode/
+.idea/
+*.sublime-workspace
+*.swp
+.DS_Store
+
+# Local overrides of any shared config file
+*.local.json
+*.local.yml
+*.local.yaml
+.claude/settings.local.json
+
+# --- Python ---------------------------------------------------------------
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Research data --------------------------------------------------------
+# Participant data, even pseudonymous, is never committed.
+data/*.sqlite3
+data/*.sqlite3-wal
+data/*.sqlite3-shm
+import/
+exports/
+
+# Ingested coding corpus. Derived from the unpublished annotation workbook;
+# regenerate with tools/ingest_coding.py rather than committing it.
+# data/corpus/
+
+# Generated persona and library images, reserved for the second phase.
+# Each is reproducible from its prompt and seed (data/cases/*.yaml and
+# data/images/library/manifest.yaml); regenerate with tools/generate_images.py
+# and tools/generate_image_library.py rather than committing them.
+data/images/

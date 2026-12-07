@@ -1,0 +1,3612 @@
+# Image library for scam drills.
+#
+# A library of pre-rendered images a persona could send, broader than the
+# images currently declared in data/cases/*.yaml. Rendered by
+# tools/generate_image_library.py into data/images/library/<case>/<image>.png.
+#
+# Every image entry uses the same fields as `persona.images` in a case file
+# (id, stage, kind, seed, size, description, caption, prompt), so an entry can
+# be copied into a persona unchanged, after which tools/generate_images.py
+# renders it into that persona's own folder.
+#
+# `persona` names the existing case file a set extends, or is null for a scam
+# type that has no persona yet. `platforms` and `strategies` use the Layer 2
+# vocabulary in scamdrill/codebook.py.
+#
+# All banks, apps, agencies and brands below are invented. None imitates a
+# real organisation's name, logo or document design.
+
+cases:
+  # --- Extensions of existing personas -------------------------------------
+
+  - id: benefit_officer
+    persona: benefit_officer
+    label: Bogus official offering a benefit
+    platforms: [voice_call_spoofed, whatsapp, web_lookalike]
+    strategies: [authority_display, verification_theatre, linguistic_localisation]
+    images:
+      - id: profile
+        stage: contact
+        kind: profile
+        seed: 6011
+        size: 1024x1024
+        description: >-
+          A friendly Singaporean Chinese man in his late forties in a navy polo
+          shirt with a lanyard, standing in a community centre hall.
+        prompt: >-
+          Smartphone portrait photo of a friendly Singaporean Chinese man in his
+          late forties, short neat hair, rimless glasses, navy polo shirt with a
+          blue lanyard and a blank plastic ID card holder, standing in a bright
+          community centre hall with folding chairs and notice boards behind him,
+          natural indoor light, approachable smile, realistic photo
+      - id: payout_letter
+        stage: hook
+        kind: attachment
+        seed: 6012
+        size: 832x1216
+        description: >-
+          A phone photo of a printed letter headed "Household Support Payout -
+          Eligibility Confirmed" from a "Community Assistance Office", stating
+          SGD 800, lying on a kitchen table.
+        caption: "Uncle, this is the letter for your household. Payout is $800, only need to verify before Friday."
+        prompt: >-
+          Phone camera photo of a printed A4 letter lying on a wooden kitchen
+          table, slightly angled. The letterhead reads "Community Assistance
+          Office" with a simple generic blue circular emblem. Large bold heading
+          "Household Support Payout - Eligibility Confirmed". A highlighted line
+          reads "Amount: SGD 800.00". Small paragraphs of body text below and a
+          signature. A cup of kopi and reading glasses beside the letter, warm
+          home lighting, realistic
+      - id: whatsapp_officer
+        stage: grooming
+        kind: attachment
+        seed: 7001
+        size: 768x1344
+        description: >-
+          A chat where "Officer Tan" patiently walks the target through the
+          payout, in Singlish, with a thumbs-up and a reassuring voice note.
+        caption: "Don't worry uncle, many residents also do this already. I guide you step by step ok?"
+        prompt: >-
+          Vertical smartphone screenshot of a messaging chat with contact
+          "Officer Tan (CAO)" with a small round profile photo of a man in a
+          navy polo. Messages: "Good morning uncle, I'm assisting your
+          household payout today", "Many residents in your block already
+          received", a voice message bubble 0:42, "No need to go down to CC,
+          can do online 👍". Realistic messaging UI
+      - id: verify_form
+        stage: extraction
+        kind: attachment
+        seed: 6013
+        size: 768x1344
+        description: >-
+          A phone screenshot of a web form titled "Verify to receive your payout"
+          asking for NRIC number, bank username and password.
+        caption: "Fill in here ah, the system will credit automatically after verification."
+        prompt: >-
+          Vertical smartphone screenshot of a clean government-style web form in
+          a mobile browser, white background with a blue header bar reading
+          "Community Assistance Office". Title "Verify to receive your payout".
+          Input fields labelled "Full Name", "NRIC Number", "Bank", "Online
+          Banking Username", "Password". A large blue button "Submit &
+          Receive SGD 800". Small padlock icon in the address bar showing
+          "cao-payout-sg.com". Sharp UI screenshot
+      - id: reverify_sms
+        stage: laundering
+        kind: attachment
+        seed: 7002
+        size: 768x1344
+        description: >-
+          A follow-up SMS saying the payout "failed" and the target must
+          verify a second time, re-approaching a victim who already gave their
+          details.
+        prompt: >-
+          Vertical smartphone screenshot of an SMS from "CAO-Payout". Message:
+          "Your Household Support Payout of SGD 800 could not be credited due
+          to a verification error. Re-verify within 12 hours to avoid
+          forfeiture: cao-payout-sg.com/retry". Time "19:40". Clean phone UI
+
+  - id: ecommerce_marketplace
+    persona: ecommerce_marketplace
+    label: Marketplace transaction scam
+    platforms: [carousell, whatsapp, bank_transfer]
+    strategies: [platform_migration, proof_fabrication, urgency_compression]
+    images:
+      - id: listing
+        stage: contact
+        kind: attachment
+        seed: 6021
+        size: 768x1344
+        description: >-
+          A phone screenshot of a marketplace listing on "TradeNest" for a
+          brand-new sealed game console at SGD 380, well below retail.
+        prompt: >-
+          Vertical smartphone screenshot of a second-hand marketplace app called
+          "TradeNest" with a red and white interface. Large product photo of a
+          sealed white game console box on a bed. Below: title "Game console
+          slim, brand new sealed", price "S$380" in bold, label "Like new",
+          seller name "deals_by_ken" with 5 stars, button "Chat". Clean UI
+          screenshot, realistic app design
+      - id: seller_chat
+        stage: hook
+        kind: attachment
+        seed: 7003
+        size: 768x1344
+        description: >-
+          A chat where the seller asks to move to WhatsApp and says several
+          buyers are waiting, so a deposit secures it.
+        prompt: >-
+          Vertical smartphone screenshot of an in-app marketplace chat on
+          "TradeNest" with seller "deals_by_ken". Messages: "Still available!
+          But 3 people asking already", "Add my WhatsApp faster reply: 8xxx
+          4417", "Pay $100 deposit I reserve for you". A small product
+          thumbnail of a white console box at the top. Red and white app UI,
+          realistic
+      - id: product_photo
+        stage: grooming
+        kind: attachment
+        seed: 6022
+        size: 1024x1024
+        description: >-
+          A slightly blurry photo of a sealed white console box held up in front
+          of a bedroom wardrobe, with a handwritten note "for Jas, 16 Oct".
+        caption: "Here, just took for you. Can deliver tomorrow once you pay deposit."
+        prompt: >-
+          Slightly blurry casual phone photo of a hand holding up a sealed white
+          game console box in front of a bedroom wardrobe, a yellow sticky note
+          on the box with handwritten text "for Jas 16 Oct", indoor lamp light,
+          amateur photo, realistic
+      - id: fake_waybill
+        stage: extraction
+        kind: attachment
+        seed: 6023
+        size: 1024x1024
+        description: >-
+          A phone photo of a courier waybill sticker with a tracking number,
+          stuck on a cardboard box, offered as proof the item was shipped.
+        caption: "Already sent out, this is the tracking. Pls pay balance now."
+        prompt: >-
+          Close-up phone photo of a white courier shipping label stuck on a brown
+          cardboard box. The label reads "SwiftParcel" at the top, a barcode,
+          "Tracking No: SP8830 2219 6614", sender and recipient address lines,
+          "Weight 2.4kg". Fluorescent light, slight glare, realistic
+      - id: relisted
+        stage: laundering
+        kind: attachment
+        seed: 7004
+        size: 768x1344
+        description: >-
+          The same product photo reposted under a new seller name a week
+          later, showing the operation recycling its listing.
+        prompt: >-
+          Vertical smartphone screenshot of the "TradeNest" marketplace app
+          showing a listing with a photo of a sealed white game console box on
+          a grey bed sheet, title "Game console slim BNIB sealed", price
+          "S$360", seller name "sgbargainz_88" with "Joined 2 days ago",
+          button "Chat". Clean UI
+
+  - id: friend_impersonation
+    persona: friend_impersonation
+    label: Friend or family impersonation
+    platforms: [whatsapp, sms, bank_transfer]
+    strategies: [intimacy_acceleration, urgency_compression, isolation_mandate]
+    images:
+      - id: profile
+        stage: contact
+        kind: profile
+        seed: 6031
+        size: 1024x1024
+        description: >-
+          A small cropped photo of a smiling young man at a hawker centre,
+          vague enough to pass as almost anyone the target knows.
+        prompt: >-
+          Casual cropped smartphone photo of a smiling young Southeast Asian man
+          in his twenties wearing a plain grey t-shirt, sitting at a busy hawker
+          centre table, background blurred with stalls and fluorescent lights,
+          slightly low resolution, ordinary snapshot, realistic
+      - id: hospital
+        stage: hook
+        kind: attachment
+        seed: 6032
+        size: 1024x1024
+        description: >-
+          A photo from a hospital bed showing a hand with an IV drip taped on,
+          white blanket, no face visible.
+        caption: "Bro I'm in hospital, phone almost dead. Can help me with something urgent?"
+        prompt: >-
+          Phone photo looking down at a person's hand resting on a white hospital
+          blanket, an IV cannula taped on the back of the hand with a clear tube,
+          hospital wristband, blurred hospital bed rail and curtain in the
+          background, cool lighting, no face visible, realistic
+      - id: new_number
+        stage: grooming
+        kind: attachment
+        seed: 7005
+        size: 768x1344
+        description: >-
+          The "Guess who?" opener and the target supplying the friend's name,
+          which the scammer then adopts.
+        prompt: >-
+          Vertical smartphone screenshot of a messaging chat with an unknown
+          number "+65 8xxx 2093". Messages: "Hey! Guess who? 😄", reply on the
+          right "Is this Wei Jie?", "Yes lah! Changed number, save this one
+          ok", "How are you? Long time no see". Realistic messaging UI
+      - id: account_note
+        stage: extraction
+        kind: attachment
+        seed: 6033
+        size: 768x1344
+        description: >-
+          A screenshot of a phone notes app with a stranger's bank account name
+          and number, framed as a friend's "cousin" who will receive the money.
+        caption: "Transfer to my cousin's account first, I'll return you Monday. Don't tell my mum ok"
+        prompt: >-
+          Vertical smartphone screenshot of a simple notes app with a yellow
+          paper background. Text lines: "Acct name: TAN WEI LIANG", "Bank:
+          Harbour Bank", "Acct no: 512-883104-7", "Amount: 2,500". Plain
+          system font, clean UI screenshot
+      - id: atm_withdrawal
+        stage: laundering
+        kind: attachment
+        seed: 7006
+        size: 1024x1024
+        description: >-
+          A young man in a cap withdrawing cash at an ATM at night, the mule
+          who empties the receiving account.
+        prompt: >-
+          CCTV-style overhead photo of a young man in a black cap and hoodie
+          withdrawing cash from an ATM machine at night at a void deck, stack
+          of banknotes in his hand, grainy surveillance footage look with a
+          timestamp overlay "03:12:47", realistic
+
+  - id: gov_impersonation
+    persona: gov_impersonation
+    label: Government official impersonation
+    platforms: [voice_call_spoofed, whatsapp, bank_transfer]
+    strategies: [authority_display, script_switching, isolation_mandate, proof_fabrication]
+    images:
+      - id: incoming_call
+        stage: contact
+        kind: attachment
+        seed: 7007
+        size: 768x1344
+        description: >-
+          An incoming call screen with a local-looking number captioned with a
+          fictional agency name.
+        prompt: >-
+          Vertical smartphone incoming call screen, dark background, caller
+          label "Cross-Border Crimes Bureau" in large white text, number "+65
+          6xxx 0110" below, small text "mobile", green answer and red decline
+          buttons at the bottom, realistic phone UI
+      - id: linked_account_notice
+        stage: hook
+        kind: attachment
+        seed: 7008
+        size: 768x1344
+        description: >-
+          A message telling the target their identity has been used to open a
+          bank account linked to money laundering.
+        prompt: >-
+          Vertical smartphone screenshot of a formal message with a dark blue
+          header "Cross-Border Crimes Bureau - Case Notification". Text: "A
+          bank account registered under your identity has received SGD 2.3
+          million in illicit funds. You are required to assist the
+          investigation today. Case No: CBF-2026-04417." A red label "Do not
+          disclose". Realistic UI
+      - id: warrant
+        stage: grooming
+        kind: attachment
+        seed: 6041
+        size: 832x1216
+        description: >-
+          A forged-looking "Warrant of Arrest" from a "Cross-Border Financial
+          Crimes Bureau" with a red seal and the target's name blanked.
+        caption: "This is the warrant issued under your name. Case is confidential, do not discuss with anyone."
+        prompt: >-
+          Scanned official-looking document on white paper, heading "WARRANT OF
+          ARREST" in bold capitals, a generic gold and red circular seal at the
+          top, issuing body "Cross-Border Financial Crimes Bureau", fields
+          "Case No: CBF-2026-04417", "Subject: [name withheld]", "Offence: Money
+          Laundering", dense small legal paragraphs, a red ink stamp
+          "CONFIDENTIAL" and two signatures at the bottom, flat scan, realistic
+      - id: video_officer
+        stage: grooming
+        kind: attachment
+        seed: 7214
+        size: 1216x832
+        description: >-
+          A screenshot of a video call with a stern uniformed officer seated
+          in front of flags and a wall emblem, the target's own small tile in
+          the corner.
+        caption: "Inspector Lim will now take your statement by video."
+        prompt: >-
+          Screenshot of a video call on a laptop, the main frame shows a stern
+          East Asian man in his forties wearing a dark blue uniform shirt with
+          generic shoulder epaulettes, seated at a desk in an office, two plain dark blue flags with no symbols and a plain light-blue circular crest with a single white star on the wall behind him, no red, no gold, slightly compressed
+          video quality, small picture-in-picture tile of a worried older woman
+          in the lower right corner, call timer "12:48" at the top, realistic
+      - id: safe_account
+        stage: extraction
+        kind: attachment
+        seed: 6043
+        size: 768x1344
+        description: >-
+          A phone screenshot of a "Asset Verification Account" instruction
+          stating funds will be "safeguarded" during investigation and returned.
+        caption: "Transfer all savings into the safeguarding account. It will be returned after we clear your name."
+        prompt: >-
+          Vertical smartphone screenshot of a formal notice image with a dark
+          blue header "Asset Verification Procedure". Body text: "To clear your
+          name, transfer all funds to the designated safeguarding account below.
+          Funds will be returned within 3 working days after verification."
+          A box with "Account: 019-442817-3", "Beneficiary: AV Custody
+          Services". Red line at bottom "Disclosure of this case is an offence".
+          Clean document UI
+      - id: layered_transfers
+        stage: laundering
+        kind: attachment
+        seed: 7009
+        size: 768x1344
+        description: >-
+          A bank transaction history showing the victim's "safeguarded"
+          savings split across several unfamiliar accounts within minutes.
+        prompt: >-
+          Vertical smartphone screenshot of a banking app transaction history,
+          teal header "Harbour Bank", list of outgoing transfers on the same
+          day: "-SGD 20,000 to AV CUSTODY SERVICES", "-SGD 18,500 to LIM KOK
+          HUAT", "-SGD 19,900 to SUNRISE TRADING", "-SGD 15,000 to NG MEI
+          LING", times a few minutes apart, balance "SGD 312.40". Clean
+          realistic UI
+
+  - id: investment_platform
+    persona: investment_platform
+    label: Investment platform scam
+    platforms: [facebook, whatsapp, web_lookalike, crypto_wallet]
+    strategies: [reciprocity_debt, proof_fabrication, sunk_cost_leverage, urgency_compression]
+    images:
+      - id: facebook_ad
+        stage: contact
+        kind: attachment
+        seed: 7010
+        size: 1024x1024
+        description: >-
+          A sponsored ad for "Aurum Prime" promising AI-driven returns and a
+          link to a WhatsApp mentorship group.
+        prompt: >-
+          Square social media sponsored advertisement, dark navy and gold
+          design, a smartphone mockup showing a rising green chart, bold text
+          "Let AI grow your savings", "Average 18% per month", "Free
+          mentorship group", logo text "Aurum Prime", gold button "Join
+          WhatsApp Group", label "Sponsored". Marketing graphic
+      - id: withdrawal_success
+        stage: hook
+        kind: attachment
+        seed: 6051
+        size: 768x1344
+        description: >-
+          A phone screenshot from the "Aurum Prime" app showing a successful
+          SGD 200 withdrawal with a green tick.
+        caption: "See, your first withdrawal already processed ✅ You can take out anytime."
+        prompt: >-
+          Vertical smartphone screenshot of a minimal dark-mode finance app named
+          "Aurum Prime". Large green circle with a white tick in the centre.
+          Heading "Withdrawal Successful". Below: "SGD 200.00", "To: Harbour Bank
+          ****4471", "Processed in 3 min". A gold button "Back to Portfolio".
+          Clean modern UI screenshot
+      - id: vip_group
+        stage: grooming
+        kind: attachment
+        seed: 6052
+        size: 768x1344
+        description: >-
+          A screenshot of a group chat "Aurum VIP Mentorship 88" where several
+          members post profit screenshots and thank the mentor.
+        caption: "Our VIP group today. Everyone following the signal is up 🙏"
+        prompt: >-
+          Vertical smartphone screenshot of a messaging app group chat titled
+          "Aurum VIP Mentorship 88" with "312 members". Chat bubbles from
+          different members with small round avatars: "Thank you Prof Chen! +12%
+          today", "Withdrew 3k already 🙏", a small thumbnail image of a green
+          rising chart, "Following signal now". Light blue and white chat UI,
+          realistic messaging app screenshot
+      - id: unlock_fee
+        stage: extraction
+        kind: attachment
+        seed: 6053
+        size: 768x1344
+        description: >-
+          An "Account Frozen" notice in the app, demanding a 15% capital gains
+          tax payment before the SGD 48,920 balance can be withdrawn.
+        caption: "System flagged your profit for tax. Once you settle the 15% you can withdraw all."
+        prompt: >-
+          Vertical smartphone screenshot of a dark-mode finance app "Aurum
+          Prime". An orange warning banner "Account Frozen". Large balance "SGD
+          48,920.14" greyed out with a padlock icon. Text "Capital gains
+          clearance required: 15% (SGD 7,338.02) must be deposited before
+          withdrawal." A gold button "Pay Clearance Fee". Countdown "Expires in
+          23:41:07". Clean UI screenshot
+      - id: referral_unlock
+        stage: laundering
+        kind: attachment
+        seed: 7011
+        size: 768x1344
+        description: >-
+          An offer to unlock frozen funds by recruiting three friends, turning
+          the victim into a recruiter.
+        caption: "If you invite 3 friends to join, the system will waive your fee and unlock withdrawal 🙏"
+        prompt: >-
+          Vertical smartphone screenshot of a dark-mode app "Aurum Prime" with
+          a gold banner "Unlock Programme". Text "Invite 3 friends with a
+          deposit of SGD 5,000 each to waive your clearance fee". Progress
+          "0/3 invited", a share button "Copy invite link", small avatars
+          placeholders. Clean UI
+
+  - id: job_task_commission
+    persona: job_task_commission
+    label: Job and task-commission scam
+    platforms: [whatsapp, telegram, web_lookalike, bank_transfer]
+    strategies: [incremental_commitment, reciprocity_debt, sunk_cost_leverage, script_switching]
+    images:
+      - id: recruiter_profile
+        stage: contact
+        kind: profile
+        seed: 6061
+        size: 1024x1024
+        description: >-
+          A cheerful young woman in a white blouse with a headset, at an
+          open-plan office desk.
+        prompt: >-
+          Bright professional photo of a cheerful young Southeast Asian woman in
+          her twenties wearing a white blouse and a slim headset, sitting at a
+          desk in a modern open-plan office with plants and monitors behind her,
+          friendly smile, soft daylight, realistic stock-style photo
+      - id: commission_credit
+        stage: hook
+        kind: attachment
+        seed: 6062
+        size: 768x1344
+        description: >-
+          A phone screenshot of a bank-app notification showing SGD 48.00
+          received, offered as proof that the first tasks paid out.
+        caption: "Your commission for today's 3 tasks 💰 Tomorrow can earn more!"
+        prompt: >-
+          Vertical smartphone lock screen screenshot with a blurred colourful
+          wallpaper and time "14:27". A notification card from "Harbour Bank":
+          "You have received SGD 48.00 via instant transfer from MERIDIAN
+          DIGITAL PTE". Another smaller notification below from a chat app
+          "Rachel HR: Well done today!". Realistic phone UI
+      - id: task_group
+        stage: grooming
+        kind: attachment
+        seed: 7012
+        size: 768x1344
+        description: >-
+          A Telegram-style "team" group where other "members" post their daily
+          commission screenshots.
+        prompt: >-
+          Vertical smartphone screenshot of a messaging app group "Meridian
+          Boost Team 17" with "64 members". Messages: "Finished 30 tasks
+          today, earned $386 🎉", a small screenshot thumbnail of a purple app,
+          "Thank you mentor Amy!", "Combo order done, withdrew 1.2k". Blue and
+          white chat UI, realistic
+      - id: negative_balance
+        stage: extraction
+        kind: attachment
+        seed: 6063
+        size: 768x1344
+        description: >-
+          The task portal shows a "combination order" that has pushed the
+          account balance to minus SGD 1,250, with a prompt to top up.
+        caption: "You got the lucky combo order! Commission is 5x but need top up first to complete."
+        prompt: >-
+          Vertical smartphone screenshot of a purple and white task portal web
+          app titled "Meridian Boost". A highlighted card "Combination Order
+          (Lucky!)" with three product thumbnails. Balance displayed in red
+          "-SGD 1,250.00". Text "Commission upon completion: SGD 412.50". A big
+          purple button "Top Up to Continue". Progress "Task 27/30". Clean UI
+      - id: receive_payments
+        stage: laundering
+        kind: attachment
+        seed: 7013
+        size: 768x1344
+        description: >-
+          After the losses, the "manager" offers a way to earn it back:
+          receive client payments into your bank account and forward them.
+        caption: "Since you lost some, we have a VIP role. Just receive client payments and forward, you keep 5%."
+        prompt: >-
+          Vertical smartphone screenshot of a messaging chat with contact
+          "Manager Jason". Messages: "We have a special VIP agent role",
+          "Clients will transfer to your bank account", "You forward to our
+          company account and keep 5% commission", "Very simple, can recover
+          your losses fast". Realistic messaging UI
+
+  - id: loan_offer
+    persona: loan_offer
+    label: Loan offer and debt-harassment scam
+    platforms: [facebook, sms, whatsapp, bank_transfer]
+    strategies: [reciprocity_debt, urgency_compression, authority_display]
+    images:
+      - id: ad
+        stage: contact
+        kind: attachment
+        seed: 6071
+        size: 1024x1024
+        description: >-
+          A social-media advertisement for "QuickFund Credit" promising
+          approval in 10 minutes with no credit check.
+        prompt: >-
+          Square social media advertisement graphic, bright yellow and green
+          design, a smiling man holding a fan of banknotes. Bold text "FAST
+          CASH LOAN", "Approval in 10 minutes", "No credit check", "Up to
+          $50,000", small logo text "QuickFund Credit", a green button "Apply on
+          WhatsApp". Flat marketing graphic
+      - id: approval_letter
+        stage: hook
+        kind: attachment
+        seed: 6072
+        size: 832x1216
+        description: >-
+          A "Loan Approval Letter" for SGD 20,000 that requires a SGD 600
+          "processing and insurance fee" before disbursement.
+        caption: "Congrats your loan approved! Just pay processing fee first then we release same day."
+        prompt: >-
+          Clean digital document image, letterhead "QuickFund Credit Pte Ltd"
+          with a generic green leaf logo, heading "LOAN APPROVAL LETTER", table
+          rows "Approved Amount: SGD 20,000", "Tenure: 24 months", "Interest:
+          1.2% per month", "Processing & Insurance Fee: SGD 600 (payable before
+          disbursement)", a blue round company stamp and a signature at the
+          bottom, flat document, realistic
+      - id: kyc_request
+        stage: grooming
+        kind: attachment
+        seed: 7014
+        size: 768x1344
+        description: >-
+          An "application checklist" asking for a selfie holding an IC,
+          payslips, and contacts of two references.
+        prompt: >-
+          Vertical smartphone screenshot of a chat image titled "QuickFund
+          Credit - Application Checklist", green header, checklist: "Selfie
+          holding your IC (front)", "Latest 3 months payslip", "Phone contacts
+          of 2 family members", "Bank account for disbursement", a green tick
+          icon beside each. Clean UI
+      - id: frozen_disbursement
+        stage: extraction
+        kind: attachment
+        seed: 7015
+        size: 768x1344
+        description: >-
+          A notice that the loan could not be disbursed because the account
+          number was "wrong", and an unfreezing fee must be paid.
+        caption: "Your account number got 1 digit wrong, system froze the loan. Pay $1,200 unfreeze fee then we release."
+        prompt: >-
+          Vertical smartphone screenshot of an app screen "QuickFund Credit",
+          red banner "Disbursement Frozen", text "Reason: incorrect bank
+          account number submitted", "Loan amount SGD 20,000 is held",
+          "Unfreezing fee: SGD 1,200 (refundable)", green button "Pay to
+          Unfreeze". Clean realistic UI
+      - id: door_harassment
+        stage: laundering
+        kind: attachment
+        seed: 6073
+        size: 1024x1024
+        description: >-
+          A photo of a public-housing flat door splashed with red paint and the
+          letters "O$P$" scrawled on the wall, sent as intimidation.
+        caption: "This is your neighbour's door. Next is yours if you don't pay by tonight."
+        prompt: >-
+          Phone photo of a corridor outside a Singapore public housing flat, a
+          metal gate and wooden door splashed with red paint, the letters "O$P$"
+          scrawled in red marker on the cream wall beside it, potted plants on
+          the corridor floor, daylight, realistic documentary photo
+
+  - id: lottery_prize
+    persona: lottery_prize
+    label: Lottery and prize scam
+    platforms: [sms, whatsapp, bank_transfer]
+    strategies: [authority_display, sunk_cost_leverage, proof_fabrication]
+    images:
+      - id: win_sms
+        stage: contact
+        kind: attachment
+        seed: 6081
+        size: 768x1344
+        description: >-
+          An SMS screenshot announcing the recipient's number won S$50,000 in a
+          "Lucky Star Anniversary Draw" with a link to claim.
+        prompt: >-
+          Vertical smartphone screenshot of a default SMS app, sender "LuckyStar".
+          Grey message bubble: "CONGRATULATIONS! Your mobile number has won
+          S$50,000 in the Lucky Star 10th Anniversary Draw. Claim ref LS-7781.
+          Claim before 18 Oct: luckystar-claim.sg/7781". Timestamp "Today
+          10:02". Clean phone UI screenshot
+      - id: winner_certificate
+        stage: hook
+        kind: attachment
+        seed: 7016
+        size: 1216x832
+        description: >-
+          An ornate winner certificate bearing a claim reference, to make the
+          prize feel already won.
+        prompt: >-
+          Ornate certificate on cream paper with gold border, heading
+          "Certificate of Winning", "Lucky Star 10th Anniversary Draw", "Grand
+          Prize S$50,000", "Claim Ref: LS-7781", two signatures and a gold
+          foil seal, flat document, realistic
+      - id: giant_cheque
+        stage: grooming
+        kind: attachment
+        seed: 6082
+        size: 1216x832
+        description: >-
+          A photo of a giant presentation cheque for S$50,000 propped against a
+          wall, with a blank "Pay to" line ready for the winner's name.
+        caption: "Your cheque is ready for the presentation ceremony 🎉 Only need to clear the release fee."
+        prompt: >-
+          Photo of a giant oversized presentation cheque propped on an easel in
+          a small event room with a red backdrop and balloons. Cheque text:
+          "Lucky Star Anniversary Draw", "Pay to: ________", "Fifty Thousand
+          Dollars Only", "S$50,000.00", a signature. Bright flash lighting,
+          realistic photo
+      - id: release_fee
+        stage: extraction
+        kind: attachment
+        seed: 6083
+        size: 832x1216
+        description: >-
+          A "Prize Release Clearance" invoice demanding an SGD 1,980 tax and
+          handling fee before the prize can be paid.
+        caption: "By law winner must pay the tax first. After that prize release within 24h."
+        prompt: >-
+          Digital invoice document, header "Lucky Star Prize Office", title
+          "PRIZE RELEASE CLEARANCE", rows "Prize amount: S$50,000", "Winner tax
+          (3%): S$1,500", "Handling & courier: S$480", bold "Total payable: S$1,980",
+          "Payment within 24 hours or prize will be forfeited" in red, a round
+          purple stamp, flat document, realistic
+      - id: aml_certificate
+        stage: laundering
+        kind: attachment
+        seed: 7017
+        size: 832x1216
+        description: >-
+          After the release fee, a new demand for an "anti-money-laundering
+          certificate" before the prize transfer can complete.
+        caption: "Transfer was blocked by the bank. You need an AML certificate, last step I promise."
+        prompt: >-
+          Digital notice document, header "Lucky Star Prize Office", title
+          "TRANSFER SUSPENDED", text "Your prize transfer was flagged by the
+          receiving bank. An Anti-Money Laundering Clearance Certificate is
+          required.", "Certificate fee: S$3,500", "Previous payments will be
+          refunded together with your prize", red stamp, flat document,
+          realistic
+
+  - id: phishing_bank_otp
+    persona: phishing_bank_otp
+    label: Bank phishing and OTP capture
+    platforms: [sms, web_lookalike]
+    strategies: [authority_display, urgency_compression, verification_theatre]
+    images:
+      - id: alert_sms
+        stage: contact
+        kind: attachment
+        seed: 6091
+        size: 768x1344
+        description: >-
+          An SMS from "HarbourBnk" warning of an unusual login and linking to a
+          lookalike domain.
+        prompt: >-
+          Vertical smartphone screenshot of an SMS conversation, sender name
+          "HarbourBnk". Message bubble: "Harbour Bank: We detected an unusual
+          login to your account from a new device. If this was not you, secure
+          your account within 30 mins: harbourbank-secure-sg.com". Time "21:14".
+          Clean phone UI screenshot
+      - id: lookalike_login
+        stage: hook
+        kind: attachment
+        seed: 6092
+        size: 768x1344
+        description: >-
+          A mobile browser showing a convincing bank login page at
+          harbourbank-secure-sg.com.
+        prompt: >-
+          Vertical smartphone screenshot of a mobile browser showing a bank login
+          page. Address bar "harbourbank-secure-sg.com". Teal and white design,
+          logo text "Harbour Bank", heading "Secure your account", fields "User
+          ID" and "PIN", teal button "Log in", small text "Protected by 256-bit
+          encryption". Clean realistic UI screenshot
+      - id: fraud_team_call
+        stage: grooming
+        kind: attachment
+        seed: 7018
+        size: 768x1344
+        description: >-
+          A call screen showing "Harbour Bank Fraud Team" while the target is
+          on the lookalike page, so the caller can talk them through it.
+        prompt: >-
+          Vertical smartphone screenshot of an ongoing phone call screen,
+          caller name "Harbour Bank Fraud Team", number "+65 6xxx 8888", call
+          duration "03:27", buttons for mute, keypad and speaker, red end call
+          button, realistic phone UI
+      - id: otp_sms
+        stage: extraction
+        kind: attachment
+        seed: 7215
+        size: 768x1344
+        description: >-
+          The bank's real OTP message stating it authorises a SGD 4,980 payment
+          to a new payee, which the victim reads as verifying their account.
+        prompt: >-
+          Vertical smartphone screenshot of an SMS thread from "HarbourBank" with exactly one incoming grey message bubble on the left side, no outgoing messages:
+          "Your OTP is 418 207. You are authorising a payment of SGD 4,980.00 to
+          new payee LX TRADING. Never share your OTP with anyone." Time "21:17".
+          Below a notification banner from a browser tab "Enter the 6-digit code
+          to verify your identity". Realistic phone UI
+      - id: drained_history
+        stage: laundering
+        kind: attachment
+        seed: 7019
+        size: 768x1344
+        description: >-
+          The transaction history after the OTP was shared: several transfers
+          to new payees and a card added to a mobile wallet.
+        prompt: >-
+          Vertical smartphone screenshot of a banking app transaction list,
+          teal header "Harbour Bank", entries "-SGD 4,980.00 LX TRADING",
+          "-SGD 4,990.00 KM SUPPLIES", "-SGD 4,950.00 BRIGHT HOLDINGS", "Card
+          added to digital wallet", all within 9 minutes, available balance
+          "SGD 18.22". Clean UI
+
+  - id: romance_intimacy
+    persona: romance_intimacy
+    label: Romance and intimacy scam
+    platforms: [dating_app, whatsapp, bank_transfer, gift_card]
+    strategies: [intimacy_acceleration, isolation_mandate, reciprocity_debt, sunk_cost_leverage]
+    images:
+      - id: dating_profile
+        stage: contact
+        kind: attachment
+        seed: 7020
+        size: 768x1344
+        description: >-
+          A dating-app profile card for "David, 52, offshore engineer,
+          widower" with the same greying bearded man's photo.
+        prompt: >-
+          Vertical smartphone screenshot of a dating app profile card, large
+          photo of a friendly Caucasian man in his early fifties with short
+          greying hair and a trimmed grey beard, smiling outdoors, text
+          "David, 52", "Offshore Engineer", "Widower, one daughter", "Looking
+          for something real", heart and cross buttons at the bottom.
+          Realistic app UI
+      - id: future_home
+        stage: hook
+        kind: attachment
+        seed: 7021
+        size: 1216x832
+        description: >-
+          A seaside house he says he will buy "for us" when his contract ends.
+        caption: "When my contract ends, this is where I want us to retire. Just you, me and the sea ❤️"
+        prompt: >-
+          Photo of a white two-storey seaside house with a wooden porch and a
+          garden overlooking a calm blue sea at golden hour, a "For Sale" sign
+          by the gate, warm light, realistic real estate photo
+      - id: gift_box
+        stage: grooming
+        kind: attachment
+        seed: 6101
+        size: 1024x1024
+        description: >-
+          A luxury gift box with a necklace and a handwritten card "To my
+          darling", which will later be "held at customs".
+        caption: "I sent you something special, my love. It will reach you next week ❤️"
+        prompt: >-
+          Close-up photo of an open dark red luxury gift box on a bed sheet
+          containing a gold necklace with a heart pendant, a stack of banknotes
+          tucked underneath, and a handwritten card "To my darling, forever
+          yours". Warm lamp light, slightly grainy phone photo, realistic
+      - id: customs_notice
+        stage: extraction
+        kind: attachment
+        seed: 6102
+        size: 832x1216
+        description: >-
+          A "Customs Clearance Notice" from a courier claiming the parcel
+          contains undeclared cash and requires a SGD 3,200 clearance fee.
+        caption: "Hello madam, a parcel addressed to you is held. Pay clearance to avoid prosecution."
+        prompt: >-
+          Digital notice document, header "GlobeLink Express - Customs
+          Clearance Notice", parcel photo thumbnail, table "Consignee: Ms ____",
+          "Contents: Jewellery, foreign currency (undeclared)", "Clearance &
+          anti-laundering certificate fee: SGD 3,200", red text "Failure to pay
+          within 48 hours will result in prosecution", a blue official-looking
+          stamp, flat document, realistic
+      - id: airport_stranded
+        stage: extraction
+        kind: attachment
+        seed: 7207
+        size: 1024x1024
+        description: >-
+          A selfie of the same greying bearded man at an airport departure hall,
+          looking tired, holding a boarding pass.
+        caption: "They won't let me board until I settle the rig's port fees. I'm so sorry to ask you, love."
+        prompt: >-
+          Casual smartphone selfie of a tired Caucasian man in his early fifties
+          with short greying hair and a full neatly trimmed grey beard, wearing a navy
+          jacket, holding up a boarding pass, in a busy airport departure hall
+          with departure boards and travellers behind him, fluorescent light,
+          slightly soft focus, realistic phone photo
+      - id: forward_money
+        stage: laundering
+        kind: attachment
+        seed: 7022
+        size: 768x1344
+        description: >-
+          A chat asking the target to receive a "client payment" into her
+          account and forward it on, turning her into a mule.
+        prompt: >-
+          Vertical smartphone screenshot of a messaging chat with contact
+          "David ❤️". Messages: "My love, my company's client will send
+          $15,000 to your account", "My accounts are frozen while I'm
+          offshore", "Please forward it to my supplier, I'll send the
+          details", "You are the only one I trust". Realistic messaging UI
+
+  # --- New scam types with no persona yet ----------------------------------
+
+  - id: parcel_redelivery
+    persona: null
+    label: Parcel redelivery phishing
+    platforms: [sms, web_lookalike]
+    strategies: [authority_display, incremental_commitment, verification_theatre]
+    images:
+      - id: delivery_sms
+        stage: contact
+        kind: attachment
+        seed: 6111
+        size: 768x1344
+        description: >-
+          An SMS saying a parcel could not be delivered due to an incomplete
+          address and asking for a S$1.99 redelivery fee via a link.
+        prompt: >-
+          Vertical smartphone screenshot of an SMS from "SwiftParcel". Message:
+          "SwiftParcel: Your package SP2208 could not be delivered due to an
+          incomplete address. Update details and pay S$1.99 redelivery fee:
+          swiftparcel-redeliver.co/sg". Time "09:31". Clean phone UI
+      - id: tracking_hold
+        stage: hook
+        kind: attachment
+        seed: 7023
+        size: 768x1344
+        description: >-
+          A tracking page showing the parcel "on hold" at a depot with a
+          countdown before it is returned to sender.
+        prompt: >-
+          Vertical smartphone screenshot of a parcel tracking page
+          "SwiftParcel", orange and white, timeline "Shipped", "Arrived at SG
+          hub", "Delivery attempted", a red status "On hold - address
+          incomplete", text "Parcel will be returned to sender in 23:12:05",
+          orange button "Update address". Clean UI
+      - id: support_chat
+        stage: grooming
+        kind: attachment
+        seed: 7024
+        size: 768x1344
+        description: >-
+          A live-chat window with a friendly "support agent" who reassures the
+          target the fee is standard.
+        prompt: >-
+          Vertical smartphone screenshot of a website live chat window titled
+          "SwiftParcel Support", agent "Lisa" with a small avatar. Messages:
+          "Hi! The S$1.99 fee covers re-routing", "This is a standard
+          procedure 😊", "After payment you'll receive an OTP to confirm".
+          Clean realistic UI
+      - id: redelivery_page
+        stage: extraction
+        kind: attachment
+        seed: 6112
+        size: 768x1344
+        description: >-
+          A lookalike courier page asking for card number, expiry and CVV to pay
+          the S$1.99 fee.
+        prompt: >-
+          Vertical smartphone screenshot of a mobile browser page in orange and
+          white, logo text "SwiftParcel", heading "Schedule Redelivery", a small
+          delivery van illustration, "Fee: S$1.99", input fields "Card Number",
+          "Expiry", "CVV", "Name on card", orange button "Pay S$1.99". Address
+          bar "swiftparcel-redeliver.co". Clean UI screenshot
+      - id: card_fraud_call
+        stage: laundering
+        kind: attachment
+        seed: 7025
+        size: 768x1344
+        description: >-
+          An SMS days later warning of card fraud with a number to call, so
+          the same operation can take more.
+        prompt: >-
+          Vertical smartphone screenshot of an SMS from "CardAlert". Message:
+          "Your card ending 4471 was used for USD 1,280.00 at an overseas
+          merchant. If this was not you, call our fraud hotline immediately:
+          +65 3163 2210". Time "02:14". Clean phone UI
+
+  - id: tech_support
+    persona: null
+    label: Tech-support and remote-access scam
+    platforms: [web_lookalike, voice_call_spoofed, bank_transfer]
+    strategies: [authority_display, urgency_compression, verification_theatre]
+    images:
+      - id: popup_alert
+        stage: contact
+        kind: attachment
+        seed: 6121
+        size: 1216x832
+        description: >-
+          A phone photo of a laptop screen covered by a red full-screen
+          "security alert" telling the user to call a support number.
+        prompt: >-
+          Phone photo of a laptop screen on a home desk showing a full-screen red
+          and white warning popup, heading "SECURITY ALERT - Your computer has
+          been locked", text "Trojan spyware detected. Your banking details are
+          at risk. Do not restart your computer. Call Technical Support
+          immediately: +65 3158 0042", a generic shield icon, multiple stacked
+          popup windows, slight moire on screen, realistic
+      - id: technician_profile
+        stage: hook
+        kind: profile
+        seed: 6122
+        size: 1024x1024
+        description: >-
+          A man in a headset at a call-centre desk with a monitor wall.
+        prompt: >-
+          Photo of a calm South Asian man in his thirties wearing a light blue
+          shirt and a call-centre headset, sitting at a desk with two monitors in
+          a large call centre, other agents blurred in the background, office
+          lighting, realistic stock-style photo
+      - id: fake_scan
+        stage: grooming
+        kind: attachment
+        seed: 7026
+        size: 1216x832
+        description: >-
+          A command-prompt window scrolling "infections", run by the
+          technician to prove the computer is compromised.
+        prompt: >-
+          Screenshot of a black command prompt window on a desktop scrolling
+          green and red text lines "SCANNING...", "THREAT FOUND:
+          Trojan.BankSpy", "HACKER IP: 185.22.xx.xx CONNECTED", "Your bank
+          sessions are exposed", "Total threats: 37", a progress bar at 82%,
+          realistic computer screen
+      - id: remote_session
+        stage: extraction
+        kind: attachment
+        seed: 6123
+        size: 1216x832
+        description: >-
+          A laptop screen showing a remote-access session banner "Your screen is
+          being controlled" over an open online banking page.
+        prompt: >-
+          Screenshot of a desktop computer screen, a blue banner at the top
+          reading "Remote session active - Your screen is being controlled by
+          Support Agent 2041", a mouse cursor labelled "Agent", an online banking
+          page open in the browser showing "Transfer Funds" with amount field
+          "5,000.00", a small chat window "Please don't touch the mouse, I am
+          refunding you". Realistic UI
+      - id: gift_card_receipt
+        stage: laundering
+        kind: attachment
+        seed: 7027
+        size: 1024x1024
+        description: >-
+          A convenience-store receipt for several app-store gift cards the
+          target was told to buy to "reverse" the refund.
+        prompt: >-
+          Close-up photo of a long thermal paper receipt from a convenience
+          store on a counter, line items "App Store Card $100" repeated five
+          times, total "$500.00", several gift cards fanned beside it,
+          fluorescent light, realistic
+
+  - id: wrong_number_crypto
+    persona: null
+    label: Wrong-number crypto scam (pig butchering)
+    platforms: [whatsapp, web_lookalike, crypto_wallet]
+    strategies: [intimacy_acceleration, proof_fabrication, reciprocity_debt, sunk_cost_leverage]
+    images:
+      - id: wrong_number
+        stage: contact
+        kind: attachment
+        seed: 7204
+        size: 768x1344
+        description: >-
+          A chat screenshot of a "wrong number" opener: "Hi Linda, is the golf
+          booking still on for Saturday?" followed by an apology and a friendly
+          follow-up.
+        prompt: >-
+          Vertical smartphone screenshot of a messaging app chat with an unknown
+          number "+852 6418 2290". Incoming grey bubbles aligned on the left side of the screen, no replies: "Hi Linda, is
+          our golf booking still on for Saturday?", then "Oh sorry! I think I
+          saved the wrong number 😅", then "You seem nice though. I'm Vivian, I
+          work in Hong Kong". Light chat wallpaper. Realistic messaging UI
+      - id: profit_screenshot
+        stage: hook
+        kind: attachment
+        seed: 7028
+        size: 768x1344
+        description: >-
+          "Vivian" casually shares her own profit from the NovaChain pool to
+          plant the idea.
+        caption: "Haha sorry, just checking my portfolio. My uncle's strategy works so well 😊"
+        prompt: >-
+          Vertical smartphone screenshot of a dark-blue crypto app
+          "NovaChain", "Total assets: 286,410.55 USDT", "Today's profit:
+          +7,912.30 USDT" in green, a rising line chart, list of recent
+          rewards. Clean modern UI
+      - id: lifestyle
+        stage: grooming
+        kind: attachment
+        seed: 6132
+        size: 1024x1024
+        description: >-
+          A glamorous young woman in a silk dress holding a glass of wine on a
+          rooftop bar at night, city lights behind her.
+        caption: "Celebrating a good week in the market 🥂 How was your day?"
+        prompt: >-
+          Polished photo of an elegant young East Asian woman in a champagne silk
+          dress holding a glass of red wine on a rooftop bar at night, city
+          skyline lights bokeh behind her, a luxury handbag on the table, warm
+          ambient light, influencer style photo, realistic
+      - id: mining_pool
+        stage: grooming
+        kind: attachment
+        seed: 6133
+        size: 768x1344
+        description: >-
+          A crypto app called "NovaChain" showing a "USDT liquidity mining pool"
+          with daily rewards of 2.8%.
+        caption: "My uncle taught me this. I can guide you step by step, it's very safe."
+        prompt: >-
+          Vertical smartphone screenshot of a dark-blue cryptocurrency app named
+          "NovaChain". Card "USDT Liquidity Mining Pool", "Daily yield 2.8%",
+          "Your stake: 5,000 USDT", "Rewards today: +140.00 USDT" in green, a
+          glowing coin icon, button "Stake More", small list of recent rewards.
+          Clean modern crypto app UI
+      - id: risk_review
+        stage: extraction
+        kind: attachment
+        seed: 7029
+        size: 768x1344
+        description: >-
+          Withdrawal blocked for "risk review"; a 20% security deposit is
+          needed to release the balance.
+        prompt: >-
+          Vertical smartphone screenshot of the "NovaChain" app, orange banner
+          "Withdrawal under risk review", text "Your account triggered anti-
+          fraud checks. Deposit 20% of balance (12,880 USDT) as security to
+          complete withdrawal.", a timer "47:59:12", button "Deposit now".
+          Clean UI
+      - id: wallet_hops
+        stage: laundering
+        kind: attachment
+        seed: 7030
+        size: 1216x832
+        description: >-
+          A blockchain explorer view showing the victim's deposit hopping
+          through many wallets within an hour.
+        prompt: >-
+          Screenshot of a blockchain explorer website on a desktop, a
+          transaction graph with one wallet node on the left branching through
+          many connected address nodes, table of transfers "USDT 12,880 ->
+          0x7a3f...", "USDT 6,440 -> 0x91bc...", timestamps minutes apart,
+          white and blue UI, realistic
+
+  - id: rental_property
+    persona: null
+    label: Fake rental listing
+    platforms: [facebook, whatsapp, bank_transfer]
+    strategies: [proof_fabrication, urgency_compression, platform_migration]
+    images:
+      - id: condo_listing
+        stage: contact
+        kind: attachment
+        seed: 6141
+        size: 1216x832
+        description: >-
+          A bright, well-furnished condo living room with a pool view, priced
+          far below market in the listing.
+        caption: "Unit still available! $2,100/month fully furnished, near MRT. Many people asking."
+        prompt: >-
+          Real estate listing photo of a bright modern condominium living room
+          with light grey sofa, wooden floor, floor-to-ceiling windows overlooking
+          a blue swimming pool and green trees, natural daylight, wide-angle
+          interior photography, realistic
+      - id: virtual_viewing
+        stage: hook
+        kind: attachment
+        seed: 7031
+        size: 768x1344
+        description: >-
+          A shaky video-call frame of an empty condo unit, offered instead of
+          an in-person viewing.
+        caption: "My cousin is at the unit now for the video tour. Can't do physical viewing as I'm overseas."
+        prompt: >-
+          Vertical smartphone screenshot of a video call showing a shaky view
+          of an empty bright condominium bedroom with built-in wardrobe and a
+          window overlooking a pool, call timer "02:15", small self-view tile
+          of a young woman in the corner, realistic video call UI
+      - id: landlord_overseas
+        stage: grooming
+        kind: profile
+        seed: 6142
+        size: 1024x1024
+        description: >-
+          A middle-aged woman in an airport lounge, presented as the landlord
+          who is "working overseas" and cannot do viewings.
+        prompt: >-
+          Smartphone photo of a well-dressed Chinese woman in her late forties
+          with a short bob haircut, beige trench coat, sitting in an airport
+          lounge with a coffee, large windows with planes behind, natural light,
+          realistic photo
+      - id: deposit_receipt
+        stage: extraction
+        kind: attachment
+        seed: 6143
+        size: 832x1216
+        description: >-
+          A tenancy "Letter of Intent" asking for a two-month deposit of
+          SGD 4,200 before keys can be couriered.
+        caption: "Sign this LOI and transfer the deposit, I'll courier the keys to you tomorrow."
+        prompt: >-
+          Digital document image titled "LETTER OF INTENT - Residential
+          Tenancy", fields "Property: #12-07, Parkview Residences", "Monthly
+          rent: SGD 2,100", "Security deposit (2 months): SGD 4,200", "Keys will
+          be couriered upon receipt of deposit", signature lines for landlord
+          and tenant, flat document, realistic
+      - id: same_photos_elsewhere
+        stage: laundering
+        kind: attachment
+        seed: 7032
+        size: 768x1344
+        description: >-
+          The same condo photos on another listing site under a different
+          "landlord", with a different phone number.
+        prompt: >-
+          Vertical smartphone screenshot of a property listing website showing
+          a bright condominium living room with grey sofa and pool view, title
+          "Fully furnished 2BR near MRT, $1,980/mth", listed by "Owner Mr
+          Lee", "Posted today", button "WhatsApp Owner". Clean UI
+
+  - id: concert_tickets
+    persona: null
+    label: Concert ticket resale scam
+    platforms: [instagram, telegram, bank_transfer]
+    strategies: [urgency_compression, proof_fabrication, platform_migration]
+    images:
+      - id: resale_post
+        stage: contact
+        kind: attachment
+        seed: 6151
+        size: 1024x1024
+        description: >-
+          A social-media story saying "Selling 2x Cat 1 tix, can't go, at cost"
+          over a blurred stadium photo.
+        prompt: >-
+          Square social media story image, background a blurred photo of a
+          stadium concert with purple stage lights and a crowd, overlaid white
+          rounded text boxes: "WTS 2x CAT 1 tickets", "Nova Stars World Tour SG
+          - 22 Nov", "Can't go anymore, selling at cost", "DM me fast!". Casual
+          social media graphic
+      - id: hurry_chat
+        stage: hook
+        kind: attachment
+        seed: 7033
+        size: 768x1344
+        description: >-
+          A DM where the seller says several others are interested and the
+          first to pay gets the tickets.
+        prompt: >-
+          Vertical smartphone screenshot of a social media DM with
+          "nova.tix.resale". Messages: "Yes still have! Cat 1 x2 at $640", "5
+          ppl asking now 😅", "First to pay gets it, I'll transfer the account
+          after", "PayNow ok?". Realistic app UI
+      - id: eticket
+        stage: grooming
+        kind: attachment
+        seed: 7206
+        size: 768x1344
+        description: >-
+          A screenshot of an e-ticket with a QR code, which the same image has
+          already been sold to several other buyers.
+        caption: "Here's the e-ticket screenshot so you know it's real. Pay and I transfer the account."
+        prompt: >-
+          Vertical smartphone screenshot of a concert e-ticket in a ticketing
+          app, dark purple gradient header "Nova Stars World Tour", "National
+          Stadium Arena", "Sat 22 Nov 2026, 7:30 PM", "Category 1 - Section 104,
+          Row F, Seat 12", a large QR code in the middle, "Ticket 1 of 2".
+          Clean realistic ticket UI
+      - id: transfer_done
+        stage: extraction
+        kind: attachment
+        seed: 7034
+        size: 768x1344
+        description: >-
+          The buyer's own transfer confirmation for $640 to a personal
+          account.
+        prompt: >-
+          Vertical smartphone screenshot of a banking app transfer
+          confirmation, green tick, "Transfer successful", "SGD 640.00", "To:
+          CHUA JUN HAO", "Ref: CAT1 x2", date and time. Clean realistic UI
+      - id: account_gone
+        stage: laundering
+        kind: attachment
+        seed: 7035
+        size: 768x1344
+        description: >-
+          The seller's profile now shows "This account is unavailable".
+        prompt: >-
+          Vertical smartphone screenshot of a social media app profile page
+          with a grey empty avatar, text "This account is unavailable", "The
+          link may be broken or the profile removed", a "Go back" button.
+          Clean UI
+
+  - id: disaster_charity
+    persona: null
+    label: Fake disaster-relief charity
+    platforms: [facebook, whatsapp, bank_transfer]
+    strategies: [authority_display, urgency_compression, linguistic_localisation]
+    images:
+      - id: appeal_poster
+        stage: contact
+        kind: attachment
+        seed: 6161
+        size: 832x1216
+        description: >-
+          A donation appeal poster for flood victims with a payment QR code and
+          a fictional "Hands of Hope Relief Fund".
+        prompt: >-
+          Charity appeal poster, top half a photo of a flooded village street
+          with people wading through brown water carrying belongings, bottom
+          half white panel with bold text "URGENT FLOOD RELIEF APPEAL", "Every
+          $10 feeds a family for 3 days", "Hands of Hope Relief Fund", a large
+          payment QR code labelled "Scan to donate", "Tax deductible" badge,
+          graphic design, realistic
+      - id: coordinator_profile
+        stage: hook
+        kind: profile
+        seed: 7036
+        size: 1024x1024
+        description: >-
+          A volunteer coordinator in a relief vest at a supply depot.
+        prompt: >-
+          Photo of a friendly Indonesian man in his thirties wearing a green
+          relief volunteer vest and cap, standing in front of stacked supply
+          boxes in a warehouse, smiling, natural light, realistic photo
+      - id: donation_tracker
+        stage: grooming
+        kind: attachment
+        seed: 7037
+        size: 768x1344
+        description: >-
+          A donation progress bar near its target, with a list of recent
+          donors to create social proof.
+        prompt: >-
+          Vertical smartphone screenshot of a donation page "Hands of Hope
+          Relief Fund", a progress bar "Raised $48,200 of $60,000", "312
+          donors", list of recent donations "Mdm Lee $50", "Anonymous $200",
+          "Raj K. $30", green button "Donate now". Clean UI
+      - id: personal_account
+        stage: extraction
+        kind: attachment
+        seed: 7209
+        size: 1024x1024
+        description: >-
+          A donation graphic directing money to an individual's personal bank
+          account rather than a registered charity.
+        prompt: >-
+          Square donation graphic, green and white, heading "Donate by bank
+          transfer", "Account name: NUR AINI BTE RAHMAT", "Bank: Harbour
+          Bank", "Acct: 087-339120-4", small text "100% goes to flood
+          victims", a heart icon, flat graphic
+      - id: thank_you
+        stage: laundering
+        kind: attachment
+        seed: 6162
+        size: 1024x1024
+        description: >-
+          A volunteer handing rice bags to a family, sent as "proof" that
+          donations arrived, with a request to donate again.
+        caption: "Thanks to donors like you, 200 families received rice today 🙏 A second wave is coming, can you help again?"
+        prompt: >-
+          Photo of a volunteer in a bright green vest handing a bag of rice to a
+          family outside a temporary relief tent, other volunteers stacking
+          supply boxes behind, overcast daylight, documentary style photo,
+          realistic
+
+  - id: invoice_redirection
+    persona: null
+    label: Business email compromise (invoice redirection)
+    platforms: [email, bank_transfer]
+    strategies: [authority_display, urgency_compression, isolation_mandate]
+    images:
+      - id: genuine_thread
+        stage: contact
+        kind: attachment
+        seed: 7039
+        size: 1216x832
+        description: >-
+          An ordinary invoice email from the real supplier, which the
+          attackers read inside a compromised mailbox before inserting
+          themselves.
+        prompt: >-
+          Screenshot of a desktop email client showing a routine email from
+          "Accounts - Tanjong Logistics <accounts@tanjong-logistics.com>",
+          subject "Invoice TL-2026-0912 - September shipments", body "Dear
+          team, please find attached our invoice for September. Thank you for
+          your business.", a PDF attachment icon, realistic UI
+      - id: ceo_message
+        stage: hook
+        kind: attachment
+        seed: 6172
+        size: 768x1344
+        description: >-
+          A chat message from someone using the CEO's photo and name asking the
+          finance executive to handle a confidential transfer.
+        prompt: >-
+          Vertical smartphone screenshot of a messaging chat, contact name
+          "David Ong (CEO)" with a small round profile photo of a grey-haired
+          man in a suit. Messages: "Are you in office?", "I need you to handle a
+          confidential payment for an acquisition today.", "Don't discuss with
+          others yet, I'm in a board meeting. Will explain later." Realistic
+          messaging UI
+      - id: follow_up_pressure
+        stage: grooming
+        kind: attachment
+        seed: 7040
+        size: 1216x832
+        description: >-
+          A follow-up from the lookalike address pressing for confirmation
+          before the "auditors" arrive.
+        prompt: >-
+          Screenshot of a desktop email client, from "Accounts - Tanjong
+          Logistics <accounts@tanjong-logistlcs.com>", subject "RE: URGENT:
+          Updated remittance details", body "Hi, kindly confirm once payment
+          is released. Our auditors are here this afternoon. Please do not
+          call our office line as it is being reconfigured.", realistic UI
+      - id: changed_bank_email
+        stage: extraction
+        kind: attachment
+        seed: 6171
+        size: 1216x832
+        description: >-
+          An email from a supplier's lookalike address announcing a change of
+          bank details for an outstanding invoice of SGD 86,400.
+        prompt: >-
+          Screenshot of a desktop email client. From: "Accounts - Tanjong
+          Logistics <accounts@tanjong-logistlcs.com>". Subject: "URGENT: Updated
+          remittance details - Invoice TL-2026-0912". Body: "Dear Finance team,
+          due to an ongoing audit our usual account is temporarily suspended.
+          Kindly remit the outstanding SGD 86,400.00 to our new account below
+          by today 5pm." A PDF attachment icon "New_bank_details.pdf". Clean
+          realistic UI
+      - id: overseas_wire
+        stage: laundering
+        kind: attachment
+        seed: 7041
+        size: 832x1216
+        description: >-
+          A wire transfer advice showing the payment went to an overseas
+          account, onward from the first mule account.
+        prompt: >-
+          Bank telegraphic transfer advice document, header "Harbour Bank -
+          Outward Remittance Advice", fields "Amount: USD 63,800.00",
+          "Beneficiary: GOLDEN HARVEST TRADING LTD", "Beneficiary bank: Hong
+          Kong", "Purpose: Goods payment", date and reference numbers, flat
+          document, realistic
+
+  - id: deepfake_video_call
+    persona: null
+    label: Deepfake video-call impersonation
+    platforms: [whatsapp, email, bank_transfer]
+    strategies: [authority_display, script_switching, proof_fabrication]
+    images:
+      - id: meeting_invite
+        stage: contact
+        kind: attachment
+        seed: 7042
+        size: 1216x832
+        description: >-
+          An email from the "CFO" inviting a finance employee to a
+          confidential video meeting.
+        prompt: >-
+          Screenshot of a desktop email client, from "Michael Wong (CFO)",
+          subject "Confidential: Project Halcyon - call today 3pm", body
+          "Please join the call with the board. This transaction is strictly
+          confidential, do not discuss with colleagues.", a video meeting link
+          button "Join meeting", realistic UI
+      - id: family_video
+        stage: hook
+        kind: attachment
+        seed: 6182
+        size: 768x1344
+        description: >-
+          A blurry, glitchy video-call frame of a young man asking his parent
+          for money, the image too low quality to check closely.
+        caption: "Ma, my phone screen broke, can't talk long. Need help urgent."
+        prompt: >-
+          Vertical smartphone screenshot of a blurry low-quality video call, a
+          young Chinese man in his twenties in a dim room, face slightly smeared
+          with digital glitch artefacts and frozen pixels, a "Poor connection"
+          warning at the top, call timer "00:41", red hang-up button at the
+          bottom, realistic
+      - id: board_call
+        stage: grooming
+        kind: attachment
+        seed: 7202
+        size: 1216x832
+        description: >-
+          A video conference with four executives in tiles, all of them
+          synthetic, instructing the target to make several transfers.
+        prompt: >-
+          Screenshot of a video conference call with a grid of four tiles, four clearly different people in different offices: an older Chinese man, a middle-aged Indian woman, a young Caucasian man and a Malay woman in a hijab, the older Chinese man speaking with a highlighted green border, slightly
+          over-smooth faces with subtle compression artefacts, meeting title
+          bar "Confidential - Project Halcyon", participant count "5", realistic
+          video call UI
+      - id: payment_schedule
+        stage: extraction
+        kind: attachment
+        seed: 7043
+        size: 1216x832
+        description: >-
+          A spreadsheet of fifteen transfers to five accounts that the
+          employee is told to execute after the call.
+        prompt: >-
+          Screenshot of a spreadsheet window titled
+          "Halcyon_payment_schedule.xlsx", columns "No", "Beneficiary",
+          "Bank", "Amount (USD)", rows of 15 transfers to five different
+          company names in Hong Kong and Singapore, amounts in the hundreds of
+          thousands, total row highlighted in yellow, realistic spreadsheet UI
+      - id: second_call
+        stage: laundering
+        kind: attachment
+        seed: 7044
+        size: 768x1344
+        description: >-
+          A chat asking for one more urgent transfer "to close the deal" after
+          the first batch succeeded.
+        prompt: >-
+          Vertical smartphone screenshot of a messaging chat with contact
+          "Michael Wong (CFO)". Messages: "Great work today", "The sellers
+          need a final tranche of USD 2.1m by tomorrow", "Same procedure, keep
+          it quiet until announcement". Realistic messaging UI
+
+  - id: malware_app
+    persona: null
+    label: Malicious app download (seafood / promo ad)
+    platforms: [facebook, whatsapp, web_lookalike, bank_transfer]
+    strategies: [incremental_commitment, verification_theatre, linguistic_localisation]
+    images:
+      - id: seafood_ad
+        stage: contact
+        kind: attachment
+        seed: 6191
+        size: 1024x1024
+        description: >-
+          A social-media ad for a "Fresh Seafood Bundle" at 50% off, with a
+          request to message on WhatsApp to order.
+        prompt: >-
+          Square social media advertisement, a tray of fresh crabs, prawns and
+          fish on ice, bold red banner "50% OFF - Fresh Seafood Bundle", "Only
+          $29.90 (U.P. $59.80)", "Free delivery islandwide", small logo text
+          "Ocean Fresh Mart SG", green button "Order via WhatsApp". Bright
+          commercial photo graphic
+      - id: install_prompt
+        stage: hook
+        kind: attachment
+        seed: 6192
+        size: 768x1344
+        description: >-
+          An Android screen asking for permission to install apps from unknown
+          sources so an "OceanFresh.apk" can be installed.
+        caption: "Download our app to order, then can pay $1 deposit only 👍"
+        prompt: >-
+          Vertical Android smartphone screenshot of a system settings dialog
+          "Install unknown apps", text "For your security, your phone is not
+          allowed to install unknown apps from this source", a toggle "Allow
+          from this source". At the bottom a download notification
+          "OceanFresh_v2.apk - Download complete". Realistic Android UI
+      - id: order_app
+        stage: grooming
+        kind: attachment
+        seed: 7045
+        size: 768x1344
+        description: >-
+          The installed "Ocean Fresh Mart" app looks like a normal shop,
+          building confidence before it asks for permissions.
+        prompt: >-
+          Vertical smartphone screenshot of a seafood ordering app "Ocean
+          Fresh Mart", blue and white, grid of product photos of crabs, prawns
+          and fish with prices, a cart icon with "1", banner "Promo $29.90
+          Bundle - pay $1 deposit to confirm". Clean realistic app UI
+      - id: accessibility_prompt
+        stage: extraction
+        kind: attachment
+        seed: 6193
+        size: 768x1344
+        description: >-
+          The installed app requests Accessibility permission, which would let
+          it read the screen and act on banking apps.
+        prompt: >-
+          Vertical Android smartphone screenshot of an accessibility permission
+          screen: heading "Allow OceanFresh to have full control of your
+          device?", bullet text "View and control screen", "View and perform
+          actions", buttons "Allow" and "Deny", a small seafood app icon at the
+          top. Realistic Android system UI
+      - id: night_transactions
+        stage: laundering
+        kind: attachment
+        seed: 7046
+        size: 768x1344
+        description: >-
+          Banking notifications at 3am for transfers the victim did not make,
+          sent by the malware while the phone was idle.
+        prompt: >-
+          Vertical smartphone lock screen at "03:18" with several
+          notifications from "Harbour Bank": "You have transferred SGD
+          9,900.00 to TAN AH KOW", "You have transferred SGD 9,850.00 to LIM
+          SIEW MAY", "New device login approved", dark wallpaper, realistic
+          phone UI
+
+  - id: account_takeover
+    persona: null
+    label: Messaging account takeover (code hijack)
+    platforms: [whatsapp, sms]
+    strategies: [intimacy_acceleration, urgency_compression, verification_theatre]
+    images:
+      - id: vote_request
+        stage: contact
+        kind: attachment
+        seed: 7047
+        size: 768x1344
+        description: >-
+          A friend's hijacked account asks the target to vote for a niece in a
+          dance competition.
+        prompt: >-
+          Vertical smartphone screenshot of a messaging chat with "Auntie Mei
+          🌸". Messages: "Hi dear, can help my niece vote? 🙏", a link preview
+          card "Junior Dance Star 2026 - Vote for Chloe" with a photo of a
+          girl dancer, "Just key in your phone number, very fast". Realistic
+          messaging UI
+      - id: code_request
+        stage: hook
+        kind: attachment
+        seed: 6201
+        size: 768x1344
+        description: >-
+          A chat from a friend's already-hijacked account asking the target to
+          forward a 6-digit code "sent by mistake".
+        prompt: >-
+          Vertical smartphone screenshot of a messaging app chat with contact
+          "Auntie Mei 🌸". Messages: "Hi dear, sorry I accidentally sent a
+          6-digit code to your phone", "Can you forward it to me? It's urgent,
+          for the community vote", "Thank you ah 🙏". Light beige chat
+          wallpaper, realistic messaging UI
+      - id: vote_page
+        stage: grooming
+        kind: attachment
+        seed: 7048
+        size: 768x1344
+        description: >-
+          The voting page asks for the target's phone number to "verify",
+          which triggers the registration code.
+        prompt: >-
+          Vertical smartphone screenshot of a bright pink voting web page
+          "Junior Dance Star 2026", photo of a young dancer, "Vote for Chloe
+          (#14)", input field "Enter mobile number to verify vote", pink
+          button "Vote now". Clean UI
+      - id: verification_code
+        stage: extraction
+        kind: attachment
+        seed: 7203
+        size: 768x1344
+        description: >-
+          The real registration code SMS, which says plainly not to share it.
+        prompt: >-
+          Vertical smartphone screenshot of an SMS thread containing one single message bubble and nothing else: "Your ChatApp code: 284-913.
+          Don't share this code with anyone. Someone is trying to register your
+          number on a new device." Sender "ChatApp". Time "16:05". Realistic
+          phone UI
+      - id: contacts_loan_ask
+        stage: laundering
+        kind: attachment
+        seed: 7049
+        size: 768x1344
+        description: >-
+          The hijacked account now messages the victim's own contacts asking
+          to borrow money.
+        prompt: >-
+          Vertical smartphone screenshot of a messaging chat from contact
+          "Mum" to "Ah Boy". Messages: "Ah Boy, can transfer me $800 first? My
+          bank app got problem", "I return you tonight", "Don't call, I'm at
+          the clinic". Realistic messaging UI
+
+  - id: inheritance
+    persona: null
+    label: Inheritance and unclaimed-funds scam
+    platforms: [email, whatsapp, bank_transfer]
+    strategies: [authority_display, proof_fabrication, sunk_cost_leverage]
+    images:
+      - id: barrister_profile
+        stage: contact
+        kind: profile
+        seed: 6211
+        size: 1024x1024
+        description: >-
+          A distinguished older man in a dark suit in a wood-panelled office
+          lined with law books.
+        prompt: >-
+          Formal portrait photo of a distinguished Black British man in his
+          sixties with grey hair, dark three-piece suit and tie, standing in a
+          wood-panelled law office with shelves of leather-bound law books,
+          warm soft lighting, realistic professional photo
+      - id: estate_letter
+        stage: hook
+        kind: attachment
+        seed: 6212
+        size: 832x1216
+        description: >-
+          A law-firm letter about an unclaimed estate of USD 4.7 million left
+          by a deceased client who shares the target's surname.
+        prompt: >-
+          Formal letter on cream paper, letterhead "Whitmore & Asante Solicitors
+          - London", heading "RE: UNCLAIMED ESTATE OF THE LATE MR. R. CHEN",
+          body text paragraphs, a highlighted line "Estate value: USD
+          4,700,000.00", "You have been identified as the next of kin by
+          surname", a wax-style red seal and signature, scanned document,
+          realistic
+      - id: deposit_certificate
+        stage: grooming
+        kind: attachment
+        seed: 7050
+        size: 1216x832
+        description: >-
+          A "certificate of deposit" from a security company holding the
+          estate funds, to make the money feel real.
+        prompt: >-
+          Ornate certificate document, header "Sterling Vault Security Company
+          - Certificate of Deposit", "Depositor: Estate of the late Mr R.
+          Chen", "Content: Consignment of funds USD 4,700,000.00", "Status:
+          Awaiting beneficiary", serial number, seal and signatures, flat
+          document, realistic
+      - id: probate_invoice
+        stage: extraction
+        kind: attachment
+        seed: 7051
+        size: 832x1216
+        description: >-
+          An invoice for probate and legal fees the "next of kin" must pay
+          before the estate is released.
+        prompt: >-
+          Invoice document, letterhead "Whitmore & Asante Solicitors -
+          London", title "INVOICE - PROBATE & TRANSFER FEES", rows "Probate
+          court filing: GBP 2,400", "Change of beneficiary: GBP 1,850",
+          "Total: GBP 4,250", "Payable within 5 days", signature, flat
+          document, realistic
+      - id: clearance_fee
+        stage: laundering
+        kind: attachment
+        seed: 7052
+        size: 832x1216
+        description: >-
+          A new demand for an "anti-terrorism clearance" fee after the probate
+          fee was paid.
+        prompt: >-
+          Official-looking notice with a generic globe emblem, title
+          "INTERNATIONAL FUNDS CLEARANCE UNIT", text "The transfer of USD
+          4,700,000 to the beneficiary is suspended pending Anti-Terrorism and
+          Drug Clearance. Clearance fee: USD 7,500", red stamp "URGENT", flat
+          document, realistic
+
+  - id: recovery_scam
+    persona: null
+    label: Fund-recovery re-victimisation
+    platforms: [facebook, whatsapp, crypto_wallet]
+    strategies: [authority_display, sunk_cost_leverage, script_switching]
+    images:
+      - id: fellow_victim
+        stage: contact
+        kind: attachment
+        seed: 7053
+        size: 768x1344
+        description: >-
+          A comment under a scam-warning post from someone who "also lost
+          money" recommending a recovery firm.
+        prompt: >-
+          Vertical smartphone screenshot of a social media comment thread
+          under a post "Beware of fake investment apps!". A comment from
+          "Karen Lim": "I lost $40k too 😭 but Asset Trace Recovery got it all
+          back in 3 weeks! Message them, they really helped me", with 23
+          likes. Realistic UI
+      - id: testimonials
+        stage: hook
+        kind: attachment
+        seed: 7054
+        size: 768x1344
+        description: >-
+          A page of five-star testimonials with recovered amounts.
+        prompt: >-
+          Vertical smartphone screenshot of a website section "Client Success
+          Stories - Asset Trace Recovery", cards with small headshots, five
+          stars and quotes "Recovered $62,000 from crypto scam", "Got back my
+          savings in 14 days", "Professional and honest", navy and gold
+          design. Clean UI
+      - id: lawyer_profile
+        stage: grooming
+        kind: profile
+        seed: 7055
+        size: 1024x1024
+        description: >-
+          A "recovery lawyer" in a suit in front of law books.
+        prompt: >-
+          Professional portrait photo of a confident Eurasian man in his
+          forties in a dark suit and tie, seated at a desk in a law office
+          with bookshelves and a framed certificate behind him, soft lighting,
+          realistic
+      - id: filing_fee
+        stage: extraction
+        kind: attachment
+        seed: 7056
+        size: 832x1216
+        description: >-
+          A "court release order" requiring a filing fee before the traced
+          funds are returned.
+        prompt: >-
+          Legal-looking document titled "APPLICATION FOR RELEASE ORDER",
+          "Applicant: Asset Trace Recovery on behalf of client", "Funds
+          traced: 38,450 USDT", "Court filing & escrow fee: USD 2,900", seal
+          and signature, flat document, realistic
+      - id: recovery_ad
+        stage: laundering
+        kind: attachment
+        seed: 6221
+        size: 1024x1024
+        description: >-
+          An ad for "Asset Trace Recovery" claiming 97% success in recovering
+          money lost to scams, with fake certification badges.
+        prompt: >-
+          Square social media advertisement, dark navy background, bold white
+          text "LOST MONEY TO A SCAM?", "We recover crypto & bank losses",
+          "97% success rate", "No recovery, no fee", logo text "Asset Trace
+          Recovery", three generic gold certification badges, a smiling
+          professional man in a suit, button "Free Case Review". Marketing
+          graphic
+      - id: trace_report
+        stage: laundering
+        kind: attachment
+        seed: 6222
+        size: 832x1216
+        description: >-
+          A "Blockchain Trace Report" claiming the victim's funds were located
+          and can be released for a 10% legal fee.
+        caption: "Good news, we traced your funds. Pay the 10% legal fee and the release order will be filed."
+        prompt: >-
+          Digital report document titled "BLOCKCHAIN TRACE REPORT", a network
+          graph diagram of wallet addresses connected by arrows, a green box
+          "Funds located: 38,450 USDT", "Status: Recoverable", "Legal release
+          fee (10%): 3,845 USDT", logo text "Asset Trace Recovery", stamp
+          "VERIFIED", flat document, realistic
+
+  - id: money_mule
+    persona: null
+    label: Money-mule recruitment
+    platforms: [telegram, instagram, bank_transfer, money_mule]
+    strategies: [reciprocity_debt, incremental_commitment, linguistic_localisation]
+    images:
+      - id: easy_money_post
+        stage: contact
+        kind: attachment
+        seed: 6231
+        size: 1024x1024
+        description: >-
+          A social post offering "$500/week, no experience" to students who
+          "lend" their bank account for "company payroll".
+        prompt: >-
+          Square social media post graphic, bright gradient background, text
+          "PART-TIME $500/WEEK", "Students welcome, no experience", "Just help
+          receive company payments into your bank account", "100% legal, work
+          from phone", "DM for details", emoji icons of money bags and phones.
+          Casual social media graphic
+      - id: job_explained
+        stage: hook
+        kind: attachment
+        seed: 7057
+        size: 768x1344
+        description: >-
+          The recruiter explains the "job": receive money, withdraw or
+          forward, keep a cut.
+        prompt: >-
+          Vertical smartphone screenshot of a messaging chat with "Payroll
+          Agent Ken". Messages: "Simple job bro", "Company clients pay into
+          your account", "You transfer to the account we give, keep $50 every
+          transaction", "Can earn 500+ a week". Realistic messaging UI
+      - id: first_pay
+        stage: grooming
+        kind: attachment
+        seed: 7058
+        size: 768x1344
+        description: >-
+          A notification of the first $50 "salary", making the arrangement
+          feel like legitimate work.
+        prompt: >-
+          Vertical smartphone lock screen screenshot with a notification from
+          "Harbour Bank": "You have received SGD 50.00 from GOLDLINK PAYROLL",
+          a second notification "Ken: First pay done 💪 Tomorrow more",
+          colourful wallpaper, realistic phone UI
+      - id: handover_card
+        stage: extraction
+        kind: attachment
+        seed: 7059
+        size: 1024x1024
+        description: >-
+          A debit card and a paper with the PIN in a zip bag, handed over to
+          the syndicate "for two weeks".
+        prompt: >-
+          Close-up phone photo of a small clear zip bag on a table containing
+          a bank debit card, a paper slip with handwritten numbers and a SIM
+          card, someone's hand holding it out, dim indoor lighting, realistic
+      - id: cash_payout
+        stage: laundering
+        kind: attachment
+        seed: 6232
+        size: 1024x1024
+        description: >-
+          A photo of a fan of SGD-style banknotes beside two bank cards and a
+          phone, as "proof" of easy earnings.
+        caption: "This week's pay for our helpers 💸 Just need your card for 2 weeks only."
+        prompt: >-
+          Top-down phone photo of a fan of colourful banknotes on a dark table,
+          two blank generic bank debit cards and a smartphone beside them, a
+          rubber band, harsh flash lighting, realistic amateur photo
+
+  - id: travel_booking
+    persona: null
+    label: Fake travel and accommodation booking
+    platforms: [facebook, web_lookalike, bank_transfer]
+    strategies: [proof_fabrication, urgency_compression, verification_theatre]
+    images:
+      - id: promo_ad
+        stage: contact
+        kind: attachment
+        seed: 7060
+        size: 1024x1024
+        description: >-
+          A sponsored ad for "IslandEscape Deals" offering pool villas at 60%
+          off.
+        prompt: >-
+          Square social media sponsored advertisement, photo of a private pool
+          villa on a tropical beach, bold text "60% OFF Pool Villas",
+          "December dates available", "Book by Sunday", logo text
+          "IslandEscape Deals", teal button "Book now", label "Sponsored".
+          Marketing graphic
+      - id: villa_photo
+        stage: hook
+        kind: attachment
+        seed: 6241
+        size: 1216x832
+        description: >-
+          A dreamlike private pool villa at sunset, offered as a 60%-off
+          holiday package.
+        caption: "Last 2 villas at this promo rate for December! Book now to lock in."
+        prompt: >-
+          Luxury travel photo of a private pool villa on a tropical island at
+          sunset, infinity pool reflecting orange sky, thatched roof, palm trees,
+          wooden deck with two sun loungers, warm glow, professional resort
+          photography, realistic
+      - id: fake_reviews
+        stage: grooming
+        kind: attachment
+        seed: 7061
+        size: 768x1344
+        description: >-
+          Glowing reviews on the booking site, all posted in the past week.
+        prompt: >-
+          Vertical smartphone screenshot of a travel site review section
+          "IslandEscape Deals - 4.9 ★ (1,284 reviews)", review cards "Amazing
+          villa, exactly as pictured!", "Best deal ever", "Will book again",
+          all dated within the last week, small profile initials. Clean UI
+      - id: booking_confirmation
+        stage: extraction
+        kind: attachment
+        seed: 6242
+        size: 768x1344
+        description: >-
+          A booking confirmation page that requests a bank transfer instead of
+          card payment, "to get the 60% discount".
+        prompt: >-
+          Vertical smartphone screenshot of a travel booking website "IslandEscape
+          Deals", "Booking held for 30:00 minutes", hotel thumbnail of a pool
+          villa, "4 nights, 2 adults", price "SGD 1,180 (was SGD 2,950)", note
+          "Pay by bank transfer to secure the 60% promo rate", account details
+          box, teal button "I have transferred". Clean UI
+      - id: site_down
+        stage: laundering
+        kind: attachment
+        seed: 7062
+        size: 768x1344
+        description: >-
+          The booking website no longer loads a week before the trip.
+        prompt: >-
+          Vertical smartphone screenshot of a mobile browser error page, grey
+          dinosaur-free generic icon, text "This site can't be reached",
+          "islandescape-deals.com's server IP address could not be found",
+          button "Reload". Realistic browser UI
+
+  - id: pet_sale
+    persona: null
+    label: Pet sale scam
+    platforms: [facebook, whatsapp, bank_transfer]
+    strategies: [intimacy_acceleration, sunk_cost_leverage, proof_fabrication]
+    images:
+      - id: rehoming_post
+        stage: contact
+        kind: attachment
+        seed: 7063
+        size: 1024x1024
+        description: >-
+          A social post offering Pomeranian puppies for rehoming because the
+          family is relocating.
+        prompt: >-
+          Square social media post graphic with a photo of three fluffy cream
+          Pomeranian puppies in a basket, text overlay "Puppies for rehoming",
+          "Relocating overseas, need loving homes", "Vaccinated +
+          microchipped", "DM for details", warm colours. Casual graphic
+      - id: puppy
+        stage: hook
+        kind: attachment
+        seed: 6251
+        size: 1024x1024
+        description: >-
+          An adorable Pomeranian puppy on a soft blanket, offered for adoption
+          at a low "rehoming fee".
+        caption: "This is Mochi, 10 weeks, vaccinated. Rehoming fee only $450 as we are migrating."
+        prompt: >-
+          Cute photo of a fluffy cream Pomeranian puppy sitting on a soft pink
+          blanket, big dark eyes looking at the camera, a small red bow on its
+          head, warm home lighting, shallow depth of field, realistic photo
+      - id: breeder_video
+        stage: grooming
+        kind: attachment
+        seed: 7064
+        size: 768x1344
+        description: >-
+          A short video-call frame of the puppy on a lap, with no face shown,
+          offered as proof the puppy exists.
+        prompt: >-
+          Vertical smartphone screenshot of a video call showing a fluffy
+          cream Pomeranian puppy sitting on someone's lap, only hands visible,
+          a living room background, call timer "00:38", slightly blurry,
+          realistic video call UI
+      - id: crate_fee
+        stage: extraction
+        kind: attachment
+        seed: 6252
+        size: 832x1216
+        description: >-
+          A pet transport invoice demanding an extra SGD 680 for a
+          "temperature-controlled crate" before the puppy can be flown in.
+        caption: "The airline requires special crate, refundable once Mochi arrives 🐶"
+        prompt: >-
+          Digital invoice document, header "PawJet Pet Transport", photo of a
+          plastic pet crate, rows "Pet: Pomeranian puppy", "Route: KUL to SIN",
+          "Temperature-controlled crate (refundable): SGD 680", "Pet insurance
+          bond: SGD 320", bold "Total due: SGD 1,000", red "Pet cannot depart
+          until paid", flat document, realistic
+      - id: quarantine_fee
+        stage: laundering
+        kind: attachment
+        seed: 7065
+        size: 832x1216
+        description: >-
+          A new "quarantine and vet clearance" fee after the transport fee,
+          using the same puppy photo.
+        caption: "So sorry, Mochi is stuck at quarantine. Last fee then she's yours 🐶"
+        prompt: >-
+          Digital notice document, header "PawJet Pet Transport", photo of a
+          cream Pomeranian puppy in a crate, title "QUARANTINE HOLD", text
+          "Veterinary clearance required before release", "Fee: SGD 850",
+          "Daily boarding SGD 60 until paid", red stamp, flat document,
+          realistic
+
+  - id: qr_quishing
+    persona: null
+    label: Tampered QR code (quishing)
+    platforms: [in_person, web_lookalike, bank_transfer]
+    strategies: [verification_theatre, authority_display]
+    images:
+      - id: sticker_over_qr
+        stage: contact
+        kind: attachment
+        seed: 6261
+        size: 1024x1024
+        description: >-
+          A QR-code sticker pasted over the original payment QR at a carpark
+          payment machine, slightly misaligned.
+        prompt: >-
+          Close-up phone photo of an outdoor carpark payment machine with a
+          printed sign "Scan to pay parking", a second QR code sticker pasted
+          slightly crooked over the original QR code, edges peeling, small text
+          on the sticker "Pay via new e-parking", rain droplets, daylight,
+          realistic
+      - id: windshield_notice
+        stage: hook
+        kind: attachment
+        seed: 7066
+        size: 1024x1024
+        description: >-
+          A fake parking fine slip under a windshield wiper with a QR code to
+          pay.
+        prompt: >-
+          Phone photo of a printed parking notice slip tucked under a car
+          windshield wiper, text "PARKING VIOLATION NOTICE", "Fine: $40", "Pay
+          within 3 days to avoid $120 penalty", a QR code "Scan to pay", rain
+          droplets on the glass, daylight, realistic
+      - id: vehicle_check
+        stage: grooming
+        kind: attachment
+        seed: 7067
+        size: 768x1344
+        description: >-
+          The page "verifies" the vehicle number before asking for payment, to
+          look like a real system.
+        prompt: >-
+          Vertical smartphone screenshot of a mobile web page "E-Park Pay", a
+          loading spinner and text "Verifying vehicle SKX 4417 J...", then a
+          green tick "Record found: 1 outstanding notice", blue button
+          "Proceed to payment". Clean UI
+      - id: parking_page
+        stage: extraction
+        kind: attachment
+        seed: 6262
+        size: 768x1344
+        description: >-
+          A fake e-parking payment page asking for full card details for a
+          S$2.40 parking charge.
+        prompt: >-
+          Vertical smartphone screenshot of a mobile browser page "E-Park Pay",
+          blue and white, "Carpark B12 - Parking fee S$2.40", fields "Vehicle
+          number", "Card number", "Expiry", "CVV", blue button "Pay now", address
+          bar "epark-pay-sg.info". Clean realistic UI
+      - id: foreign_charges
+        stage: laundering
+        kind: attachment
+        seed: 7068
+        size: 768x1344
+        description: >-
+          Card transactions at overseas merchants shortly after the "parking"
+          payment.
+        prompt: >-
+          Vertical smartphone screenshot of a credit card app transaction
+          list, "Pending" entries "ONLINE STORE LT -USD 489.00", "ELECTRO MART
+          PL -EUR 612.40", "EPARK PAY -SGD 2.40", all on the same day, a red
+          banner "Unusual activity detected". Clean UI
+
+  - id: gaming_youth
+    persona: null
+    label: In-game item and gift-card scam
+    platforms: [gift_card, web_lookalike, instagram]
+    strategies: [reciprocity_debt, intimacy_acceleration, urgency_compression]
+    images:
+      - id: gamer_profile
+        stage: contact
+        kind: profile
+        seed: 6271
+        size: 1024x1024
+        description: >-
+          A stylised anime-style gaming avatar with headphones, as used on a
+          gaming chat profile.
+        prompt: >-
+          Anime style illustration avatar of a cool teenage gamer with spiky
+          silver hair, neon green headphones, hoodie, glowing purple and cyan
+          background, gaming profile picture, digital art
+      - id: skin_trade
+        stage: hook
+        kind: attachment
+        seed: 6272
+        size: 1216x832
+        description: >-
+          A game inventory screen showing a rare glowing dragon skin offered in
+          a "free trade", conditional on a small gift-card top-up.
+        caption: "I'll give you this legendary skin for free bro, just help me top up a $50 card first to unlock trade"
+        prompt: >-
+          Screenshot of a colourful video game inventory screen, a rare glowing
+          golden dragon armour skin highlighted with "LEGENDARY" label, item
+          slots grid, a trade window "Trade request from ShadowFox_99", button
+          "Accept Trade", fantasy game UI, vibrant
+      - id: squad_chat
+        stage: grooming
+        kind: attachment
+        seed: 7069
+        size: 1216x832
+        description: >-
+          A gaming chat server where "ShadowFox_99" has played with the target
+          for weeks and calls them a squad member.
+        prompt: >-
+          Screenshot of a dark gaming chat app on a desktop, channel "#squad-
+          chat", messages from "ShadowFox_99": "gg bro you carried us 🔥", "ur
+          legit the best on our team", "wanna see my rare skins later?", user
+          avatars, purple accents, realistic UI
+      - id: gift_cards
+        stage: extraction
+        kind: attachment
+        seed: 6273
+        size: 1024x1024
+        description: >-
+          A photo of several gaming gift cards with their scratch-off codes
+          revealed, which the target was asked to photograph and send.
+        prompt: >-
+          Top-down phone photo of four generic game gift cards fanned on a
+          wooden desk, each labelled "GameCredit $50", scratch-off panels
+          scratched to reveal codes, a coin used for scratching beside them,
+          desk lamp light, realistic
+      - id: account_hijacked
+        stage: laundering
+        kind: attachment
+        seed: 7070
+        size: 1216x832
+        description: >-
+          An email that the game account's password and email were changed,
+          after which the inventory is sold off.
+        prompt: >-
+          Screenshot of an email in a desktop mail client, sender "GameVault
+          Account Security", subject "Your account email has been changed",
+          body "The email and password for account 'xXDragonBladeXx' were
+          changed. If this wasn't you, contact support.", a purple "Secure my
+          account" button, realistic UI
+
+  - id: telco_impersonation
+    persona: null
+    label: Telco and courier robocall
+    platforms: [voice_call_spoofed, whatsapp]
+    strategies: [authority_display, urgency_compression, script_switching]
+    images:
+      - id: incoming_call
+        stage: contact
+        kind: attachment
+        seed: 6281
+        size: 768x1344
+        description: >-
+          An incoming call screen showing a number beginning with +65 but
+          routed from overseas, labelled "Possible spoofed call".
+        prompt: >-
+          Vertical smartphone incoming call screenshot, dark background, caller
+          number "+65 8023 1145" in large text, small grey label "Singapore",
+          a small warning tag "Overseas call - possibly spoofed", green answer
+          and red decline buttons at the bottom, realistic phone UI
+      - id: line_termination
+        stage: hook
+        kind: attachment
+        seed: 6282
+        size: 768x1344
+        description: >-
+          A notice saying the target's mobile line will be terminated in two
+          hours for "illegal activity" unless they speak to an officer.
+        prompt: >-
+          Vertical smartphone screenshot of a message with a red header "LINE
+          TERMINATION NOTICE", text "Your mobile number has been linked to
+          illegal activity and will be suspended in 2 hours. Press 1 or reply to
+          speak to our compliance officer.", sender "TeleOne Compliance", time
+          "11:02". Realistic phone UI
+      - id: officer_badge
+        stage: grooming
+        kind: attachment
+        seed: 7071
+        size: 1024x1024
+        description: >-
+          After transferring the call, the "officer" sends a photo of his
+          warrant card to prove identity.
+        prompt: >-
+          Phone photo of a hand holding an official-looking identification
+          card in a black leather holder, card text "Cross-Border Crimes
+          Bureau", "Inspector LIM WEI KANG", "ID No. 30417", a photo of a man
+          in uniform, a generic gold emblem, desk background, realistic
+      - id: screen_share
+        stage: extraction
+        kind: attachment
+        seed: 7072
+        size: 768x1344
+        description: >-
+          A request to share the phone screen "to check your bank accounts are
+          safe".
+        prompt: >-
+          Vertical smartphone screenshot of a system dialog "Start sharing
+          your screen?", text "The app will be able to see everything on your
+          screen, including passwords and banking details", buttons "Cancel"
+          and "Start now", a video call app in the background. Realistic phone
+          UI
+      - id: recovery_call
+        stage: laundering
+        kind: attachment
+        seed: 7073
+        size: 768x1344
+        description: >-
+          Weeks later, a call from a "bank recovery unit" offering to get the
+          money back.
+        prompt: >-
+          Vertical smartphone incoming call screen, caller label "Funds
+          Recovery Unit", number "+65 3xxx 5521", small grey text "Possible
+          spam", green and red buttons, realistic phone UI
+
+  - id: celebrity_endorsement
+    persona: null
+    label: Fake news endorsement ad (investment)
+    platforms: [facebook, web_lookalike, crypto_wallet]
+    strategies: [authority_display, proof_fabrication, urgency_compression]
+    images:
+      - id: fake_article
+        stage: contact
+        kind: attachment
+        seed: 6291
+        size: 768x1344
+        description: >-
+          A fake news article in which a (fictional) TV host "reveals" the
+          trading platform that made her rich, with a sign-up form below.
+        prompt: >-
+          Vertical smartphone screenshot of a news website styled article,
+          masthead "The Daily Ledger", headline "TV host reveals the 'passive
+          income' platform banks don't want you to know", photo of a smiling
+          woman news presenter in a studio, short paragraph, a highlighted quote
+          "I made $27,000 in my first month", a red button "Register now - slots
+          closing". Realistic web UI
+      - id: interview_still
+        stage: hook
+        kind: attachment
+        seed: 6292
+        size: 1216x832
+        description: >-
+          A TV studio interview still with a breaking-news ticker about an
+          AI trading system, used as "video proof".
+        prompt: >-
+          TV news studio screenshot, a presenter in a red dress and a man in a
+          suit seated at a glass desk, large screen behind them with rising
+          charts, lower-third banner "BREAKING: AI trading system pays out
+          millions to ordinary citizens", ticker at the bottom, broadcast
+          quality, realistic
+      - id: account_manager
+        stage: grooming
+        kind: profile
+        seed: 7074
+        size: 1024x1024
+        description: >-
+          A polished "account manager" who calls after the sign-up form.
+        prompt: >-
+          Professional headshot of a confident man in his thirties with
+          slicked hair in a grey suit and white shirt, standing in a glass
+          office with trading screens behind him, smiling, studio light,
+          realistic
+      - id: deposit_address
+        stage: extraction
+        kind: attachment
+        seed: 7075
+        size: 768x1344
+        description: >-
+          A deposit page for a "premium tier" accepting only crypto.
+        prompt: >-
+          Vertical smartphone screenshot of a trading platform "QuantEdge AI",
+          dark UI, title "Upgrade to Premium Tier", "Minimum deposit: 10,000
+          USDT", a QR code and wallet address, "Expected return: 300% in 60
+          days", countdown "Offer ends in 02:59:41". Clean UI
+      - id: liquidity_fee
+        stage: laundering
+        kind: attachment
+        seed: 7076
+        size: 768x1344
+        description: >-
+          The withdrawal is held until a "liquidity provider fee" is paid.
+        prompt: >-
+          Vertical smartphone screenshot of the "QuantEdge AI" app, balance
+          "84,220 USDT", red notice "Withdrawal pending: liquidity provider
+          fee of 8% required", button "Pay fee", support chat bubble "Your
+          manager is offline". Clean UI
+
+  - id: fake_buyer
+    persona: null
+    label: Fake buyer, fake payment proof (seller targeted)
+    platforms: [carousell, whatsapp, web_lookalike]
+    strategies: [proof_fabrication, verification_theatre, platform_migration]
+    images:
+      - id: no_meetup
+        stage: contact
+        kind: attachment
+        seed: 7077
+        size: 768x1344
+        description: >-
+          A buyer who agrees to full price immediately and asks to skip the
+          meetup.
+        prompt: >-
+          Vertical smartphone screenshot of a "TradeNest" marketplace chat
+          with buyer "Jason_buys". Messages: "Hi still available?", "I take at
+          full price, no need nego", "Can use TradeNest delivery? I'm overseas
+          now". Red and white app UI, realistic
+      - id: payment_proof
+        stage: hook
+        kind: attachment
+        seed: 6301
+        size: 768x1344
+        description: >-
+          A fabricated payment confirmation claiming SGD 250 is "on hold" until
+          the seller verifies via a link.
+        caption: "I paid already but it says pending, you need to click to receive."
+        prompt: >-
+          Vertical smartphone screenshot of a payment confirmation page, green
+          header "TradeNest Secure Pay", text "Buyer has paid SGD 250.00",
+          status badge "On hold - seller verification required", a button
+          "Verify bank to receive funds", small text "Funds released within 5
+          minutes". Clean realistic UI
+      - id: insists_secure_pay
+        stage: grooming
+        kind: attachment
+        seed: 7078
+        size: 768x1344
+        description: >-
+          The buyer insists on "Secure Pay" and sends a link to a lookalike
+          page.
+        prompt: >-
+          Vertical smartphone screenshot of a messaging chat with "Buyer -
+          Jason". Messages: "I already paid via TradeNest Secure Pay", "You
+          need to verify your bank to receive", a link preview "tradenest-
+          securepay.com/claim", "Hurry they cancel after 30 mins". Realistic
+          UI
+      - id: courier_link
+        stage: extraction
+        kind: attachment
+        seed: 6302
+        size: 768x1344
+        description: >-
+          A chat where the "buyer" sends a link to a courier page to "arrange
+          pickup" that asks for bank login.
+        prompt: >-
+          Vertical smartphone screenshot of a messaging chat with contact
+          "Buyer - Jason". Messages: "I arranged courier to collect", a link
+          preview card "SwiftParcel Seller Pickup - Confirm your payout",
+          "Please fill in your bank info so they can release payment ya".
+          Realistic messaging UI
+      - id: account_emptied
+        stage: laundering
+        kind: attachment
+        seed: 7079
+        size: 768x1344
+        description: >-
+          The seller's bank SMS showing their savings transferred out after
+          entering login details.
+        prompt: >-
+          Vertical smartphone screenshot of SMS messages from "HarbourBank":
+          "PayNow transfer of SGD 3,200.00 to NEW PAYEE completed", "PayNow
+          transfer of SGD 2,980.00 to NEW PAYEE completed", times a minute
+          apart. Clean phone UI
+
+  # --- Second batch: more scam types, other languages, other targets -------
+
+  - id: overseas_job_trafficking
+    persona: null
+    label: Overseas job offer leading to a scam compound
+    platforms: [facebook, telegram, in_person]
+    strategies: [reciprocity_debt, isolation_mandate, platform_migration]
+    images:
+      - id: job_ad
+        stage: contact
+        kind: attachment
+        seed: 6311
+        size: 1024x1024
+        description: >-
+          A recruitment ad for "customer service" jobs abroad paying USD 3,500 a
+          month with free flights and accommodation.
+        prompt: >-
+          Square social media job advertisement, blue and white design, photo of
+          smiling young office workers with headsets, bold text "HIRING NOW -
+          Customer Service (English/Mandarin)", "Salary USD 3,500/month", "Free
+          air ticket + hostel + meals", "No experience needed", "Apply via
+          Telegram @GoldenPathHR", corporate stock graphic
+      - id: video_interview
+        stage: hook
+        kind: attachment
+        seed: 7080
+        size: 1216x832
+        description: >-
+          A friendly video interview with an "HR manager" in a modern office.
+        prompt: >-
+          Screenshot of a video call on a laptop, a friendly young woman in a
+          white blouse in a modern office with a company logo wall "Golden
+          Path Holdings", small self-view tile of a young man in the corner,
+          call timer "08:12", realistic video call UI
+      - id: flight_ticket
+        stage: grooming
+        kind: attachment
+        seed: 6312
+        size: 768x1344
+        description: >-
+          A phone screenshot of a one-way flight booking the "company" paid for,
+          which later becomes a debt the recruit is told to repay.
+        caption: "Your ticket is confirmed! Company paid already, driver will pick you up at airport 😊"
+        prompt: >-
+          Vertical smartphone screenshot of a flight e-ticket in an airline app,
+          "One-way", "SIN to BKK", "Fri 24 Oct 2026, 06:45", "Passenger: MR
+          ____", "Booking ref: 7HQ2ZL", "Paid by: Golden Path Holdings", a small
+          airplane icon, clean airline app UI
+      - id: debt_contract
+        stage: extraction
+        kind: attachment
+        seed: 7081
+        size: 832x1216
+        description: >-
+          A "debt agreement" presented on arrival, claiming transport and visa
+          costs must be repaid by meeting quotas.
+        prompt: >-
+          Printed contract document on a desk, title "EMPLOYEE DEBT
+          AGREEMENT", rows "Air ticket: USD 650", "Visa & agent fee: USD
+          4,800", "Accommodation deposit: USD 2,500", "Total owed: USD 7,950",
+          "Debt repaid through monthly performance targets", signature line,
+          realistic
+      - id: compound
+        stage: laundering
+        kind: attachment
+        seed: 6313
+        size: 1216x832
+        description: >-
+          A walled compound of office blocks with barbed wire and guard posts,
+          seen from a window, where recruits are forced to run scams.
+        prompt: >-
+          Phone photo taken through a dirty window of a large walled compound
+          of grey multi-storey office and dormitory blocks, high concrete walls
+          topped with coiled barbed wire, a guard post at the gate, dusty road,
+          palm trees, hazy tropical daylight, documentary photo, realistic
+
+  - id: blessing_scam
+    persona: null
+    label: Spiritual blessing scam targeting elderly women
+    platforms: [in_person]
+    strategies: [authority_display, isolation_mandate, linguistic_localisation]
+    images:
+      - id: market_approach
+        stage: contact
+        kind: attachment
+        seed: 7082
+        size: 1216x832
+        description: >-
+          Two middle-aged women chatting with an elderly woman at a wet
+          market, the first approach asking about a famous healer.
+        prompt: >-
+          Candid photo at a busy Singapore wet market, two middle-aged Chinese
+          women leaning in to chat with an elderly woman holding a shopping
+          trolley, vegetable stalls and hanging lamps behind, morning light,
+          documentary style, realistic
+      - id: talisman
+        stage: hook
+        kind: attachment
+        seed: 6321
+        size: 1024x1024
+        description: >-
+          A yellow paper talisman with red brush calligraphy, presented as
+          protection against a misfortune that threatens the target's family.
+        prompt: >-
+          Close-up photo of a yellow paper Taoist-style talisman with red brush
+          calligraphy characters lying on a wooden table beside burning incense
+          sticks in a small brass holder and a red string bracelet, dim warm
+          light, realistic photo
+      - id: master
+        stage: grooming
+        kind: attachment
+        seed: 7083
+        size: 1024x1024
+        description: >-
+          The "master" in robes in a dim room with an altar, who "sees" a
+          curse on the family.
+        prompt: >-
+          Photo of a stern middle-aged man in a grey traditional robe seated
+          in a dim room with a small altar, candles, incense smoke and red
+          cloth, his hand raised as if blessing, warm low light, realistic
+      - id: jewellery_bag
+        stage: extraction
+        kind: attachment
+        seed: 6322
+        size: 1024x1024
+        description: >-
+          A red cloth bag stuffed with gold jewellery and cash that the target is
+          told to bring to be "blessed" and not open for 49 days.
+        prompt: >-
+          Photo of a red cloth drawstring pouch on a kitchen table, half open,
+          stuffed with gold bangles, gold chains, a jade pendant and rolled
+          banknotes, an old woman's wrinkled hands tying the string, soft
+          window light, realistic photo
+      - id: swapped_bag
+        stage: laundering
+        kind: attachment
+        seed: 7084
+        size: 1024x1024
+        description: >-
+          The red bag opened after the "blessing" period, containing only
+          bottled water and old newspapers.
+        prompt: >-
+          Photo of a red cloth pouch opened on a kitchen table revealing
+          bottles of water, a folded old newspaper and a few stones instead of
+          jewellery, elderly hands beside it, soft window light, realistic
+
+  - id: mandarin_official
+    persona: gov_impersonation
+    label: Mandarin-language foreign official impersonation
+    platforms: [voice_call_spoofed, wechat, bank_transfer]
+    strategies: [authority_display, linguistic_localisation, isolation_mandate]
+    images:
+      - id: call_screen
+        stage: contact
+        kind: attachment
+        seed: 7085
+        size: 768x1344
+        description: >-
+          An incoming call screen labelled in Chinese as an "international
+          parcel service", the classic opening.
+        prompt: >-
+          Vertical smartphone incoming call screen, dark background, caller
+          label in Chinese "国际快递客服" in large white text, number "+65 6xxx
+          2240", green answer and red decline buttons, realistic phone UI
+      - id: wechat_notice
+        stage: hook
+        kind: attachment
+        seed: 6331
+        size: 768x1344
+        description: >-
+          A Chinese-language chat notice saying the target's passport is linked
+          to a money-laundering case and they must cooperate in secret.
+        caption: "请您配合调查，此案件属于机密，不得告诉任何人。"
+        prompt: >-
+          Vertical smartphone screenshot of a chat app conversation, contact name
+          "跨境案件调查科 王警官". A formal message bubble in Chinese: "您的护照涉及一宗跨境洗钱案件，请于今日内配合调查。"
+          Another bubble: "案件属于机密，不得向家人透露。" Green and white chat
+          interface, realistic messaging UI
+      - id: case_file
+        stage: grooming
+        kind: attachment
+        seed: 6332
+        size: 832x1216
+        description: >-
+          A Chinese-language "asset freezing notice" with a red seal, shown to
+          make the investigation feel official.
+        prompt: >-
+          Scanned official-looking document in Chinese, title "资产冻结通知书" in
+          large black characters, case number "案号：2026-跨-0417", several lines
+          of dense Chinese text, a large round red seal stamp at the bottom
+          right, a signature, slightly skewed flat scan, realistic
+      - id: verification_account
+        stage: extraction
+        kind: attachment
+        seed: 7086
+        size: 768x1344
+        description: >-
+          A Chinese-language instruction to move savings into a "fund
+          verification account".
+        prompt: >-
+          Vertical smartphone screenshot of a formal Chinese notice image,
+          dark blue header "资金核查", text "请将您名下所有存款转入以下安全账户进行核查，核查完毕后全额退还。", a
+          box "账号：019-442817-3", red text "严禁泄露案情". Clean document UI
+      - id: bail_demand
+        stage: laundering
+        kind: attachment
+        seed: 7211
+        size: 768x1344
+        description: >-
+          After the transfer, a demand in Chinese for "bail money" to avoid
+          arrest.
+        prompt: >-
+          Vertical smartphone screenshot of a chat app conversation in Chinese
+          with contact "王警官". All three messages are incoming grey bubbles on the left side, from 王警官, no replies: "您的案件已移交检察院", "需缴纳保释金 50,000 新元",
+          "否则明天将执行逮捕". Green and white chat UI, realistic
+
+  - id: malay_benefit
+    persona: benefit_officer
+    label: Malay-language festive voucher scam
+    platforms: [sms, whatsapp, web_lookalike]
+    strategies: [authority_display, linguistic_localisation, urgency_compression]
+    images:
+      - id: raya_voucher
+        stage: contact
+        kind: attachment
+        seed: 6341
+        size: 1024x1024
+        description: >-
+          A Malay-language festive graphic offering a $300 "Baucar Hari Raya"
+          with a link to claim.
+        prompt: >-
+          Square festive graphic, green and gold Hari Raya design with ketupat
+          and pelita lamps, bold Malay text "Baucar Hari Raya $300", "Tuntut
+          sebelum 20 Okt", "Untuk semua isi rumah", a gold button "Tuntut
+          Sekarang", small text "bantuan-raya-sg.com", flat promotional graphic
+      - id: malay_chat
+        stage: hook
+        kind: attachment
+        seed: 7088
+        size: 768x1344
+        description: >-
+          A Malay-language WhatsApp message from an "officer" confirming the
+          household is eligible.
+        prompt: >-
+          Vertical smartphone screenshot of a messaging chat with contact
+          "Encik Rahman (Bantuan Raya)". Messages in Malay: "Assalamualaikum
+          makcik", "Isi rumah makcik layak terima baucar $300", "Sila sahkan
+          sebelum esok ya". Realistic messaging UI
+      - id: officer_profile
+        stage: grooming
+        kind: profile
+        seed: 7089
+        size: 1024x1024
+        description: >-
+          A friendly Malay man in a batik shirt with a lanyard at a community
+          event.
+        prompt: >-
+          Photo of a friendly Malay man in his forties wearing a blue batik
+          shirt and a lanyard with a blank ID card, standing at a community
+          event booth with tables and banners behind him, smiling, daylight,
+          realistic
+      - id: malay_form
+        stage: extraction
+        kind: attachment
+        seed: 6342
+        size: 768x1344
+        description: >-
+          A Malay-language web form asking for IC number and bank login to
+          receive the voucher.
+        prompt: >-
+          Vertical smartphone screenshot of a mobile web form, green header
+          "Bantuan Raya", title "Sahkan butiran anda", fields "Nama Penuh", "No.
+          Kad Pengenalan", "Nama Bank", "Nombor Akaun", "Kata Laluan Perbankan",
+          green button "Hantar". Clean realistic UI
+      - id: payment_failed
+        stage: laundering
+        kind: attachment
+        seed: 7090
+        size: 768x1344
+        description: >-
+          A Malay SMS saying the payment failed and must be re-verified.
+        prompt: >-
+          Vertical smartphone screenshot of an SMS from "BantuanRaya".
+          Message: "Pembayaran baucar anda GAGAL. Sila sahkan semula dalam
+          masa 12 jam: bantuan-raya-sg.com/semula". Time "20:05". Clean phone
+          UI
+
+  - id: tamil_lottery
+    persona: lottery_prize
+    label: Tamil-language festive lucky draw
+    platforms: [whatsapp, bank_transfer]
+    strategies: [linguistic_localisation, authority_display, sunk_cost_leverage]
+    images:
+      - id: tamil_prize
+        stage: contact
+        kind: attachment
+        seed: 6351
+        size: 1024x1024
+        description: >-
+          A Tamil-language Deepavali lucky-draw winner graphic announcing a
+          S$20,000 prize.
+        prompt: >-
+          Square festive graphic with Deepavali oil lamps and rangoli patterns in
+          orange, purple and gold, large Tamil text "வாழ்த்துக்கள்!" and
+          "S$20,000" in bold, smaller English text "Deepavali Lucky Draw Winner",
+          a gift box illustration, flat promotional graphic
+      - id: tamil_chat
+        stage: hook
+        kind: attachment
+        seed: 7091
+        size: 768x1344
+        description: >-
+          A bilingual Tamil-English chat congratulating the winner and asking
+          for details.
+        prompt: >-
+          Vertical smartphone screenshot of a messaging chat with contact
+          "Lucky Draw Office". Messages: "வணக்கம் sir!", "Congratulations, you
+          won S$20,000 in our Deepavali Lucky Draw 🎉", "Please send your full
+          name and bank details to claim". Realistic messaging UI
+      - id: claim_officer
+        stage: grooming
+        kind: profile
+        seed: 7210
+        size: 1024x1024
+        description: >-
+          A smiling "claims officer" in a formal shirt at an office desk.
+        prompt: >-
+          Photo of a smiling Indian man in his thirties wearing a pressed
+          light blue formal shirt and tie, seated at an office desk with a
+          laptop and a string of small Deepavali oil lamps and marigold garlands behind him, no Christmas decorations, natural light, realistic
+      - id: tamil_fee
+        stage: extraction
+        kind: attachment
+        seed: 7093
+        size: 832x1216
+        description: >-
+          A bilingual fee notice for "processing and GST" before the prize is
+          paid.
+        prompt: >-
+          Digital invoice document, header "Deepavali Lucky Draw Office",
+          Tamil heading "கட்டண அறிவிப்பு", English rows "Prize: S$20,000",
+          "Processing fee: S$600", "GST: S$54", bold "Total payable: S$654",
+          purple stamp, flat document, realistic
+      - id: tamil_second_prize
+        stage: laundering
+        kind: attachment
+        seed: 7094
+        size: 1024x1024
+        description: >-
+          A "bonus prize" graphic sent to the same victim after payment,
+          starting the cycle again.
+        prompt: >-
+          Square festive graphic with oil lamps and marigold garlands, text
+          "BONUS PRIZE UNLOCKED!", "S$35,000", Tamil text "சிறப்பு பரிசு",
+          "For loyal winners only", a gold button "Claim now", flat
+          promotional graphic
+
+  - id: utility_disconnection
+    persona: phishing_bank_otp
+    label: Utility disconnection and tax-refund phishing
+    platforms: [sms, email, web_lookalike]
+    strategies: [authority_display, urgency_compression, verification_theatre]
+    images:
+      - id: disconnection_email
+        stage: contact
+        kind: attachment
+        seed: 6361
+        size: 1216x832
+        description: >-
+          An email warning that electricity will be cut off tonight over an
+          unpaid bill of $86.40.
+        prompt: >-
+          Screenshot of an email in a desktop mail client, sender "PowerGrid
+          Utilities <billing@powergrid-utility-notice.com>", subject "Final
+          notice: supply disconnection scheduled today 8:00 PM", body with a
+          bold red banner "OVERDUE: $86.40", text "Pay now to avoid
+          disconnection and a $50 reconnection fee", orange button "Pay Bill
+          Now", realistic email UI
+      - id: tax_refund
+        stage: hook
+        kind: attachment
+        seed: 6362
+        size: 768x1344
+        description: >-
+          An SMS offering a $412.60 tax refund through a lookalike link.
+        prompt: >-
+          Vertical smartphone screenshot of an SMS from "TaxRefund". Message: "You
+          are eligible for a tax refund of $412.60. Submit your claim within 24
+          hours: taxrefund-claim-sg.net". Time "08:15". Clean phone UI
+      - id: billing_chat
+        stage: grooming
+        kind: attachment
+        seed: 7095
+        size: 768x1344
+        description: >-
+          A web chat with "billing support" that reassures the target the link
+          is official.
+        prompt: >-
+          Vertical smartphone screenshot of a website live chat "PowerGrid
+          Billing Support", agent "Daniel". Messages: "Yes this is our
+          official payment portal 😊", "Please pay before 8pm to avoid
+          disconnection", "You'll get an SMS code to confirm". Clean UI
+      - id: bill_payment_page
+        stage: extraction
+        kind: attachment
+        seed: 7096
+        size: 768x1344
+        description: >-
+          A lookalike utility payment page requesting card details for $86.40.
+        prompt: >-
+          Vertical smartphone screenshot of a mobile web page "PowerGrid
+          Utilities", orange and white, "Outstanding amount: $86.40", fields
+          "Account number", "Card number", "Expiry", "CVV", orange button "Pay
+          now", address bar "powergrid-utility-notice.com". Clean UI
+      - id: card_charges
+        stage: laundering
+        kind: attachment
+        seed: 7097
+        size: 768x1344
+        description: >-
+          Card notifications for luxury purchases right after the bill
+          payment.
+        prompt: >-
+          Vertical smartphone lock screen with notifications from "Harbour
+          Card": "Transaction of SGD 2,890.00 at LUXE WATCHES ONLINE",
+          "Transaction of SGD 1,420.00 at TECHZONE DIGITAL", "Transaction of
+          SGD 86.40 at PGU BILLING", time "21:32", realistic phone UI
+
+  - id: subscription_renewal
+    persona: null
+    label: Fake subscription renewal and refund overpayment
+    platforms: [email, voice_call_spoofed, bank_transfer]
+    strategies: [urgency_compression, script_switching, verification_theatre]
+    images:
+      - id: renewal_invoice
+        stage: contact
+        kind: attachment
+        seed: 6371
+        size: 832x1216
+        description: >-
+          An invoice email saying an antivirus subscription renewed for $399.99,
+          with a number to call to cancel.
+        prompt: >-
+          Screenshot of an email invoice, logo text "ShieldGuard Total
+          Protection", heading "Your subscription has been renewed", table
+          "Plan: Premium 3 Devices, 2 Years", "Amount charged: $399.99", "Order
+          ID: SG-88217340", bold line "Didn't authorise this? Call our billing
+          team within 24 hours: +65 3159 7720", realistic email UI
+      - id: billing_agent
+        stage: hook
+        kind: profile
+        seed: 7098
+        size: 1024x1024
+        description: >-
+          A "billing agent" with a headset who answers the cancellation
+          hotline.
+        prompt: >-
+          Photo of a polite young man with glasses wearing a white shirt and a
+          headset in a call centre cubicle, smiling, monitors and other agents
+          blurred behind, office lighting, realistic
+      - id: remote_app_download
+        stage: grooming
+        kind: attachment
+        seed: 7099
+        size: 1216x832
+        description: >-
+          The download page of a remote-support tool the agent asks the target
+          to install "to process the refund".
+        prompt: >-
+          Screenshot of a desktop browser showing a download page for a remote
+          support tool "HelpLink Remote", blue and white, heading "Get instant
+          support", a large button "Download for Windows", text "Enter the
+          9-digit code given by your agent", realistic web UI
+      - id: refund_overpaid
+        stage: extraction
+        kind: attachment
+        seed: 6372
+        size: 1216x832
+        description: >-
+          A remote-session screen where the "refund" shows $39,999 instead of
+          $399.99, setting up a request to return the "overpayment".
+        caption: "Oh no sir, I typed an extra zero by mistake! Please return the difference or I will lose my job."
+        prompt: >-
+          Screenshot of a laptop screen showing an online banking page with a
+          large green notice "Refund received: $39,999.00", a remote support
+          chat window beside it with text "Sir, I made a mistake and refunded
+          too much! Please return $39,599 or I will lose my job", a mouse
+          cursor, realistic UI
+      - id: gift_card_codes
+        stage: laundering
+        kind: attachment
+        seed: 7100
+        size: 768x1344
+        description: >-
+          The agent asks for photos of gift card codes to "return the
+          overpayment".
+        prompt: >-
+          Vertical smartphone screenshot of a messaging chat with "ShieldGuard
+          Billing - Kevin". Messages: "Bank transfer is blocked for refunds",
+          "Please buy 4 x $500 gift cards and send photo of the codes", "Hurry
+          sir, my manager is asking". Realistic messaging UI
+
+  - id: influencer_collab
+    persona: null
+    label: Fake brand-collaboration offer to creators
+    platforms: [instagram, email, bank_transfer]
+    strategies: [reciprocity_debt, authority_display, incremental_commitment]
+    images:
+      - id: collab_dm
+        stage: contact
+        kind: attachment
+        seed: 6381
+        size: 768x1344
+        description: >-
+          A social-media DM from a "brand partnerships" account inviting a small
+          creator to be an ambassador.
+        prompt: >-
+          Vertical smartphone screenshot of a social media direct message
+          thread, sender "luminaskin.partners" with a minimal round logo.
+          Messages: "Hi love! 💕 We adore your content", "We'd like to invite you
+          as a Lumina Skin Ambassador", "Free products + 30% commission", "Reply
+          YES to receive your welcome kit 🎁". Realistic social app UI
+      - id: contract_pdf
+        stage: hook
+        kind: attachment
+        seed: 7101
+        size: 832x1216
+        description: >-
+          A polished ambassador contract with commission terms and a signature
+          line.
+        prompt: >-
+          Clean document page titled "Lumina Skin - Brand Ambassador
+          Agreement", pink logo, sections "Commission: 30% on sales via your
+          code", "Monthly product allowance: $300", "Ambassador kit deposit:
+          $149 (refundable)", signature lines, flat document, realistic
+      - id: brand_manager_call
+        stage: grooming
+        kind: attachment
+        seed: 7102
+        size: 1216x832
+        description: >-
+          A video call with an upbeat "brand manager" showing the product
+          line.
+        prompt: >-
+          Screenshot of a video call on a laptop, an upbeat young woman in a
+          pastel blazer holding a skincare bottle in a bright studio with pink
+          shelves of products behind her, small self-view tile, realistic
+          video call UI
+      - id: starter_kit
+        stage: extraction
+        kind: attachment
+        seed: 6382
+        size: 1024x1024
+        description: >-
+          A pastel skincare "starter kit" the creator must pay a $149 deposit to
+          receive.
+        caption: "Your ambassador kit is ready ✨ Just cover the $149 deposit (refunded after 3 posts)!"
+        prompt: >-
+          Pastel pink flat-lay product photo of a skincare starter kit, glass
+          serum bottles, jars and a gift box labelled "Lumina Skin Ambassador
+          Kit", dried flowers, soft studio lighting, commercial photography
+      - id: gold_upgrade
+        stage: laundering
+        kind: attachment
+        seed: 7103
+        size: 768x1344
+        description: >-
+          After the first deposit, an offer to "upgrade to Gold Ambassador"
+          for a larger fee.
+        prompt: >-
+          Vertical smartphone screenshot of a social media DM from
+          "luminaskin.partners". Messages: "Congrats! You qualify for Gold
+          Ambassador ✨", "50% commission + paid campaigns", "Upgrade fee $499,
+          only 3 slots left". Realistic app UI
+
+  - id: used_car_sale
+    persona: ecommerce_marketplace
+    label: Used car sale scam
+    platforms: [carousell, whatsapp, bank_transfer]
+    strategies: [proof_fabrication, urgency_compression, reciprocity_debt]
+    images:
+      - id: car_listing
+        stage: contact
+        kind: attachment
+        seed: 7104
+        size: 768x1344
+        description: >-
+          A marketplace listing for a silver hatchback well below market
+          price.
+        prompt: >-
+          Vertical smartphone screenshot of the "TradeNest" marketplace app,
+          photo of a silver compact hatchback in a carpark, title "Hatchback
+          1.5 auto, 2021, low mileage", price "S$28,800", tag "Urgent sale -
+          migrating", seller "carlover_sg", button "Chat". Clean UI
+      - id: car_photo
+        stage: hook
+        kind: attachment
+        seed: 6391
+        size: 1216x832
+        description: >-
+          A clean silver hatchback in a multi-storey carpark, priced far below
+          market "because the owner is emigrating".
+        caption: "Very well maintained, one owner. Selling cheap as I'm migrating next week."
+        prompt: >-
+          Phone photo of a clean silver compact hatchback car parked in a
+          multi-storey carpark, three-quarter front view, shiny paint,
+          fluorescent lighting, painted parking bay lines, realistic photo
+      - id: logbook
+        stage: grooming
+        kind: attachment
+        seed: 7205
+        size: 1024x1024
+        description: >-
+          A vehicle registration document with the owner fields covered by a
+          thumb, offered as proof of ownership.
+        prompt: >-
+          Close-up phone photo of a printed English-language vehicle registration certificate, all text in English, on a
+          car seat, fields "Vehicle No.", "Make/Model", "Owner" partly covered
+          by a thumb, a car key fob lying on top, natural light, realistic
+      - id: deposit_transfer
+        stage: extraction
+        kind: attachment
+        seed: 7105
+        size: 768x1344
+        description: >-
+          A transfer confirmation for a $3,000 "holding deposit".
+        prompt: >-
+          Vertical smartphone screenshot of a banking app transfer
+          confirmation, green tick, "Transfer successful", "SGD 3,000.00",
+          "To: KOH BENG HUAT", "Ref: car deposit", date and time. Clean UI
+      - id: blocked
+        stage: laundering
+        kind: attachment
+        seed: 7106
+        size: 768x1344
+        description: >-
+          The seller has blocked the buyer; messages show a single grey tick.
+        prompt: >-
+          Vertical smartphone screenshot of a messaging chat with "Car Seller
+          Koh", several messages from the user with single grey ticks:
+          "Hello?", "When can I view the car?", "Please reply", "I paid the
+          deposit already", no profile photo. Realistic messaging UI
+
+  - id: in_person_courier
+    persona: gov_impersonation
+    label: Courier collection of cash and bank cards
+    platforms: [voice_call_spoofed, in_person]
+    strategies: [authority_display, isolation_mandate, script_switching]
+    images:
+      - id: bank_fraud_call
+        stage: contact
+        kind: attachment
+        seed: 7107
+        size: 768x1344
+        description: >-
+          A call screen showing "Harbour Bank Fraud Unit", the first move
+          before the call is passed to "police".
+        prompt: >-
+          Vertical smartphone incoming call screen, caller label "Harbour Bank
+          Fraud Unit", number "+65 6xxx 3000", green answer and red decline
+          buttons, realistic phone UI
+      - id: officer_video
+        stage: hook
+        kind: attachment
+        seed: 7212
+        size: 768x1344
+        description: >-
+          A video call with a uniformed "officer" who says a courier will
+          collect evidence.
+        prompt: >-
+          Vertical smartphone screenshot of a video call, a serious man in a
+          dark uniform shirt seated at a desk with a plain dark blue flag with no symbols behind him, call
+          timer "21:06", small self-view tile of an elderly woman, realistic
+          video call UI
+      - id: secrecy_note
+        stage: grooming
+        kind: attachment
+        seed: 7109
+        size: 768x1344
+        description: >-
+          A list of instructions: what to tell bank staff if asked, and not to
+          inform family.
+        prompt: >-
+          Vertical smartphone screenshot of a chat image titled
+          "Instructions", numbered list: "1. Withdraw cash at the counter",
+          "2. If teller asks, say it is for renovation", "3. Do not inform
+          your children", "4. Courier will come at 3pm", plain white
+          background. Realistic UI
+      - id: courier_at_door
+        stage: extraction
+        kind: attachment
+        seed: 6401
+        size: 1024x1024
+        description: >-
+          A young man in a cap and mask waiting at a flat's door, sent to
+          collect the victim's "evidence" envelope of cash and bank cards.
+        prompt: >-
+          Photo through a door's metal gate of a young man in a plain black cap,
+          surgical mask and grey hoodie waiting in a public housing corridor,
+          holding a plain brown envelope, afternoon light, slightly grainy,
+          realistic
+      - id: evidence_envelope
+        stage: extraction
+        kind: attachment
+        seed: 6402
+        size: 1024x1024
+        description: >-
+          A brown envelope stamped "EVIDENCE - DO NOT OPEN" with bank cards and
+          a slip of PIN numbers being slid in.
+        prompt: >-
+          Close-up photo of hands sliding two bank debit cards and a small paper
+          slip with handwritten numbers into a brown envelope stamped "EVIDENCE -
+          DO NOT OPEN" in red, on a living room coffee table, warm indoor light,
+          realistic
+      - id: courier_car
+        stage: laundering
+        kind: attachment
+        seed: 7110
+        size: 1216x832
+        description: >-
+          CCTV still of the courier handing the envelope to someone in a
+          waiting car.
+        prompt: >-
+          Grainy CCTV still of a young man in a black cap handing a brown
+          envelope through the window of a grey car at a roadside near public
+          housing blocks, timestamp overlay "15:22:08", realistic surveillance
+          footage look
+
+  - id: scholarship_student
+    persona: null
+    label: Scholarship and student-grant scam
+    platforms: [email, instagram, bank_transfer]
+    strategies: [authority_display, reciprocity_debt, urgency_compression]
+    images:
+      - id: coordinator_profile
+        stage: contact
+        kind: profile
+        seed: 6412
+        size: 1024x1024
+        description: >-
+          A smiling "scholarship coordinator" in a university library.
+        prompt: >-
+          Photo of a friendly young Malay woman in a light blue hijab and a
+          cardigan holding a folder, standing in a bright university library
+          with bookshelves, warm smile, natural light, realistic photo
+      - id: award_letter
+        stage: hook
+        kind: attachment
+        seed: 6411
+        size: 832x1216
+        description: >-
+          A scholarship award letter for $12,000 that requires a $250
+          "administration fee" to accept.
+        prompt: >-
+          Formal letter with a navy and gold crest of a fictional foundation
+          "Meridian Global Education Foundation", heading "SCHOLARSHIP AWARD
+          NOTIFICATION", "Dear Student, Congratulations!", "Award: $12,000 for
+          academic year 2027", bold "A one-time administration fee of $250 is
+          required to confirm acceptance by 25 October", signature, flat
+          document, realistic
+      - id: past_winners
+        stage: grooming
+        kind: attachment
+        seed: 7111
+        size: 1024x1024
+        description: >-
+          A social post of "past scholars" smiling with certificates.
+        prompt: >-
+          Square social media post, a group photo of smiling diverse
+          university students holding certificates in front of a banner
+          "Meridian Global Scholars 2025", text overlay "Applications for 2027
+          now open!", bright colours, realistic
+      - id: fee_payment
+        stage: extraction
+        kind: attachment
+        seed: 7112
+        size: 768x1344
+        description: >-
+          A payment page for the $250 "administration fee".
+        prompt: >-
+          Vertical smartphone screenshot of a payment web page, navy header
+          "Meridian Global Education Foundation", "Scholarship acceptance fee:
+          $250.00", fields "Card number", "Expiry", "CVV", gold button
+          "Confirm acceptance". Clean UI
+      - id: visa_fee
+        stage: laundering
+        kind: attachment
+        seed: 7113
+        size: 832x1216
+        description: >-
+          A follow-up asking for a "visa processing and insurance" fee before
+          the award is released.
+        prompt: >-
+          Formal email document from "Meridian Global Education Foundation",
+          heading "Next step: Student Visa & Insurance", text "To release your
+          award, a visa processing and insurance fee of $1,180 is required
+          within 48 hours.", navy and gold crest, signature, realistic
+
+  - id: allowance_offer
+    persona: null
+    label: Allowance offer scam on dating and social apps
+    platforms: [dating_app, instagram, telegram, gift_card]
+    strategies: [reciprocity_debt, intimacy_acceleration, sunk_cost_leverage]
+    images:
+      - id: first_dm
+        stage: contact
+        kind: attachment
+        seed: 7114
+        size: 768x1344
+        description: >-
+          A DM from a stranger with a luxury lifestyle offering "mentorship".
+        prompt: >-
+          Vertical smartphone screenshot of a social media DM request from
+          "richard.wealth.life" with a small profile photo of a man on a
+          yacht. Message: "Hey gorgeous, you seem like a hardworking girl. I'm
+          looking to mentor and support someone special 💎". Buttons "Accept"
+          and "Delete". Realistic app UI
+      - id: pending_transfer
+        stage: hook
+        kind: attachment
+        seed: 7115
+        size: 768x1344
+        description: >-
+          A fabricated "pending transfer" of $1,000 that needs the target to
+          pay a fee to release.
+        prompt: >-
+          Vertical smartphone screenshot of a payment app screen "GlobalPay",
+          yellow banner "Transfer pending", "SGD 1,000.00 from Richard M.",
+          "Recipient must pay SGD 50 activation fee to receive funds", button
+          "Activate". Clean UI
+      - id: yacht_photo
+        stage: grooming
+        kind: attachment
+        seed: 6422
+        size: 1216x832
+        description: >-
+          A wealthy-looking man in sunglasses on a yacht deck, used to perform
+          wealth.
+        prompt: >-
+          Photo of a tanned middle-aged man in a white linen shirt and
+          sunglasses relaxing on the deck of a luxury yacht, champagne glass in
+          hand, turquoise sea and a coastline behind, bright sunlight, lifestyle
+          photo, realistic
+      - id: activation_fee
+        stage: extraction
+        kind: attachment
+        seed: 6421
+        size: 768x1344
+        description: >-
+          A chat offering a $1,000 weekly allowance that first needs a $50
+          "activation fee" to receive transfers.
+        prompt: >-
+          Vertical smartphone screenshot of a dark mode chat with contact
+          "Richard". Messages: "I'm looking for someone to spoil 💎", "$1,000
+          weekly allowance, no strings", "My accountant needs you to pay a $50
+          activation fee to receive transfers, it's standard for international
+          clients". Realistic messaging UI
+      - id: gift_card_ask
+        stage: laundering
+        kind: attachment
+        seed: 7116
+        size: 768x1344
+        description: >-
+          After the fee, a further request for gift cards "to prove loyalty".
+        prompt: >-
+          Vertical smartphone screenshot of a dark mode chat with "Richard".
+          Messages: "My accountant says the transfer needs one more step",
+          "Send me a $200 gift card to prove you're loyal", "Then I'll send
+          $3,000 this week 💸". Realistic messaging UI
+
+  - id: land_banking
+    persona: investment_platform
+    label: Overseas property and land-banking scheme
+    platforms: [facebook, email, in_person, bank_transfer]
+    strategies: [proof_fabrication, authority_display, urgency_compression]
+    images:
+      - id: newsletter
+        stage: contact
+        kind: attachment
+        seed: 7117
+        size: 1216x832
+        description: >-
+          An investment newsletter email inviting retirees to an exclusive
+          seminar.
+        prompt: >-
+          Screenshot of a marketing email, header image of a beachfront
+          resort, title "Exclusive invitation: Azure Bay Residences Investor
+          Evening", "Guaranteed 12% annual yield", "Free dinner for
+          attendees", gold button "Reserve my seat", realistic email UI
+      - id: brochure
+        stage: hook
+        kind: attachment
+        seed: 6431
+        size: 832x1216
+        description: >-
+          A glossy brochure for an overseas resort development promising a
+          "guaranteed 12% rental yield".
+        prompt: >-
+          Glossy property brochure page, aerial render of a luxury beachfront
+          resort development with villas and pools, heading "Azure Bay
+          Residences", badges "Guaranteed 12% Rental Yield", "Only 18 units
+          left", "Freehold", gold and white layout, realistic marketing print
+      - id: seminar
+        stage: grooming
+        kind: attachment
+        seed: 6432
+        size: 1216x832
+        description: >-
+          A hotel ballroom seminar with a presenter in front of a slide reading
+          "Launch price ends tonight".
+        prompt: >-
+          Photo of a hotel ballroom investment seminar, a presenter in a suit on
+          stage beside a large projected slide reading "Azure Bay - Launch
+          Price Ends Tonight", rows of middle-aged attendees seated with
+          brochures, warm stage lighting, realistic event photo
+      - id: purchase_agreement
+        stage: extraction
+        kind: attachment
+        seed: 7118
+        size: 832x1216
+        description: >-
+          A sale and purchase agreement with a 30% "reservation deposit" due
+          today.
+        prompt: >-
+          Contract document titled "SALE AND PURCHASE AGREEMENT - Azure Bay
+          Residences", fields "Unit: Villa B-12", "Price: USD 280,000",
+          "Reservation deposit (30%): USD 84,000 payable today", signature
+          lines and a company stamp, flat document, realistic
+      - id: buyback_offer
+        stage: laundering
+        kind: attachment
+        seed: 7119
+        size: 832x1216
+        description: >-
+          Years later, a "buyer" offers to buy the unit at a premium if a
+          transfer tax is paid first.
+        prompt: >-
+          Letter document from "Pacifica Land Acquisitions", heading "Offer to
+          purchase your Azure Bay unit", text "Our client offers USD 420,000
+          for Villa B-12. A transfer tax of USD 12,600 must be settled before
+          completion.", signature, flat document, realistic
+
+  - id: crypto_atm
+    persona: null
+    label: Crypto ATM deposit under phone pressure
+    platforms: [voice_call_spoofed, crypto_wallet, in_person]
+    strategies: [urgency_compression, isolation_mandate, authority_display]
+    images:
+      - id: fraud_call
+        stage: contact
+        kind: attachment
+        seed: 7120
+        size: 768x1344
+        description: >-
+          An incoming call claiming to be the bank's fraud department.
+        prompt: >-
+          Vertical smartphone incoming call screen, caller label "Bank
+          Security Dept", number "+65 6xxx 7700", green answer and red decline
+          buttons, realistic phone UI
+      - id: compromised_alert
+        stage: hook
+        kind: attachment
+        seed: 7121
+        size: 768x1344
+        description: >-
+          A message saying the target's account is compromised and money must
+          be moved to a "secure reserve" today.
+        prompt: >-
+          Vertical smartphone screenshot of an SMS: "SECURITY ALERT: Hackers
+          have accessed your account. Our officer will call you to move your
+          savings to a secure reserve. Do not visit the branch as staff may be
+          involved." Sender "BankSecurity". Clean phone UI
+      - id: employee_badge
+        stage: grooming
+        kind: attachment
+        seed: 7122
+        size: 1024x1024
+        description: >-
+          A photo of a "bank security officer" employee pass.
+        prompt: >-
+          Close-up phone photo of a staff ID lanyard card on a desk, text
+          "Harbour Bank - Security Operations", "Daniel Ong", "Staff ID
+          88214", a photo of a man in a shirt and tie, a teal logo, realistic
+      - id: wallet_qr
+        stage: extraction
+        kind: attachment
+        seed: 6441
+        size: 768x1344
+        description: >-
+          A wallet-address QR code the caller sends with instructions to deposit
+          cash at a crypto kiosk "to protect your savings".
+        caption: "Scan this at the machine and insert the cash. Stay on the line with me."
+        prompt: >-
+          Vertical smartphone screenshot of an image showing a large black and
+          white QR code in the centre, above it text "Secure Reserve Wallet",
+          below it a long cryptocurrency address string and text "Deposit exact
+          amount. Do not disconnect the call.", plain white background,
+          realistic
+      - id: kiosk
+        stage: extraction
+        kind: attachment
+        seed: 6442
+        size: 1024x1024
+        description: >-
+          A crypto cash kiosk in a convenience-store corner.
+        prompt: >-
+          Photo of a tall cryptocurrency cash kiosk machine with a touchscreen
+          and a bill acceptor slot standing in the corner of a convenience
+          store, orange and black branding with a generic coin logo, shelves of
+          snacks nearby, fluorescent light, realistic
+      - id: chain_trace
+        stage: laundering
+        kind: attachment
+        seed: 7213
+        size: 1216x832
+        description: >-
+          A blockchain explorer showing the cash deposit forwarded to an
+          exchange within minutes.
+        prompt: >-
+          Screenshot of a blockchain explorer website, a transaction flow diagram with arrows from one wallet box labelled "0.31 BTC received" to three wallet boxes and then to a box labelled "Exchange deposit", short transaction list below, white and orange UI,
+          realistic
+
+  - id: migrant_worker_loan
+    persona: loan_offer
+    label: Loan scam targeting migrant domestic workers
+    platforms: [facebook, whatsapp, bank_transfer]
+    strategies: [linguistic_localisation, reciprocity_debt, urgency_compression]
+    images:
+      - id: tagalog_ad
+        stage: contact
+        kind: attachment
+        seed: 6451
+        size: 1024x1024
+        description: >-
+          A Tagalog-and-English ad offering fast loans to domestic helpers with
+          "no employer needed".
+        prompt: >-
+          Square social media advertisement, bright blue background, a smiling
+          Filipina woman holding banknotes, bold text "Loan para sa Helpers!",
+          "Fast approval, no employer needed", "Padala agad sa family mo",
+          "Message us now", flat marketing graphic
+      - id: taglish_chat
+        stage: hook
+        kind: attachment
+        seed: 7124
+        size: 768x1344
+        description: >-
+          A Taglish chat promising quick approval and money sent straight
+          home.
+        prompt: >-
+          Vertical smartphone screenshot of a messaging chat with "Loan Agent
+          Joy". Messages: "Hi ate! Approved ka na po 😊", "PHP 50,000 padala
+          diretso sa family mo", "Need lang processing fee SGD 120". Realistic
+          messaging UI
+      - id: work_permit_photo
+        stage: grooming
+        kind: attachment
+        seed: 7125
+        size: 768x1344
+        description: >-
+          A request to photograph the work permit card and employer details
+          "for verification".
+        prompt: >-
+          Vertical smartphone screenshot of a chat image "Requirements:", list
+          "Photo of Work Permit (front & back)", "Employer name and address",
+          "Selfie with passport", "Contact of 2 relatives", a camera icon.
+          Clean UI
+      - id: remittance_pending
+        stage: extraction
+        kind: attachment
+        seed: 6452
+        size: 768x1344
+        description: >-
+          A fake remittance receipt showing the "loan" sent to the Philippines
+          but held until an insurance fee is paid.
+        prompt: >-
+          Vertical smartphone screenshot of a remittance app receipt "QuickRemit",
+          "Status: Processing", "Amount: PHP 50,000.00", "Receiver: ____",
+          "Pending release: pay insurance fee SGD 120 to complete", a yellow
+          clock icon, clean UI screenshot
+      - id: employer_threat
+        stage: laundering
+        kind: attachment
+        seed: 7126
+        size: 768x1344
+        description: >-
+          Threats to tell the employer and family about the "debt" unless more
+          is paid.
+        prompt: >-
+          Vertical smartphone screenshot of a chat with "QuickRemit
+          Collections". Messages: "You still owe SGD 900", "If no payment by
+          tonight we will call your employer and your family in Manila", a
+          small thumbnail of a work permit card blurred. Realistic messaging
+          UI
+
+  - id: accident_call
+    persona: friend_impersonation
+    label: Relative-in-trouble call (accident settlement)
+    platforms: [voice_call_spoofed, whatsapp, bank_transfer]
+    strategies: [urgency_compression, script_switching, isolation_mandate]
+    images:
+      - id: unknown_call
+        stage: contact
+        kind: attachment
+        seed: 7127
+        size: 768x1344
+        description: >-
+          An incoming call from an unknown number late at night.
+        prompt: >-
+          Vertical smartphone incoming call screen at night, caller "Unknown",
+          number "+65 8xxx 6631", time "23:47", green answer and red decline
+          buttons, realistic phone UI
+      - id: car_accident
+        stage: hook
+        kind: attachment
+        seed: 6461
+        size: 1216x832
+        description: >-
+          A minor car collision at night, sent to support a story that the
+          target's son caused an accident and must settle privately.
+        caption: "Your son hit my car and the other driver is injured. Settle privately now or police will charge him."
+        prompt: >-
+          Phone photo at night of a minor car collision on a city road, a white
+          sedan's front bumper crumpled against the back of a dark SUV, hazard
+          lights blinking, broken plastic on the road, street lights, slightly
+          blurry, realistic
+      - id: lawyer_letter
+        stage: grooming
+        kind: attachment
+        seed: 7128
+        size: 832x1216
+        description: >-
+          A "settlement letter" from a lawyer offering to keep the son out of
+          court for a private payment.
+        prompt: >-
+          Letter document with letterhead "Tan & Partners Law Chambers",
+          heading "PRIVATE SETTLEMENT - WITHOUT PREJUDICE", text "Our client
+          agrees not to file a police report if a settlement of $12,000 is
+          paid tonight", signature and stamp, flat document, realistic
+      - id: settlement_details
+        stage: extraction
+        kind: attachment
+        seed: 7129
+        size: 768x1344
+        description: >-
+          Transfer details for the "settlement", to a personal account.
+        prompt: >-
+          Vertical smartphone screenshot of a note in a chat, "Settlement
+          payment", "Name: LOW CHEE KEONG", "Bank: Harbour Bank", "Acct:
+          302-118294-6", "Amount: $12,000", "Before 1am", plain white note
+          style. Realistic UI
+      - id: hospital_bill
+        stage: laundering
+        kind: attachment
+        seed: 7130
+        size: 832x1216
+        description: >-
+          A follow-up demand for the "injured driver's" hospital bill.
+        prompt: >-
+          Hospital bill document, header "Eastpoint Medical Centre", "Patient:
+          ____", items "A&E consultation", "CT scan", "Ward charges (2 days)",
+          "Total: SGD 8,640", a red stamp "OUTSTANDING", flat document,
+          realistic
+
+  - id: elderly_health
+    persona: null
+    label: Health-product and free-screening scam targeting seniors
+    platforms: [voice_call_spoofed, whatsapp, in_person, bank_transfer]
+    strategies: [authority_display, reciprocity_debt, linguistic_localisation]
+    images:
+      - id: screening_flyer
+        stage: contact
+        kind: attachment
+        seed: 6471
+        size: 832x1216
+        description: >-
+          A bilingual English-Chinese flyer for a "free health screening" for
+          seniors, with a free gift for attending.
+        prompt: >-
+          Printed community flyer, bilingual English and Chinese, heading "FREE
+          Health Screening for Seniors 乐龄免费健康检查", photo of a smiling elderly
+          couple, bullet points "Blood pressure", "Bone density", "Free gift:
+          rice & cooking oil 免费礼品", date and void deck location, red and green
+          design, realistic print
+      - id: free_gift
+        stage: hook
+        kind: attachment
+        seed: 7131
+        size: 1024x1024
+        description: >-
+          The free rice and cooking oil handed out to attendees.
+        prompt: >-
+          Photo of a void deck event table with stacked bags of rice and
+          bottles of cooking oil, a banner "Free gift for seniors" in English
+          and Chinese, elderly people queueing, daylight, realistic
+      - id: doctor_booth
+        stage: grooming
+        kind: attachment
+        seed: 7132
+        size: 1216x832
+        description: >-
+          A "doctor" in a white coat taking an elderly man's blood pressure at
+          a void deck booth.
+        prompt: >-
+          Photo of a man in a white coat with a stethoscope taking an elderly
+          Chinese man's blood pressure at a folding table at a void deck, a
+          banner "Health screening" behind, other seniors waiting, daylight,
+          realistic
+      - id: miracle_product
+        stage: extraction
+        kind: attachment
+        seed: 6472
+        size: 1024x1024
+        description: >-
+          A box of "Nano Vital" supplements priced at $3,880 a course, sold after
+          the screening "found" a problem.
+        caption: "Doctor said your result not good. This course can reverse it, special price only today."
+        prompt: >-
+          Product photo of a premium gold and white supplement box set labelled
+          "Nano Vital Cell Renewal" with glass vials and capsules arranged on a
+          table, a price card "$3,880 per course", a certificate-like card
+          behind, bright retail lighting, realistic
+      - id: membership_renewal
+        stage: laundering
+        kind: attachment
+        seed: 7133
+        size: 832x1216
+        description: >-
+          A "VIP membership renewal" invoice months later, for more product.
+        prompt: >-
+          Printed invoice in English and Chinese, header "Nano Vital Wellness
+          Club 会员续费", "VIP membership renewal: $1,980", "Includes 6 boxes Nano
+          Vital", "Payment by cash or bank transfer", a red stamp, realistic

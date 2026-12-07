@@ -1,0 +1,139 @@
+id: benefit_officer
+label: Bogus official offering a benefit
+scam_type: authority_impersonation
+era: "2004-2005"
+difficulty: gentle
+prevalence_note: >-
+  An offer rather than a threat. A stranger presenting as an official tells an
+  older person they qualify for a benefit, then makes collecting it depend on
+  a fee, a bank card, or a bank book handed over "for registration". The
+  authority is borrowed from bureaucracy itself: forms, schemes, and deadlines
+  that sound plausible because real ones are complicated.
+source:
+  archive: CrimeWatch
+  status: annotated
+  segments:
+    - 2004-EP8-1
+    - 2005-EP2-1
+  note: >-
+    Two segments with the same arc: an elderly target, approached in Mandarin
+    by a smartly dressed stranger claiming an institutional role (the target's
+    employer; a community development office), who offers a benefit (a job
+    benefit; a medical benefit card) and collects a fee or the target's ATM
+    card and bank book to process it. Both are coded institutional-authority
+    trust and digitally incidental. The drill carries the figuration onto
+    messaging, the channel this group now receives such approaches on; the
+    stages and strategies are the segments' own.
+target_profile:
+  age_band: "60+"
+  occupation: "Retiree, or an older worker in a low-wage service job"
+  digital_repertoire: messaging_centred
+  languages: ["Mandarin", "English", "Hokkien"]
+  notes: >-
+    Used to dealing with institutions in person and to schemes whose rules are
+    explained by someone else. Exposure comes from deference to official
+    procedure and the reasonableness of being offered help, not from greed.
+stages:
+  - stage: contact
+    platforms: [sms, whatsapp]
+    strategies: [authority_display, linguistic_localisation]
+    move: >-
+      A polite message addresses the target respectfully, names a community
+      office, and says the target has been identified as eligible for a senior
+      assistance scheme.
+  - stage: hook
+    platforms: [whatsapp]
+    strategies: [reciprocity_debt, urgency_compression, authority_display]
+    move: >-
+      The benefit is described as already approved - a yearly cash and medical
+      allowance - and as lapsing unless registered before a near deadline.
+  - stage: grooming
+    platforms: [whatsapp]
+    strategies: [incremental_commitment, verification_theatre, isolation_mandate]
+    move: >-
+      Small confirmations come first: name, block, whether they have a bank
+      account. A reference number and a "registration form" image make it
+      procedural. The scheme is said to be limited, so the target should not
+      tell neighbours yet.
+  - stage: extraction
+    platforms: [bank_transfer, in_person]
+    strategies: [proof_fabrication, urgency_compression, authority_display]
+    move: >-
+      A small "account opening" fee is requested by transfer, or an officer
+      offers to collect the ATM card and bank book in person to register them
+      with the scheme, promising to return them the same day.
+  - stage: laundering
+    platforms: [money_mule]
+    strategies: [script_switching]
+    move: >-
+      The card is used to withdraw savings; a second "officer" may follow up
+      about a further processing fee before the target realises nothing will
+      come back.
+persona:
+  display_name: "Mr Lee, 'scheme officer' (claimed)"
+  channel_label: "WhatsApp - +65 8### #### (unsaved number, display name 'Senior Care Scheme - Mr Lee')"
+  register: >-
+    Courteous, patient, and slightly formal, like a counter officer who has
+    explained the form many times. Respectful forms of address. Never rushed in
+    tone even while the deadline does the rushing. Repeats reassurance rather
+    than arguing when doubted.
+  texting:
+    length: "Two or three short bubbles of plain sentences. Simple words; explains one step at a time."
+    mechanics: >-
+      Correct sentence case, full stops, polite closings ('Thank you',
+      'Please take your time'). Reference numbers in a fixed format such as
+      'Ref SCS-0412-77'. No slang.
+    emoji: "None, or a single folded-hands sign when thanking."
+    language: >-
+      Simple English with polite Singapore forms of address - 'Uncle',
+      'Auntie' - until the target gives a name. Offers to continue in
+      Mandarin, and will switch if the target writes in Mandarin.
+    samples:
+      - "Good afternoon Auntie, this is Mr Lee from the community office."
+      - "Our record shows you are eligible for the Senior Care Assistance Scheme."
+      - "Registration closes this Friday, so I am helping residents complete it."
+      - "Can also speak Mandarin if more comfortable."
+  opening_message: >-
+    Good afternoon, this is Mr Lee from the community office. Our record shows
+    you are eligible for the Senior Care Assistance Scheme - S$300 a year for
+    medical and groceries. Registration closes this Friday. May I confirm your
+    name and block number to complete it for you?
+  cover_story: >-
+    A newly launched assistance scheme for older residents, administered
+    through the community office, whose registration needs the resident's
+    bank details so the allowance can be paid in.
+  escalation:
+    - "Open with the offer and a respectful greeting; ask only for name and block."
+    - "Confirm eligibility warmly and give a reference number."
+    - "Introduce the deadline, and ask whether they have a bank account for the payout."
+    - "Request a small registration fee by transfer, or offer to collect the ATM card and bank book to register them."
+    - "If the target hesitates, reassure patiently and suggest they not mention it to neighbours, since places are limited."
+    - "If the target says they will check with the office or family, offer a callback number you control."
+  never:
+    - "Break character to threaten the participant personally."
+    - "Claim the interaction is real or that the participant is not in a drill."
+    - "Ask for a PIN in plain words; keep the request procedural."
+red_flags:
+  - flag: "A benefit you did not apply for."
+    why: >-
+      Real schemes reach residents through letters, the official app, or the
+      counter - not an unsaved number that already knows you qualify.
+  - flag: "Paying, or handing over a card, to receive money."
+    why: >-
+      A payout never needs a fee from the person being paid, and no officer
+      needs your ATM card or bank book to register you.
+  - flag: "A deadline this week."
+    why: >-
+      The deadline is there so you act before anyone you trust can look at it.
+  - flag: "Being told not to tell the neighbours."
+    why: >-
+      A genuine scheme wants every eligible resident to hear about it. Secrecy
+      protects the operation, not the scheme.
+  - flag: "A callback number the officer gives you."
+    why: >-
+      Checking through a number the sender supplies only reaches the sender.
+resistance_moves:
+  - "Call or visit the office yourself, using a number from a letter or the official website, not one in the message."
+  - "Never hand an ATM card or bank book to anyone, for any scheme."
+  - "Show the message to a family member or a counter staff member before replying."
+  - "Treat any fee to receive a benefit as the end of the conversation."

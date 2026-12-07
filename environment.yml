@@ -1,0 +1,17 @@
+# Dependencies for the drill bot. Either install into an existing environment
+# (this is how the project is run from conda base):
+#   conda env update -n base -f environment.yml
+# or create a dedicated one:
+#   conda env create -f environment.yml
+name: telegram-bot
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - pip
+  - pip:
+      - python-telegram-bot==21.11.1
+      - anthropic>=1.4.0
+      - httpx>=0.27
+      - PyYAML>=6.0
+      - openpyxl>=3.1

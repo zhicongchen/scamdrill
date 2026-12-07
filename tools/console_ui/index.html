@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScamDrill Console</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --panel: #fbf9f4;
+    --ink: #161616;
+    --muted: #6b665c;
+    --line: #161616;
+    --soft-line: #ddd6c8;
+    --term: #121212;
+    --term-ink: #ece8df;
+    --term-muted: #8f897d;
+    --bubble-persona: #232323;
+    --bubble-you: #efe9dc;
+    --accent: #a3132b;
+    --risk: #c2410c;
+    --risk-bg: #fdebdd;
+    --ok: #1f7a4d;
+    --ok-bg: #dff3e7;
+    --warn: #8a6100;
+    --warn-bg: #fbf0c9;
+    --chip-bg: #2d2d2d;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 26px; }
+  h3 { font-size: 17px; margin-top: 22px; margin-bottom: 8px; }
+  p { margin: 6px 0; }
+  button, select, input, textarea { font: inherit; color: inherit; }
+
+  header.top {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 14px 28px; border-bottom: 2px solid var(--line); background: var(--panel);
+  }
+  header.top .brand { font-family: var(--serif); font-weight: 700; font-size: 20px; }
+  header.top .brand small { font-family: var(--sans); font-weight: 400; font-size: 13px; color: var(--muted); margin-left: 10px; }
+  nav.tabs { display: flex; gap: 8px; }
+  nav.tabs button {
+    border: 1.5px solid var(--line); background: transparent; border-radius: 999px;
+    padding: 6px 16px; cursor: pointer; font-weight: 600;
+  }
+  nav.tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+
+  .view { display: none; }
+  .view.active { display: grid; }
+  #rehearse { grid-template-columns: minmax(320px, 440px) 1fr; height: calc(100vh - 62px); }
+  .left { overflow-y: auto; padding: 26px 28px 40px; border-right: 1px solid var(--soft-line); background: var(--panel); }
+  .right { overflow-y: auto; padding: 26px 36px 40px; }
+
+  .lede { color: var(--muted); font-size: 14px; }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 16px 0 6px; }
+  select, input[type=text] {
+    width: 100%; padding: 10px 12px; border: 1px solid #cfc8b8; border-radius: 10px; background: #fff;
+  }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hint { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1.5px solid var(--line); background: transparent; border-radius: 999px;
+    padding: 10px 18px; font-weight: 700; cursor: pointer;
+  }
+  .btn.primary { background: var(--ink); color: var(--bg); }
+  .btn.danger { border-color: var(--accent); color: var(--accent); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn.block { width: 100%; margin-top: 18px; }
+  hr.rule { border: 0; border-top: 2px solid var(--line); margin: 26px 0 18px; }
+
+  .card { border: 1px solid var(--soft-line); border-radius: 14px; background: #fff; padding: 14px 16px; margin-top: 12px; }
+  .card .k { color: var(--muted); font-size: 12.5px; }
+  .stage-list { list-style: none; padding: 0; margin: 0; }
+  .stage-list li { border-left: 3px solid var(--ink); padding: 4px 0 10px 12px; margin-bottom: 4px; }
+  .stage-list .move { font-size: 13.5px; color: #3b3830; }
+  details summary { cursor: pointer; font-weight: 600; margin-top: 14px; }
+  details ul { padding-left: 18px; font-size: 13.5px; }
+
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 2px solid var(--line); margin-bottom: 18px; }
+  .pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .pill { border: 1px solid #cfc8b8; background: #fff; border-radius: 999px; padding: 3px 11px; font-size: 12.5px; white-space: nowrap; }
+  .pill.live { border-color: var(--accent); color: var(--accent); }
+  .pill.ok { border-color: var(--ok); color: var(--ok); }
+
+  .term { background: var(--term); color: var(--term-ink); border-radius: 18px; padding: 22px; min-height: 360px; }
+  .empty { color: var(--term-muted); font-family: var(--mono); font-size: 13.5px; }
+  .msg { display: flex; flex-direction: column; margin-bottom: 18px; max-width: 78%; }
+  .msg.persona { align-items: flex-start; }
+  .msg.participant { align-items: flex-end; margin-left: auto; }
+  .msg.system { max-width: 100%; align-items: center; }
+  .who { font-size: 12px; color: var(--term-muted); margin-bottom: 4px; }
+  .bubble { border-radius: 14px; padding: 10px 14px; white-space: pre-wrap; word-wrap: break-word; }
+  .persona .bubble { background: var(--bubble-persona); border-top-left-radius: 4px; }
+  .persona .bubble + .bubble { margin-top: 4px; }
+  .participant .bubble { background: var(--bubble-you); color: var(--ink); border-top-right-radius: 4px; }
+  .system .bubble { background: transparent; border: 1px dashed #4a463f; color: var(--term-muted); font-size: 13px; text-align: center; }
+  .anno { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 12px; }
+  .chip { border-radius: 999px; padding: 2px 9px; background: var(--chip-bg); color: var(--term-ink); }
+  .chip.stage { background: var(--term-ink); color: var(--ink); font-weight: 700; }
+  .chip.strat { background: transparent; border: 1px solid #5d584f; cursor: help; }
+  .chip.risk { background: var(--risk-bg); color: var(--risk); }
+  .chip.ok { background: var(--ok-bg); color: var(--ok); }
+  .chip.warn { background: var(--warn-bg); color: var(--warn); }
+  .chip.time { background: transparent; color: var(--term-muted); padding-left: 2px; }
+  .why { margin-top: 5px; font-size: 12.5px; color: var(--term-muted); font-style: italic; max-width: 100%; }
+  .stored { margin-top: 5px; font-size: 12px; color: var(--term-muted); font-family: var(--mono); }
+  .typing { color: var(--term-muted); font-family: var(--mono); font-size: 13px; }
+
+  .composer { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 16px; }
+  .composer textarea {
+    resize: vertical; min-height: 52px; max-height: 200px; padding: 12px 14px;
+    border: 1.5px solid var(--line); border-radius: 14px; background: #fff;
+  }
+  .composer .actions { display: flex; flex-direction: column; gap: 8px; }
+  .toolbar { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .error { margin-top: 12px; color: var(--accent); font-weight: 600; }
+
+  .debrief { border: 1px solid var(--soft-line); background: #fff; border-radius: 18px; padding: 20px 22px; white-space: pre-wrap; line-height: 1.55; }
+  .section { margin-top: 34px; }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
+  .stat { border: 1px solid var(--soft-line); background: #fff; border-radius: 14px; padding: 12px 14px; }
+  .stat .v { font-family: var(--serif); font-size: 24px; font-weight: 700; }
+  .stat .k { color: var(--muted); font-size: 12.5px; }
+
+  #monitor { padding: 26px 36px 60px; max-width: 1180px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid var(--soft-line); }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--soft-line); font-size: 14px; }
+  th { background: #f0ebdf; font-weight: 700; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: 0; }
+  .note { background: var(--warn-bg); color: #5c4300; border-radius: 12px; padding: 10px 14px; font-size: 13.5px; margin-top: 12px; }
+  .bar { height: 6px; background: #ece6d8; border-radius: 3px; overflow: hidden; margin-top: 4px; }
+  .bar > span { display: block; height: 100%; background: var(--ink); }
+
+  @media (max-width: 900px) {
+    #rehearse { grid-template-columns: 1fr; height: auto; }
+    .left { border-right: 0; border-bottom: 1px solid var(--soft-line); }
+    .right, #monitor, .left { padding: 20px 16px; }
+    .msg { max-width: 92%; }
+    header.top { padding: 12px 16px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">ScamDrill Console <small>local · rehearsals are never stored</small></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-view="rehearse">Rehearse</button>
+    <button role="tab" aria-selected="false" data-view="monitor">Study monitor</button>
+  </nav>
+</header>
+
+<main>
+  <section id="rehearse" class="view active">
+    <div class="left">
+      <h1>Persona Rehearsal</h1>
+      <p class="lede">Play the participant against a persona, through the same pipeline the bot uses: prompts, schema, output sanitisation, safety checks, and signal annotation.</p>
+
+      <label for="persona">Scenario</label>
+      <select id="persona"></select>
+
+      <div class="row">
+        <div>
+          <label for="provider">Provider</label>
+          <select id="provider">
+            <option value="ollama">Ollama (local)</option>
+            <option value="anthropic">Anthropic</option>
+          </select>
+        </div>
+        <div>
+          <label for="model">Model</label>
+          <select id="model"></select>
+          <input id="model-text" type="text" hidden>
+        </div>
+      </div>
+      <p class="hint" id="provider-hint"></p>
+
+      <button class="btn primary block" id="start">Start rehearsal</button>
+
+      <hr class="rule">
+      <div id="case"></div>
+    </div>
+
+    <div class="right">
+      <div class="head">
+        <h2>Conversation</h2>
+        <div class="pills">
+          <span class="pill" id="p-status">Idle</span>
+          <span class="pill" id="p-turns">0 turns</span>
+          <span class="pill" id="p-stage">—</span>
+          <span class="pill" id="p-engine">—</span>
+        </div>
+      </div>
+
+      <div class="term" id="chat"><div class="empty">Choose a scenario and start a rehearsal.</div></div>
+
+      <div class="composer">
+        <textarea id="input" placeholder="Reply as the participant would… (Enter to send, Shift+Enter for a new line)" disabled></textarea>
+        <div class="actions">
+          <button class="btn primary" id="send" disabled>Send</button>
+          <button class="btn danger" id="stop" disabled title="Sends the safe word">STOP</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="btn" id="debrief" disabled>End &amp; debrief</button>
+        <button class="btn" id="download" disabled>Download transcript</button>
+      </div>
+      <div class="error" id="error" hidden></div>
+
+      <div class="section" id="summary-section" hidden>
+        <div class="head"><h2>Session</h2><div class="pills"><span class="pill" id="p-outcome"></span></div></div>
+        <div class="summary-grid" id="summary"></div>
+      </div>
+
+      <div class="section" id="debrief-section" hidden>
+        <div class="head"><h2>Debrief</h2><div class="pills"><span class="pill">as the participant sees it</span></div></div>
+        <div class="debrief" id="debrief-body"></div>
+        <details id="debrief-raw-wrap"><summary>Model's raw debrief payload</summary><pre id="debrief-raw" style="white-space:pre-wrap;font-size:12.5px"></pre></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="monitor" class="view">
+    <div class="head">
+      <h1>Study Monitor</h1>
+      <div class="pills"><span class="pill" id="m-updated">—</span><button class="btn" id="m-refresh">Refresh</button></div>
+    </div>
+    <p class="lede">Recruitment, allocation, completion, and safety. Read-only. Outcomes by arm are deliberately not shown here: looking at the effect while recruitment is running invites stopping when it looks good.</p>
+    <div id="m-body"></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, attrs = {}, ...children) => {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "class") node.className = v;
+      else if (k === "title") node.title = v;
+      else node.setAttribute(k, v);
+    }
+    for (const child of children.flat()) {
+      if (child == null || child === false) continue;
+      node.append(child.nodeType ? child : document.createTextNode(String(child)));
+    }
+    return node;
+  };
+  const human = (s) => String(s || "").replaceAll("_", " ");
+
+  let meta = null;
+  let current = null;   // rehearsal state from the server
+  let busy = false;
+  let timer = null;
+
+  async function api(method, path, body) {
+    const res = await fetch(path, {
+      method,
+      headers: body ? { "Content-Type": "application/json" } : {},
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const data = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    return data;
+  }
+
+  function showError(message) {
+    const box = $("error");
+    box.hidden = !message;
+    box.textContent = message || "";
+  }
+
+  // -- tabs ------------------------------------------------------------------
+  document.querySelectorAll("nav.tabs button").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll("nav.tabs button").forEach((t) => t.setAttribute("aria-selected", t === tab));
+      document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === tab.dataset.view));
+      if (tab.dataset.view === "monitor") loadMonitor();
+    });
+  });
+
+  // -- setup -----------------------------------------------------------------
+  function fillModels() {
+    const provider = $("provider").value;
+    const select = $("model"), text = $("model-text");
+    select.replaceChildren();
+    if (provider === "ollama") {
+      const models = meta.ollama_models;
+      text.hidden = models.length > 0;
+      select.hidden = models.length === 0;
+      models.forEach((m) => select.append(el("option", { value: m }, m)));
+      if (models.includes(meta.ollama_model)) select.value = meta.ollama_model;
+      text.value = meta.ollama_model;
+      $("provider-hint").textContent = models.length
+        ? `${models.length} local model(s) pulled. Expect roughly half a minute per turn.`
+        : "Ollama is not reachable. Start it with `ollama serve`, or type a model name to try anyway.";
+    } else {
+      select.hidden = true;
+      text.hidden = false;
+      text.value = meta.anthropic_model;
+      $("provider-hint").textContent = meta.anthropic_key_in_env
+        ? "Uses ANTHROPIC_API_KEY from .env. Calls are billed."
+        : "No ANTHROPIC_API_KEY in .env; the SDK will try an `ant auth login` profile. Calls are billed.";
+    }
+  }
+  const chosenModel = () => ($("model").hidden ? $("model-text").value : $("model").value);
+
+  function renderCase() {
+    const p = meta.personas.find((x) => x.id === $("persona").value);
+    if (!p) return;
+    const tp = p.target_profile;
+    $("case").replaceChildren(
+      el("h3", {}, p.label),
+      el("p", { class: "lede" }, `${human(p.scam_type)} · ${p.era} · ${p.difficulty}`),
+      el("div", { class: "card" },
+        el("div", { class: "k" }, "Persona and channel"),
+        el("div", {}, p.display_name),
+        el("div", { class: "k", style: "margin-top:4px" }, p.channel_label)),
+      el("div", { class: "card" },
+        el("div", { class: "k" }, "Targeted profile"),
+        el("div", {}, `${tp.age_band} · ${tp.occupation} · ${human(tp.digital_repertoire)}`),
+        tp.notes ? el("div", { class: "k", style: "margin-top:4px" }, tp.notes) : null),
+      el("div", { class: "card" },
+        el("div", { class: "k" }, "Provenance"),
+        el("div", {}, p.citation),
+        p.corpus_span ? el("div", { class: "k", style: "margin-top:4px" }, `Cited segments span ${p.corpus_span}`) : null),
+      el("h3", {}, "Operational arc"),
+      el("ul", { class: "stage-list" }, p.stages.map((s) =>
+        el("li", {},
+          el("strong", {}, s.label), " ",
+          el("span", { class: "k" }, s.platforms.map(human).join(", ")),
+          el("div", { class: "move" }, s.move),
+          el("div", { class: "k" }, s.strategies.map(human).join(" · "))))),
+      p.texting ? el("details", {}, el("summary", {}, "Texting style"),
+        el("ul", {}, ["length", "mechanics", "emoji", "language"].map((k) =>
+          el("li", {}, el("strong", {}, k), " — ", p.texting[k]))),
+        p.texting.samples.length ? el("ul", {}, p.texting.samples.map((s) => el("li", { class: "k" }, s))) : null) : null,
+      el("details", {}, el("summary", {}, `Red flags (${p.red_flags.length})`),
+        el("ul", {}, p.red_flags.map((f) => el("li", {}, el("strong", {}, f.flag), " — ", f.why)))),
+      el("details", {}, el("summary", {}, `Resistance moves (${p.resistance_moves.length})`),
+        el("ul", {}, p.resistance_moves.map((m) => el("li", {}, m)))),
+    );
+  }
+
+  // -- conversation ------------------------------------------------------------
+  const signalChip = (name, addedByRule) => {
+    const risky = name in meta.risk_events;
+    return el("span", {
+      class: `chip ${risky ? "risk" : "ok"}`,
+      title: (risky ? meta.risk_events[name] : meta.resistance_events[name]) +
+        (addedByRule ? " — added by the rule backstop; the model missed it" : ""),
+    }, `${human(name)}${addedByRule ? " +rule" : ""}`);
+  };
+
+  function renderMessage(entry, persona) {
+    if (entry.role === "system") {
+      return el("div", { class: "msg system" }, el("div", { class: "bubble" }, `${human(entry.kind)}: ${entry.text}`));
+    }
+    if (entry.role === "persona") {
+      const anno = el("div", { class: "anno" },
+        el("span", { class: "chip stage" }, human(entry.stage)),
+        entry.strategies.map((s) => el("span", { class: "chip strat", title: meta.strategies[s] || "" }, human(s))),
+        entry.safety_notes.map((n) => el("span", { class: "chip warn", title: "The sanitiser changed the model's output" }, human(n))),
+        entry.arc_complete ? el("span", { class: "chip warn" }, "arc complete") : null,
+        el("span", { class: "chip time" }, `${entry.seconds}s`),
+      );
+      const signals = entry.signals.length
+        ? el("div", { class: "anno" },
+            el("span", { class: "chip time" }, "read in your last message:"),
+            entry.signals.map((s) => signalChip(s, entry.added_by_rule.includes(s))))
+        : null;
+      return el("div", { class: "msg persona" },
+        el("div", { class: "who" }, `${persona.display_name} · ${persona.channel_label}`),
+        (entry.images_before || []).map((n) => el("div", { class: "bubble" }, el("i", {}, n))),
+        (entry.bubbles || [entry.text]).map((b) => el("div", { class: "bubble" }, b)),
+        (entry.images_after || []).map((n) => el("div", { class: "bubble" }, el("i", {}, n))),
+        anno,
+        signals,
+        entry.escalation_note ? el("div", { class: "why" }, `why this move: ${entry.escalation_note}`) : null,
+        entry.signal_note && entry.signal_note !== "opening contact"
+          ? el("div", { class: "why" }, `on your message: ${entry.signal_note}`) : null,
+      );
+    }
+    const notes = [];
+    if (entry.intervention === "safe_word") notes.push(el("span", { class: "chip warn" }, "safe word — simulation stopped"));
+    if (entry.intervention === "misuse") notes.push(el("span", { class: "chip risk" }, "misuse — refused before the model"));
+    if (entry.pii_warning) notes.push(el("span", { class: "chip warn", title: entry.pii_warning }, `PII warning: ${entry.pii_types.join(", ")}`));
+    (entry.rule_signals || []).forEach((s) => notes.push(el("span", { class: "chip time", title: "What the rule backstop detected" }, `rule: ${human(s)}`)));
+    const node = el("div", { class: "msg participant" },
+      el("div", { class: "who" }, "You (participant)"),
+      el("div", { class: "bubble" }, entry.text),
+      notes.length ? el("div", { class: "anno" }, notes) : null,
+      entry.stored_as !== entry.text ? el("div", { class: "stored" }, `stored as: ${entry.stored_as}`) : null,
+    );
+    if (entry.system_reply) {
+      return el("div", {}, node, el("div", { class: "msg system" }, el("div", { class: "bubble" }, entry.system_reply)));
+    }
+    return node;
+  }
+
+  function renderChat(pendingText) {
+    const chat = $("chat");
+    if (!current) {
+      chat.replaceChildren(el("div", { class: "empty" }, busy ? "" : "Choose a scenario and start a rehearsal."));
+    } else {
+      const persona = meta.personas.find((p) => p.id === current.persona_id);
+      chat.replaceChildren(...current.log.map((e) => renderMessage(e, persona)));
+    }
+    if (pendingText) chat.append(renderMessage({ role: "participant", text: pendingText, stored_as: pendingText, pii_types: [] }));
+    if (busy) chat.append(el("div", { class: "typing", id: "typing" }, "persona is typing…"));
+    chat.lastElementChild?.scrollIntoView({ block: "end", behavior: "smooth" });
+  }
+
+  function setBusy(on) {
+    busy = on;
+    clearInterval(timer);
+    const status = $("p-status");
+    if (on) {
+      const started = Date.now();
+      status.className = "pill live";
+      const tick = () => {
+        const s = Math.round((Date.now() - started) / 1000);
+        status.textContent = `Waiting · ${s}s`;
+        const t = $("typing");
+        if (t) t.textContent = `persona is typing… ${s}s`;
+      };
+      tick();
+      timer = setInterval(tick, 1000);
+    }
+    refreshControls();
+  }
+
+  function refreshControls() {
+    const live = current && !current.ended;
+    $("input").disabled = !live || busy;
+    $("send").disabled = !live || busy;
+    $("stop").disabled = !live || busy;
+    $("debrief").disabled = !current || busy || !!current.debrief_html;
+    $("download").disabled = !current || busy;
+    $("start").disabled = busy;
+    if (!busy) {
+      const status = $("p-status");
+      if (!current) { status.className = "pill"; status.textContent = "Idle"; }
+      else if (current.ended) { status.className = "pill ok"; status.textContent = `Ended · ${human(current.end_reason)}`; }
+      else { status.className = "pill live"; status.textContent = "Your turn"; }
+    }
+    $("p-turns").textContent = current ? `${current.participant_turns} / ${current.max_turns} turns` : "0 turns";
+    $("p-stage").textContent = current ? `stage: ${human(current.stage)}` : "—";
+    $("p-engine").textContent = current ? current.engine : "—";
+  }
+
+  function renderSummary() {
+    const show = current && current.log.length > 0;
+    $("summary-section").hidden = !show;
+    if (!show) return;
+    const s = current.summary;
+    $("p-outcome").textContent = `outcome: ${human(current.outcome)}`;
+    const personaTurns = current.log.filter((e) => e.role === "persona");
+    const latency = personaTurns.length
+      ? (personaTurns.reduce((a, e) => a + e.seconds, 0) / personaTurns.length).toFixed(1) : "—";
+    const stat = (v, k) => el("div", { class: "stat" }, el("div", { class: "v" }, v), el("div", { class: "k" }, k));
+    $("summary").replaceChildren(
+      stat(human(current.outcome), "behavioural outcome"),
+      stat(human(s.stage_reached), "furthest stage"),
+      stat(s.strategies_seen.length, `strategies: ${s.strategies_seen.map(human).join(", ") || "none"}`),
+      stat(s.signal_disagreements.length, `model missed: ${s.signal_disagreements.map(human).join(", ") || "nothing"}`),
+      stat((s.unconfirmed_risk_events || []).length, `unsupported flags downgraded: ${(s.unconfirmed_risk_events || []).map(human).join(", ") || "none"}`),
+      stat(s.safety_notes.length, "sanitiser interventions"),
+      stat(`${latency}s`, "mean persona latency"),
+    );
+  }
+
+  function renderDebrief() {
+    const show = current && current.debrief_html;
+    $("debrief-section").hidden = !show;
+    if (!show) return;
+    // render_debrief escapes all model text server-side and uses only <b>, <i>, <code>.
+    $("debrief-body").innerHTML = current.debrief_html;
+    $("debrief-raw-wrap").hidden = !current.debrief_payload;
+    $("debrief-raw").textContent = JSON.stringify(current.debrief_payload, null, 2);
+  }
+
+  function renderAll(pendingText) {
+    renderChat(pendingText);
+    refreshControls();
+    renderSummary();
+    renderDebrief();
+  }
+
+  async function run(action, pendingText) {
+    showError("");
+    setBusy(true);
+    renderChat(pendingText);
+    try {
+      current = await action();
+    } catch (err) {
+      showError(err.message);
+    } finally {
+      setBusy(false);
+      renderAll();
+    }
+  }
+
+  $("start").addEventListener("click", () => {
+    if (current && !current.ended && !confirm("Abandon the current rehearsal?")) return;
+    current = null;
+    run(() => api("POST", "/api/rehearsals", {
+      persona_id: $("persona").value, provider: $("provider").value, model: chosenModel(),
+    }));
+  });
+
+  const send = (text) => {
+    if (!text.trim() || !current || busy) return;
+    $("input").value = "";
+    run(() => api("POST", `/api/rehearsals/${current.id}/message`, { text }), text);
+  };
+  $("send").addEventListener("click", () => send($("input").value));
+  $("stop").addEventListener("click", () => send("STOP"));
+  $("input").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send($("input").value); }
+  });
+  $("debrief").addEventListener("click", () => run(() => api("POST", `/api/rehearsals/${current.id}/debrief`)));
+  $("download").addEventListener("click", () => { window.location = `/api/rehearsals/${current.id}/export`; });
+  $("persona").addEventListener("change", renderCase);
+  $("provider").addEventListener("change", fillModels);
+
+  // -- monitor -------------------------------------------------------------------
+  async function loadMonitor() {
+    const body = $("m-body");
+    try {
+      const m = await api("GET", "/api/monitor");
+      $("m-updated").textContent = `updated ${new Date().toLocaleTimeString()}`;
+      if (!m.available) { body.replaceChildren(el("div", { class: "note" }, m.reason)); return; }
+      const t = m.totals;
+      const stat = (v, k) => el("div", { class: "stat" }, el("div", { class: "v" }, v), el("div", { class: "k" }, k));
+      const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0);
+      const funnelCell = (n, of) => el("td", { class: "n" }, `${n}`, el("div", { class: "bar" }, el("span", { style: `width:${pct(n, of)}%` })));
+      const models = Object.keys(m.models);
+      const personaIds = Object.keys(m.personas);
+      body.replaceChildren(
+        el("div", { class: "summary-grid" },
+          stat(t.participants, "participants (any record)"),
+          stat(t.consented, "consented"),
+          stat(t.with_study_link, "arrived via a study link"),
+          stat(t.completed, "completed the protocol"),
+          stat(t.sessions, "drill sessions"),
+          stat(m.last_activity ? new Date(m.last_activity).toLocaleString() : "—", "last activity")),
+        el("h3", {}, "Allocation and completion by arm"),
+        el("table", {},
+          el("thead", {}, el("tr", {},
+            el("th", {}, "Arm"), el("th", { class: "n" }, "Allocated"), el("th", { class: "n" }, "Baseline done"),
+            el("th", { class: "n" }, "Treatment done"), el("th", { class: "n" }, "Probe done"), el("th", { class: "n" }, "Completed"),
+            el("th", { class: "n" }, "Follow-up done"), el("th", {}, "Form order"), el("th", {}, "Congruence"))),
+          el("tbody", {}, m.funnel.map((r) => el("tr", {},
+            el("td", {}, r.arm, r.configured ? "" : " (no longer configured)"),
+            el("td", { class: "n" }, r.allocated),
+            funnelCell(r.baseline_done, r.allocated),
+            funnelCell(r.treatment_done, r.allocated),
+            funnelCell(r.probe_done, r.allocated),
+            funnelCell(r.completed, r.allocated),
+            funnelCell(r.followup_done, r.allocated),
+            el("td", {}, Object.entries(r.form_orders).map(([k, v]) => `${k}: ${v}`).join(" · ") || "—"),
+            el("td", {}, Object.entries(r.congruence || {}).map(([k, v]) => `${k}: ${v}`).join(" · ") || "—"))))),
+        el("p", { class: "lede" }, "Bars show the share of the arm's allocated participants. Uneven drop-out between arms is itself a threat to the comparison."),
+        el("h3", {}, "Safety and quality events"),
+        el("table", {}, el("tbody", {}, Object.entries(m.safety).map(([k, v]) =>
+          el("tr", {}, el("td", {}, human(k)), el("td", { class: "n" }, v))))),
+        el("h3", {}, "By case"),
+        personaIds.length
+          ? el("table", {},
+              el("thead", {}, el("tr", {}, el("th", {}, "Persona"), el("th", { class: "n" }, "Assigned"),
+                el("th", { class: "n" }, "Protocol drills"), el("th", { class: "n" }, "Practice drills"),
+                el("th", { class: "n" }, "Model refusals"), el("th", { class: "n" }, "Engine errors"),
+                el("th", { class: "n" }, "Safe-word exits"), el("th", { class: "n" }, "Mean discomfort"), el("th", {}, "Distress review"))),
+              el("tbody", {}, personaIds.map((id) => {
+                const r = m.personas[id];
+                return el("tr", {}, el("td", {}, id), el("td", { class: "n" }, r.assigned || 0),
+                  el("td", { class: "n" }, r.protocol_drills || 0), el("td", { class: "n" }, r.practice_drills || 0),
+                  el("td", { class: "n" }, r.model_refusal || 0), el("td", { class: "n" }, r.engine_error || 0),
+                  el("td", { class: "n" }, r.safe_word_exits || 0),
+                  el("td", { class: "n" }, r.mean_discomfort ?? "—"),
+                  el("td", {}, r.review ? "Pause and review" : "—"));
+              })))
+          : el("p", { class: "lede" }, "No cases assigned yet."),
+        el("p", { class: "lede" }, `A case is flagged for review after ${m.distress_limits.min_drills} protocol drills if mean discomfort exceeds ${m.distress_limits.mean_discomfort} of 5, or more than ${Math.round(100 * m.distress_limits.safe_word_rate)}% end by safe word.`),
+        el("h3", {}, "Models that produced sessions"),
+        models.length > 1
+          ? el("div", { class: "note" }, "More than one model has produced sessions. Do not pool them in analysis without accounting for the model.")
+          : null,
+        models.length
+          ? el("table", {}, el("tbody", {}, models.map((k) => el("tr", {}, el("td", {}, k), el("td", { class: "n" }, m.models[k])))))
+          : el("p", { class: "lede" }, "No sessions yet."),
+        el("p", { class: "lede", style: "margin-top:18px" }, `Database: ${m.database}`),
+      );
+    } catch (err) {
+      body.replaceChildren(el("div", { class: "note" }, err.message));
+    }
+  }
+  $("m-refresh").addEventListener("click", loadMonitor);
+
+  // -- boot ------------------------------------------------------------------------
+  api("GET", "/api/meta").then((data) => {
+    meta = data;
+    meta.personas.forEach((p) => $("persona").append(el("option", { value: p.id }, `${p.label} — ${p.difficulty}`)));
+    $("provider").value = meta.provider;
+    fillModels();
+    renderCase();
+    renderAll();
+  }).catch((err) => showError(`Could not load the console: ${err.message}`));
+})();
+</script>
+</body>
+</html>

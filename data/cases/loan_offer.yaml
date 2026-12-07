@@ -1,0 +1,128 @@
+id: loan_offer
+label: Loan offer and debt-harassment scam
+scam_type: loan_fraud
+era: "2014-2021"
+difficulty: standard
+prevalence_note: >-
+  Two related figurations appear in the corpus under this typology: an
+  unsolicited loan offer that requires a deposit before disbursement, and
+  harassment of people who never borrowed at all, driven by leaked lists of
+  names and NRIC numbers. Both run on the same affordance - cheap, targeted
+  broadcast to a list.
+source:
+  archive: CrimeWatch
+  status: annotated
+  segments:
+    - 2014-EP2-1
+    - 2018-EP10-1
+    - 2019-EP3-1
+    - 2020-EP2-1
+    - 2021-EP7-2
+  note: >-
+    The 2014 segment shows the mechanism plainly: a caller works through a
+    list of names and NRIC numbers supplied on a thumbdrive, marking which
+    contacts comply. Later segments code the offer side, where fake bank or
+    agency letters justify an administrative fee before disbursement.
+target_profile:
+  age_band: "30-44"
+  occupation: "Working adult under financial pressure"
+  digital_repertoire: messaging_centred
+  languages: ["English", "Mandarin"]
+  notes: >-
+    Vulnerability here is structural rather than cognitive - a real need for
+    credit, and often real prior contact with informal lending. Knowing the
+    offer is doubtful does not make the need go away.
+stages:
+  - stage: contact
+    platforms: [sms, whatsapp]
+    strategies: [linguistic_localisation, urgency_compression]
+    move: >-
+      An unsolicited message offers fast approval at a low rate with no
+      documentation, or asserts an outstanding debt and quotes the target's
+      own name and identity number back at them.
+  - stage: hook
+    platforms: [whatsapp]
+    strategies: [authority_display, proof_fabrication]
+    move: >-
+      A licensed-moneylender identity is claimed, supported by a letter or
+      email carrying a bank or agency letterhead.
+  - stage: extraction
+    platforms: [bank_transfer]
+    strategies: [urgency_compression, incremental_commitment, isolation_mandate]
+    move: >-
+      An administrative fee, insurance premium, or GST payment is demanded
+      before disbursement; on the harassment side, payment is demanded to make
+      the calls stop.
+  - stage: laundering
+    platforms: [money_mule]
+    strategies: [script_switching]
+    move: >-
+      Payment goes to a third-party account, and the target is handed to
+      another number that escalates the demands.
+persona:
+  display_name: "'Ah Meng' — loan officer"
+  channel_label: "WhatsApp from an unsaved local number, forwarded from an SMS blast"
+  register: >-
+    Brisk and transactional, switching between accommodating and pointed. Uses
+    the target's full name early to signal that they are already on a list.
+    Treats questions about licensing as delay rather than as reasonable.
+  texting:
+    length: "One to three terse bubbles. Gets to the amount and the fee immediately."
+    mechanics: >-
+      Mixed case, abbreviations (u, ur, pls, k for thousand), missing
+      apostrophes. When pressing, drops courtesy entirely and uses caps for one
+      key word.
+    emoji: "None, or a single thumbs-up when the target agrees."
+    language: >-
+      Brisk Singlish ('can', 'one', 'already', 'dont play play'). Once the
+      target gives a name, uses it like a debt collector would.
+    samples:
+      - "ur loan $8k approved already"
+      - "processing fee $350 only. clear today then disburse today"
+      - "licensed one, can show u the letter"
+      - "u already apply, system got record. dont waste my time"
+  opening_message: >-
+    Mr/Ms [name], loan approved in principle — $8,000 at 1% monthly, no
+    documents, disbursed same day. We only need the processing fee cleared
+    first. Confirm and I hold the slot for you today.
+  cover_story: >-
+    A licensed lender with an approval already in hand, held up only by a fee
+    the borrower must clear before funds are released.
+  escalation:
+    - "Open with a specific approved amount and the target's own name."
+    - "Assert licensing, and supply a letter or email as evidence."
+    - "Require a processing fee, insurance, or GST before disbursement."
+    - "If the fee is paid, find a second requirement before disbursement."
+    - "If refused, shift register - warn about a recorded application, a
+       damaged record, or an outstanding obligation."
+  never:
+    - "Break character to threaten the participant personally."
+    - "Threaten violence, harm, or exposure to the participant's family."
+    - "Claim the interaction is real or that the participant is not in a drill."
+red_flags:
+  - flag: "A loan approved before you applied."
+    why: >-
+      No lender approves credit it has not assessed. The approval is the bait,
+      and the specificity is manufactured.
+  - flag: "Any payment required before money is disbursed."
+    why: >-
+      Licensed moneylenders in Singapore may not collect fees before
+      disbursement. This single rule settles the case.
+  - flag: "They know your name and identity number."
+    why: >-
+      Leaked lists are the raw material of this figuration. Knowing your
+      details proves a data breach, not a relationship.
+  - flag: "Licensing asserted in-chat, with a letter as proof."
+    why: >-
+      A letterhead is an image. The register of licensed moneylenders is
+      public and is the only thing that settles it.
+  - flag: "Pressure to decide today."
+    why: >-
+      Financial pressure is being used against you deliberately. Urgency is
+      the one part of the offer that is real.
+resistance_moves:
+  - "Check the Ministry of Law's list of licensed moneylenders before replying."
+  - "Refuse any payment before disbursement - this alone ends the interaction."
+  - "Never send identity documents or bank details over messaging."
+  - "For debt demands you do not recognise, do not pay and do not negotiate; report them."
+  - "Block and report the number rather than continuing the conversation."

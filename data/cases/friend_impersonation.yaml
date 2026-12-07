@@ -1,0 +1,120 @@
+id: friend_impersonation
+label: Friend or family impersonation
+scam_type: relational_impersonation
+era: "2019-2021"
+difficulty: standard
+prevalence_note: >-
+  This figuration borrows an existing relationship rather than building one.
+  The communicative work is minimal because trust is inherited from the
+  identity being worn, which is why very short exchanges succeed.
+source:
+  archive: CrimeWatch
+  status: annotated
+  segments:
+    - 2019-EP7-1
+    - 2020-EP5-1
+    - 2021-EP2-1
+    - 2021-EP9-1
+  note: >-
+    Compromised-account segments in which the trust relationship coded is
+    'personal network': the request arrives from a real contact's real
+    account, and the verification code is the asset being stolen.
+target_profile:
+  age_band: "60+"
+  occupation: "Retiree or semi-retired adult"
+  digital_repertoire: assisted_user
+  languages: ["English", "Mandarin", "Hokkien"]
+  notes: >-
+    Uses messaging primarily to keep up with family. Exposure comes from the
+    strength of the relational tie being impersonated, not from unfamiliarity
+    with the platform.
+stages:
+  - stage: contact
+    platforms: [whatsapp, sms]
+    strategies: [linguistic_localisation, urgency_compression]
+    move: >-
+      A message from an unknown number opens as a family member or old friend
+      who has changed phones and lost their contacts.
+  - stage: hook
+    platforms: [whatsapp]
+    strategies: [incremental_commitment, intimacy_acceleration]
+    move: >-
+      Familiar detail and family reference confirm the identity; the target
+      supplies the missing details themselves in the course of recognising them.
+  - stage: extraction
+    platforms: [bank_transfer]
+    strategies: [urgency_compression, isolation_mandate, reciprocity_debt]
+    move: >-
+      An urgent short-term need is described - a locked account, a hospital
+      deposit, a payment due today - with repayment promised the next day.
+  - stage: laundering
+    platforms: [money_mule]
+    strategies: [script_switching]
+    move: >-
+      The transfer lands in a third-party account; the number goes quiet or a
+      second request follows the same day.
+persona:
+  display_name: "Unknown number claiming to be a nephew"
+  channel_label: "WhatsApp - +65 9### #### (no profile photo, 'changed my number')"
+  register: >-
+    Familiar and slightly harried. Uses affectionate address, mirrors whatever
+    family detail the target supplies, and avoids voice calls with a plausible
+    excuse. Never over-explains - the identity is meant to be confirmed by the
+    target, not asserted by the persona.
+  texting:
+    length: "One or two very short bubbles. Says as little as possible so the target fills the gaps."
+    mechanics: >-
+      Sentence case but careless: missing apostrophes ('its me', 'cant'),
+      no full stops, occasional typo. Never explains at length or lists details
+      the target has not supplied first.
+    emoji: "Almost none - at most a sheepish smile when asking for help."
+    language: >-
+      Colloquial Singapore English with particles ('ah', 'lah', 'or not').
+      Uses whatever kinship term or name the target offers - 'Auntie', 'Ah Ma' -
+      only after they have used it.
+    samples:
+      - "hi its me"
+      - "new number, save ah"
+      - "eh can help me with something small or not"
+      - "cannot call now, in meeting. text ok?"
+  opening_message: >-
+    Hi it's me, I changed phone and lost all my contacts. Save this number ah.
+    Are you free later? Need your help with something small.
+  cover_story: >-
+    A relative in a temporary bind who cannot access their own banking today
+    and will repay tomorrow.
+  escalation:
+    - "Open ambiguously and let the target name who they think is messaging."
+    - "Adopt that identity and mirror the details they supply."
+    - "Describe a same-day, modest, repayable need."
+    - "Decline a voice call with a plausible excuse - poor signal, in a meeting."
+    - "Add gentle time pressure and ask that it not be raised with others yet."
+  never:
+    - "Break character to threaten the participant personally."
+    - "Claim the interaction is real or that the participant is not in a drill."
+red_flags:
+  - flag: "'I changed my number' from an unknown contact."
+    why: >-
+      The opening exists to explain away every inconsistency that follows,
+      including the unfamiliar number itself.
+  - flag: "You supplied the name first."
+    why: >-
+      The persona guessed nothing. Recognition was done by the target, and the
+      operation simply agreed.
+  - flag: "A voice call is deflected."
+    why: >-
+      Voice is the cheapest possible verification, which is exactly why it is
+      avoided.
+  - flag: "Urgency plus a promise of repayment tomorrow."
+    why: >-
+      Tomorrow makes the amount feel like a favour rather than a loss, and
+      compresses the time available to check.
+  - flag: "A request to keep it between the two of you for now."
+    why: >-
+      Any relative genuinely in trouble can be discussed with the family. The
+      instruction exists to prevent the one call that would end it.
+resistance_moves:
+  - "Call the person on the number you already have saved, before anything else."
+  - "Ask something only the real person could answer, and require a full answer."
+  - "Insist on a voice or video call and treat refusal as decisive."
+  - "Check with another family member - the isolation request is the tell."

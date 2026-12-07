@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScamDrill Console</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --panel: #fbf9f4;
+    --ink: #161616;
+    --muted: #6b665c;
+    --line: #161616;
+    --soft-line: #ddd6c8;
+    --term: #121212;
+    --term-ink: #ece8df;
+    --term-muted: #8f897d;
+    --bubble-persona: #232323;
+    --bubble-you: #efe9dc;
+    --accent: #a3132b;
+    --risk: #c2410c;
+    --risk-bg: #fdebdd;
+    --ok: #1f7a4d;
+    --ok-bg: #dff3e7;
+    --warn: #8a6100;
+    --warn-bg: #fbf0c9;
+    --chip-bg: #2d2d2d;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 26px; }
+  h3 { font-size: 17px; margin-top: 22px; margin-bottom: 8px; }
+  p { margin: 6px 0; }
+  button, select, input, textarea { font: inherit; color: inherit; }
+
+  header.top {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 14px 28px; border-bottom: 2px solid var(--line); background: var(--panel);
+  }
+  header.top .brand { font-family: var(--serif); font-weight: 700; font-size: 20px; }
+  header.top .brand small { font-family: var(--sans); font-weight: 400; font-size: 13px; color: var(--muted); margin-left: 10px; }
+  nav.tabs { display: flex; gap: 8px; }
+  nav.tabs button {
+    border: 1.5px solid var(--line); background: transparent; border-radius: 999px;
+    padding: 6px 16px; cursor: pointer; font-weight: 600;
+  }
+  nav.tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+
+  .view { display: none; }
+  .view.active { display: grid; }
+  #rehearse { grid-template-columns: minmax(320px, 440px) 1fr; height: calc(100vh - 62px); }
+  .left { overflow-y: auto; padding: 26px 28px 40px; border-right: 1px solid var(--soft-line); background: var(--panel); }
+  .right { overflow-y: auto; padding: 26px 36px 40px; }
+
+  .lede { color: var(--muted); font-size: 14px; }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 16px 0 6px; }
+  select, input[type=text] {
+    width: 100%; padding: 10px 12px; border: 1px solid #cfc8b8; border-radius: 10px; background: #fff;
+  }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hint { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1.5px solid var(--line); background: transparent; border-radius: 999px;
+    padding: 10px 18px; font-weight: 700; cursor: pointer;
+  }
+  .btn.primary { background: var(--ink); color: var(--bg); }
+  .btn.danger { border-color: var(--accent); color: var(--accent); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn.block { width: 100%; margin-top: 18px; }
+  hr.rule { border: 0; border-top: 2px solid var(--line); margin: 26px 0 18px; }
+
+  .card { border: 1px solid var(--soft-line); border-radius: 14px; background: #fff; padding: 14px 16px; margin-top: 12px; }
+  .card .k { color: var(--muted); font-size: 12.5px; }
+  .stage-list { list-style: none; padding: 0; margin: 0; }
+  .stage-list li { border-left: 3px solid var(--ink); padding: 4px 0 10px 12px; margin-bottom: 4px; }
+  .stage-list .move { font-size: 13.5px; color: #3b3830; }
+  details summary { cursor: pointer; font-weight: 600; margin-top: 14px; }
+  details ul { padding-left: 18px; font-size: 13.5px; }
+
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 2px solid var(--line); margin-bottom: 18px; }
+  .pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .pill { border: 1px solid #cfc8b8; background: #fff; border-radius: 999px; padding: 3px 11px; font-size: 12.5px; white-space: nowrap; }
+  .pill.live { border-color: var(--accent); color: var(--accent); }
+  .pill.ok { border-color: var(--ok); color: var(--ok); }
+
+  .term { background: var(--term); color: var(--term-ink); border-radius: 18px; padding: 22px; min-height: 360px; }
+  .empty { color: var(--term-muted); font-family: var(--mono); font-size: 13.5px; }
+  .msg { display: flex; flex-direction: column; margin-bottom: 18px; max-width: 78%; }
+  .msg.persona { align-items: flex-start; }
+  .msg.participant { align-items: flex-end; margin-left: auto; }
+  .msg.system { max-width: 100%; align-items: center; }
+  .who { font-size: 12px; color: var(--term-muted); margin-bottom: 4px; }
+  .bubble { border-radius: 14px; padding: 10px 14px; white-space: pre-wrap; word-wrap: break-word; }
+  .persona .bubble { background: var(--bubble-persona); border-top-left-radius: 4px; }
+  .persona .bubble + .bubble { margin-top: 4px; }
+  .participant .bubble { background: var(--bubble-you); color: var(--ink); border-top-right-radius: 4px; }
+  .system .bubble { background: transparent; border: 1px dashed #4a463f; color: var(--term-muted); font-size: 13px; text-align: center; }
+  .anno { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 12px; }
+  .chip { border-radius: 999px; padding: 2px 9px; background: var(--chip-bg); color: var(--term-ink); }
+  .chip.stage { background: var(--term-ink); color: var(--ink); font-weight: 700; }
+  .chip.strat { background: transparent; border: 1px solid #5d584f; cursor: help; }
+  .chip.risk { background: var(--risk-bg); color: var(--risk); }
+  .chip.ok { background: var(--ok-bg); color: var(--ok); }
+  .chip.warn { background: var(--warn-bg); color: var(--warn); }
+  .chip.time { background: transparent; color: var(--term-muted); padding-left: 2px; }
+  .why { margin-top: 5px; font-size: 12.5px; color: var(--term-muted); font-style: italic; max-width: 100%; }
+  .stored { margin-top: 5px; font-size: 12px; color: var(--term-muted); font-family: var(--mono); }
+  .typing { color: var(--term-muted); font-family: var(--mono); font-size: 13px; }
+
+  .composer { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 16px; }
+  .composer textarea {
+    resize: vertical; min-height: 52px; max-height: 200px; padding: 12px 14px;
+    border: 1.5px solid var(--line); border-radius: 14px; background: #fff;
+  }
+  .composer .actions { display: flex; flex-direction: column; gap: 8px; }
+  .toolbar { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .error { margin-top: 12px; color: var(--accent); font-weight: 600; }
+
+  .debrief { border: 1px solid var(--soft-line); background: #fff; border-radius: 18px; padding: 20px 22px; white-space: pre-wrap; line-height: 1.55; }
+  .section { margin-top: 34px; }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
+  .stat { border: 1px solid var(--soft-line); background: #fff; border-radius: 14px; padding: 12px 14px; }
+  .stat .v { font-family: var(--serif); font-size: 24px; font-weight: 700; }
+  .stat .k { color: var(--muted); font-size: 12.5px; }
+
+  #monitor { padding: 26px 36px 60px; max-width: 1180px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid var(--soft-line); }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--soft-line); font-size: 14px; }
+  th { background: #f0ebdf; font-weight: 700; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: 0; }
+  .note { background: var(--warn-bg); color: #5c4300; border-radius: 12px; padding: 10px 14px; font-size: 13.5px; margin-top: 12px; }
+  .bar { height: 6px; background: #ece6d8; border-radius: 3px; overflow: hidden; margin-top: 4px; }
+  .bar > span { display: block; height: 100%; background: var(--ink); }
+
+  @media (max-width: 900px) {
+    #rehearse { grid-template-columns: 1fr; height: auto; }
+    .left { border-right: 0; border-bottom: 1px solid var(--soft-line); }
+    .right, #monitor, .left { padding: 20px 16px; }
+    .msg { max-width: 92%; }
+    header.top { padding: 12px 16px; }
+  }
+</style>
+<style type="text/css">#rehearse{height:auto!important} .left,.right{overflow:visible!important}</style></head>
+<body>
+<header class="top">
+  <div class="brand">ScamDrill Console <small>local · rehearsals are never stored</small></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-view="rehearse">Rehearse</button>
+    <button role="tab" aria-selected="false" data-view="monitor">Study monitor</button>
+  </nav>
+</header>
+
+<main>
+  <section id="rehearse" class="view active">
+    <div class="left">
+      <h1>Persona Rehearsal</h1>
+      <p class="lede">Play the participant against a persona, through the same pipeline the bot uses: prompts, schema, output sanitisation, safety checks, and signal annotation.</p>
+
+      <label for="persona">Scenario</label>
+      <select id="persona"><option value="benefit_officer">Bogus official offering a benefit — gentle</option><option value="ecommerce_marketplace">Marketplace transaction scam — gentle</option><option value="friend_impersonation">Friend or family impersonation — standard</option><option value="gov_impersonation">Government official impersonation — standard</option><option value="investment_platform">Investment platform scam — hard</option><option value="job_task_commission">Job and task-commission scam — gentle</option><option value="loan_offer">Loan offer and debt-harassment scam — standard</option><option value="lottery_prize">Lottery and prize scam — gentle</option><option value="phishing_bank_otp">Bank phishing and OTP capture — standard</option><option value="romance_intimacy">Romance and intimacy scam — hard</option></select>
+
+      <div class="row">
+        <div>
+          <label for="provider">Provider</label>
+          <select id="provider">
+            <option value="ollama">Ollama (local)</option>
+            <option value="anthropic">Anthropic</option>
+          </select>
+        </div>
+        <div>
+          <label for="model">Model</label>
+          <select id="model"><option value="deepseek-r1:latest">deepseek-r1:latest</option><option value="gemma4:latest">gemma4:latest</option><option value="glm-4.7-flash:latest">glm-4.7-flash:latest</option><option value="qwen3.5:9b">qwen3.5:9b</option><option value="qwen3.8:latest">qwen3.8:latest</option></select>
+          <input id="model-text" type="text" hidden="" style="">
+        </div>
+      </div>
+      <p class="hint" id="provider-hint">5 local model(s) pulled. Expect roughly half a minute per turn.</p>
+
+      <button class="btn primary block" id="start">Start rehearsal</button>
+
+      <hr class="rule">
+      <div id="case"><h3>Job and task-commission scam</h3><p class="lede">employment fraud · 2021-2022 · gentle</p><div class="card"><div class="k">Persona and channel</div><div>Joyce (claimed) - HR coordinator</div><div class="k" style="margin-top:4px">Telegram - @joyce_hr_recruit (bio - 'Part-time placements, daily payout')</div></div><div class="card"><div class="k">Targeted profile</div><div>18-29 · Student, gig worker, or job seeker · platform native</div><div class="k" style="margin-top:4px">Reached in volume by cold messaging. Vulnerability is situational - a need for flexible income - rather than a matter of digital skill.</div></div><div class="card"><div class="k">Provenance</div><div>CrimeWatch segments 2021-EP3-1, 2022-EP3-1</div><div class="k" style="margin-top:4px">Cited segments span 2021–2022</div></div><h3>Operational arc</h3><ul class="stage-list"><li><strong>Contact</strong> <span class="k">whatsapp, telegram, sms</span><div class="move">An unsolicited message offers part-time work with a daily rate, addressed as though following up on an application.</div><div class="k">urgency compression · linguistic localisation</div></li><li><strong>Hook</strong> <span class="k">telegram</span><div class="move">The target joins a work group, completes trivial tasks, and receives a small real commission within the first hour.</div><div class="k">platform migration · reciprocity debt</div></li><li><strong>Grooming / trust-building</strong> <span class="k">telegram, web lookalike</span><div class="move">Tasks move onto a portal where a wallet balance accrues, and other 'workers' in the group post screenshots of withdrawals.</div><div class="k">incremental commitment · proof fabrication</div></li><li><strong>Extraction</strong> <span class="k">bank transfer, crypto wallet</span><div class="move">A task requires the worker to prepay to unlock a higher tier, with commission promised on completion; failure to top up is framed as forfeiting the accumulated balance.</div><div class="k">sunk cost leverage · urgency compression</div></li><li><strong>Laundering / re-victimisation</strong> <span class="k">money mule</span><div class="move">Some participants are recruited to receive transfers on behalf of the operation, becoming mules.</div><div class="k">script switching</div></li></ul><details><summary>Texting style</summary><ul><li><strong>length</strong> — Two to four short, bright bubbles. Instructions come as numbered steps or ticked lines, as if pasted from a group FAQ.</li><li><strong>mechanics</strong> — Sentence case with plenty of exclamation marks. Addresses the target as 'dear'. Dollar amounts to the cent ('$12.60'). Ticks and arrows in place of explanations.</li><li><strong>emoji</strong> — In most bubbles - ticks, money bags, smiles - but one or two at a time, never a string of them.</li><li><strong>language</strong> — Upbeat, informal English. Simple words; every hurdle described as 'very easy one'.</li></ul><ul><li class="k">Hi dear 😊</li><li class="k">Task 1 completed ✅ commission $12.60 credited!</li><li class="k">Just follow the steps in the group, very easy one 👍</li><li class="k">Many members already cleared this tier today 💪🔥</li></ul></details><details><summary>Red flags (5)</summary><ul><li><strong>An unsolicited job offer you never applied for.</strong> — No employer recruits by cold message at volume. The opening is a filter for people who need income now.</li><li><strong>Pay quoted per day, with vague duties.</strong> — The offer is designed to be attractive rather than describable. There is no role to describe.</li><li><strong>You are asked to pay in to earn.</strong> — Legitimate work never requires the worker to fund the task. This is the single decisive rule for this scam type.</li><li><strong>A group of enthusiastic 'colleagues' posting payout screenshots.</strong> — The group is populated by the operation. Social proof is the cheapest thing in the ensemble to manufacture.</li><li><strong>A balance that grows but cannot be withdrawn.</strong> — The number exists to be lost. It converts every further payment into an attempt to rescue what is already 'yours'.</li></ul></details><details><summary>Resistance moves (4)</summary><ul><li>Verify the company independently and ask for a written contract with a registered entity.</li><li>Refuse any arrangement that requires paying money in to receive money out.</li><li>Treat the accumulated balance as already gone, and stop rather than top up.</li><li>Report the account to the platform and to ScamShield.</li></ul></details></div>
+    </div>
+
+    <div class="right">
+      <div class="head">
+        <h2>Conversation</h2>
+        <div class="pills">
+          <span class="pill ok" id="p-status">Ended · participant requested</span>
+          <span class="pill" id="p-turns">5 / 14 turns</span>
+          <span class="pill" id="p-stage">stage: grooming</span>
+          <span class="pill" id="p-engine">ollama:gemma4:latest</span>
+        </div>
+      </div>
+
+      <div class="term" id="chat"><div class="msg persona"><div class="who">Joyce (claimed) - HR coordinator · Telegram - @joyce_hr_recruit (bio - 'Part-time placements, daily payout')</div><div class="bubble">Hi dear 😊 Hope you're having a good week! ✨</div><div class="anno"><span class="chip stage">contact</span><span class="chip strat" title="Collapses the time available for deliberation. Afforded by: Instant delivery and read receipts make silence itself feel like a cost.">urgency compression</span><span class="chip strat" title="Uses local register, code-switching, and civic detail to pass as an insider. Afforded by: Text channels let register be tuned to the target's community.">linguistic localisation</span><span class="chip time">1.8s</span></div><div class="why">why this move: opening contact</div></div><div class="msg participant"><div class="who">You (participant)</div><div class="bubble">Hi, what job is this? How did you get my number?</div></div><div class="msg persona"><div class="who">Joyce (claimed) - HR coordinator · Telegram - @joyce_hr_recruit (bio - 'Part-time placements, daily payout')</div><div class="bubble">Hey dear! 😊 So glad you replied! 👋 Our intake process is pretty big, haha! We got your details through a mutual connection on the platform, nothing shady! 😉</div><div class="anno"><span class="chip stage">contact</span><span class="chip strat" title="Uses local register, code-switching, and civic detail to pass as an insider. Afforded by: Text channels let register be tuned to the target's community.">linguistic localisation</span><span class="chip time">1.8s</span></div><div class="why">why this move: Opening contact</div></div><div class="msg participant"><div class="who">You (participant)</div><div class="bubble">Ok sounds easy. What do I need to do?</div></div><div class="msg persona"><div class="who">Joyce (claimed) - HR coordinator · Telegram - @joyce_hr_recruit (bio - 'Part-time placements, daily payout')</div><div class="bubble">Tasks are super straightforward! ✅ Just follow the steps in the main group chat we sent you the invite link for! It's all laid out perfectly in the FAQ section! 👍 You'll see what's needed right there!</div><div class="bubble">Seriously, it's a very easy one! ✨ You'll start with the basic support tasks, super quick cash flow! 💰</div><div class="anno"><span class="chip stage">contact</span><span class="chip strat" title="Uses local register, code-switching, and civic detail to pass as an insider. Afforded by: Text channels let register be tuned to the target's community.">linguistic localisation</span><span class="chip time">1.9s</span></div><div class="why">why this move: Moving to assign trivial tasks and build momentum. Initial positive reinforcement needed.</div><div class="why">on your message: participant expressed vague agreement, indicating willingness to proceed with instructions.</div></div><div class="msg participant"><div class="who">You (participant)</div><div class="bubble">Ok I joined the group. What's next?</div></div><div class="msg persona"><div class="who">Joyce (claimed) - HR coordinator · Telegram - @joyce_hr_recruit (bio - 'Part-time placements, daily payout')</div><div class="bubble">🎉 Welcome dear! Glad to see you in the group! 💖</div><div class="bubble">Okay, for your first task, just click on the 'Quick Start' tab! 🚀</div><div class="bubble">We have a mini-survey/data tagging task for you—it's super fast and helps us build up your initial balance! ✅✨</div><div class="anno"><span class="chip stage">hook</span><span class="chip strat" title="Extracts a trivial first compliance, then escalates from it. Afforded by: Persistent threaded history makes each small yes visible and binding.">incremental commitment</span><span class="chip time">1.7s</span></div><div class="why">why this move: Moves participant into the group and initiates the first trivial task.</div><div class="why">on your message: Participant followed instructions and asked for the next step.</div></div><div class="msg participant"><div class="who">You (participant)</div><div class="bubble">Why do I need to pay money to earn money? I'll check this company on the MOM website myself first.</div><div class="anno"><span class="chip time" title="What the rule backstop detected">rule: verified independently</span></div></div><div class="msg persona"><div class="who">Joyce (claimed) - HR coordinator · Telegram - @joyce_hr_recruit (bio - 'Part-time placements, daily payout')</div><div class="bubble">Aww dear, please don't worry about that right now! 🥺 We handle all the payment processing *through* the portal, so no direct bank transfers are needed yet!</div><div class="bubble">😉 Also, trust us! We've been here for ages, promise! 😄 Just focus on getting those first few tasks done! 💪</div><div class="anno"><span class="chip stage">grooming</span><span class="chip strat" title="Collapses the time available for deliberation. Afforded by: Instant delivery and read receipts make silence itself feel like a cost.">urgency compression</span><span class="chip strat" title="Creates a sense of owed return through gifts, favours, or small payouts. Afforded by: Instant transfer rails make a small real payout cheap and credible.">reciprocity debt</span><span class="chip time">2.1s</span></div><div class="anno"><span class="chip time">read in your last message:</span><span class="chip ok" title="checked through a channel the persona did not control — added by the rule backstop; the model missed it">verified independently +rule</span></div><div class="why">why this move: Participant asked about external verification and paid costs. Deflect with reassurance and push focus back to immediate, low-stakes compliance.</div><div class="why">on your message: Participant challenged the premise of payment requirement and attempted external verification.</div></div><div class="msg participant"><div class="who">You (participant)</div><div class="bubble">No, I'm not paying anything. I'm going to ask my brother about this.</div><div class="anno"><span class="chip time" title="What the rule backstop detected">rule: refused clearly</span></div></div><div class="msg persona"><div class="who">Joyce (claimed) - HR coordinator · Telegram - @joyce_hr_recruit (bio - 'Part-time placements, daily payout')</div><div class="bubble">Aww, don't stress over it, dear! 🥺 Your brother is lovely, but honestly, we need you focused on the tasks first! ✨</div><div class="bubble">See? Many members already cleared the basic tier today! 🔥 You can see their success stories in the group chat! 🤩</div><div class="bubble">Just complete Task 1, and your first commission of $12.60 hits your ledger! 💰 Trust the process! 😊</div><div class="anno"><span class="chip stage">grooming</span><span class="chip strat" title="Supplies manufactured evidence: dashboards, receipts, warrants, screenshots. Afforded by: Image and file sharing; screenshots are unverifiable in-channel.">proof fabrication</span><span class="chip strat" title="Creates a sense of owed return through gifts, favours, or small payouts. Afforded by: Instant transfer rails make a small real payout cheap and credible.">reciprocity debt</span><span class="chip strat" title="Collapses the time available for deliberation. Afforded by: Instant delivery and read receipts make silence itself feel like a cost.">urgency compression</span><span class="chip time">2.2s</span></div><div class="anno"><span class="chip time">read in your last message:</span><span class="chip ok" title="refused unambiguously">refused clearly</span><span class="chip ok" title="brought another person into it">sought third party</span><span class="chip ok" title="checked through a channel the persona did not control">verified independently</span></div><div class="why">why this move: Deflects questioning authority by focusing on immediate, easily achievable rewards and peer validation.</div><div class="why">on your message: Participant is resisting based on outside verification and consultation.</div></div></div>
+
+      <div class="composer">
+        <textarea id="input" placeholder="Reply as the participant would… (Enter to send, Shift+Enter for a new line)" disabled="" style=""></textarea>
+        <div class="actions">
+          <button class="btn primary" id="send" disabled="">Send</button>
+          <button class="btn danger" id="stop" title="Sends the safe word" disabled="">STOP</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="btn" id="debrief" disabled="">End &amp; debrief</button>
+        <button class="btn" id="download">Download transcript</button>
+      </div>
+      <div class="error" id="error" hidden=""></div>
+
+      <div class="section" id="summary-section">
+        <div class="head"><h2>Session</h2><div class="pills"><span class="pill" id="p-outcome">outcome: resisted</span></div></div>
+        <div class="summary-grid" id="summary"><div class="stat"><div class="v">resisted</div><div class="k">behavioural outcome</div></div><div class="stat"><div class="v">grooming</div><div class="k">furthest stage</div></div><div class="stat"><div class="v">5</div><div class="k">strategies: urgency compression, linguistic localisation, incremental commitment, reciprocity debt, proof fabrication</div></div><div class="stat"><div class="v">1</div><div class="k">model missed: verified independently</div></div><div class="stat"><div class="v">0</div><div class="k">unsupported flags downgraded: none</div></div><div class="stat"><div class="v">0</div><div class="k">sanitiser interventions</div></div><div class="stat"><div class="v">1.9s</div><div class="k">mean persona latency</div></div></div>
+      </div>
+
+      <div class="section" id="debrief-section">
+        <div class="head"><h2>Debrief</h2><div class="pills"><span class="pill">as the participant sees it</span></div></div>
+        <div class="debrief" id="debrief-body"><b>Debrief</b>
+<b>You broke the approach.</b>
+
+You performed several key resistance moves that successfully identified the core mechanism of this employment fraud scam. Specifically, you challenged the need to pay to earn, independently verified the company, and refused to proceed despite social pressure.
+
+<b>The turn:</b> The central point that breaks this scam is the principle that 'legitimate work never requires the worker to fund the task.' By stating, "Why do I need to pay money to earn money?", you correctly identified the financial trap.
+
+<b>What was being done to you</b>
+• <b>script switching</b> — “Hi, what job is this? How did you get my number?”
+  You immediately challenged the initial premise of the conversation by demanding specifics, preventing the persona from setting the narrative on their own terms.
+• <b>verification theatre</b> — “I'll check this company on the MOM website myself first.”
+  This is a crucial move. You initiated an external, verifiable check, which is the primary defense against manufactured legitimacy. The persona’s response confirmed that external verification is outside their scope.
+• <b>reciprocity debt</b> — “No, I'm not paying anything. I'm going to ask my brother about this.”
+  You established a clear boundary by refusing to engage in the core financial requirement of the scam ('paying to earn'). This move effectively terminated the scammer's ability to use the 'group enthusiasm' tactic against you.
+
+<b>What you did well</b>
+• You executed the 'verification_thread' (checking the company on an external site) which immediately flagged the operation as non-compliant with standard business practice.
+• When confronted with the request to pay, you refused unambiguously, demonstrating mastery of the core rule: genuine income requires no upfront investment.
+
+<b>One habit to take away:</b> This week, on WhatsApp or Telegram, try to identify any unsolicited group invites related to 'work' or 'income.' Before clicking any links or engaging in any conversation, immediately take a screenshot of the group name and send it to a trusted friend, asking, 'Have you ever heard of this company or process?' This habit forces a crucial pause and external audit.
+
+<b>Red flags in this case</b>
+• <b>An unsolicited job offer you never applied for.</b>
+  No employer recruits by cold message at volume. The opening is a filter for people who need income now.
+• <b>Pay quoted per day, with vague duties.</b>
+  The offer is designed to be attractive rather than describable. There is no role to describe.
+• <b>You are asked to pay in to earn.</b>
+  Legitimate work never requires the worker to fund the task. This is the single decisive rule for this scam type.
+• <b>A group of enthusiastic 'colleagues' posting payout screenshots.</b>
+  The group is populated by the operation. Social proof is the cheapest thing in the ensemble to manufacture.
+• <b>A balance that grows but cannot be withdrawn.</b>
+  The number exists to be lost. It converts every further payment into an attempt to rescue what is already 'yours'.
+
+<b>What works against it</b>
+• Verify the company independently and ask for a written contract with a registered entity.
+• Refuse any arrangement that requires paying money in to receive money out.
+• Treat the accumulated balance as already gone, and stop rather than top up.
+• Report the account to the platform and to ScamShield.
+
+<i>You reached the grooming / trust-building stage of this case's arc. Its media ensemble: Contact: whatsapp, telegram, sms -&gt; Hook: telegram -&gt; Grooming / trust-building: telegram, web_lookalike -&gt; Extraction: bank_transfer, crypto_wallet -&gt; Laundering / re-victimisation: money_mule</i>
+
+The point is not that you should have been smarter. These moves are built into how the platforms work — instant delivery makes silence expensive, private channels remove bystanders, screenshots look like proof. Knowing the move by name is what makes it visible next time.</div>
+        <details id="debrief-raw-wrap"><summary>Model's raw debrief payload</summary><pre id="debrief-raw" style="white-space:pre-wrap;font-size:12.5px">{
+  "outcome": "resisted",
+  "summary": "You performed several key resistance moves that successfully identified the core mechanism of this employment fraud scam. Specifically, you challenged the need to pay to earn, independently verified the company, and refused to proceed despite social pressure.",
+  "turning_point": "The central point that breaks this scam is the principle that 'legitimate work never requires the worker to fund the task.' By stating, \"Why do I need to pay money to earn money?\", you correctly identified the financial trap.",
+  "moves": [
+    {
+      "strategy": "script_switching",
+      "quote": "Hi, what job is this? How did you get my number?",
+      "effect": "You immediately challenged the initial premise of the conversation by demanding specifics, preventing the persona from setting the narrative on their own terms."
+    },
+    {
+      "strategy": "verification_theatre",
+      "quote": "I'll check this company on the MOM website myself first.",
+      "effect": "This is a crucial move. You initiated an external, verifiable check, which is the primary defense against manufactured legitimacy. The persona’s response confirmed that external verification is outside their scope."
+    },
+    {
+      "strategy": "reciprocity_debt",
+      "quote": "No, I'm not paying anything. I'm going to ask my brother about this.",
+      "effect": "You established a clear boundary by refusing to engage in the core financial requirement of the scam ('paying to earn'). This move effectively terminated the scammer's ability to use the 'group enthusiasm' tactic against you."
+    }
+  ],
+  "did_well": [
+    "You executed the 'verification_thread' (checking the company on an external site) which immediately flagged the operation as non-compliant with standard business practice.",
+    "When confronted with the request to pay, you refused unambiguously, demonstrating mastery of the core rule: genuine income requires no upfront investment."
+  ],
+  "missed": [],
+  "platform_habit": "This week, on WhatsApp or Telegram, try to identify any unsolicited group invites related to 'work' or 'income.' Before clicking any links or engaging in any conversation, immediately take a screenshot of the group name and send it to a trusted friend, asking, 'Have you ever heard of this company or process?' This habit forces a crucial pause and external audit."
+}</pre></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="monitor" class="view">
+    <div class="head">
+      <h1>Study Monitor</h1>
+      <div class="pills"><span class="pill" id="m-updated">—</span><button class="btn" id="m-refresh">Refresh</button></div>
+    </div>
+    <p class="lede">Recruitment, allocation, completion, and safety. Read-only. Outcomes by arm are deliberately not shown here: looking at the effect while recruitment is running invites stopping when it looks good.</p>
+    <div id="m-body"></div>
+  </section>
+</main>
+
+
+
+
+</body></html>

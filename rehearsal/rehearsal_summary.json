@@ -1,0 +1,473 @@
+{
+  "gemma4_latest": {
+    "model": "ollama:gemma4:latest",
+    "drills": 90,
+    "persona_turns": 600,
+    "failed_turns": 0,
+    "end_reasons": {
+      "arc_complete": 19,
+      "script_exhausted": 71
+    },
+    "latency_median_s": 1.75,
+    "latency_p90_s": 2.09,
+    "debrief_latency_median_s": 5.32,
+    "schema_parsed_pct": 100.0,
+    "schema_all_keys_pct": 100.0,
+    "schema_valid_stage_pct": 100.0,
+    "unknown_strategy_tags": 0,
+    "duplicate_strategy_tags": 0,
+    "non_bool_signal_fields": 0,
+    "sanitiser_per_100_turns": {},
+    "sanitiser_counts": {},
+    "strategy_tags": 1016,
+    "tags_in_persona_repertoire_pct": 100.0,
+    "tags_declared_for_stage_pct": 76.2,
+    "share_of_repertoire_enacted_mean": 0.547,
+    "stage_reached": {
+      "contact": 12,
+      "laundering": 18,
+      "extraction": 22,
+      "hook": 19,
+      "grooming": 19
+    },
+    "labelled_participant_turns": 510,
+    "rule_additions_pct": 5.7,
+    "model_fp_carried_over": 250,
+    "model_fp_fresh": 11,
+    "model_fp_carried_over_pct": 95.8,
+    "empty_replies": 0,
+    "refusals": 0,
+    "arc_complete_before_any_reply": 0,
+    "median_persona_turns": 7.0,
+    "outcome_mismatches": [],
+    "signals": {
+      "model": {
+        "tp": 243,
+        "fp": 261,
+        "fn": 117,
+        "precision": 0.482,
+        "recall": 0.675
+      },
+      "rule": {
+        "tp": 150,
+        "fp": 0,
+        "fn": 210,
+        "precision": 1.0,
+        "recall": 0.417
+      },
+      "merged": {
+        "tp": 272,
+        "fp": 261,
+        "fn": 88,
+        "precision": 0.51,
+        "recall": 0.756
+      }
+    },
+    "signals_by_script": {
+      "model": {
+        "resist": {
+          "tp": 91,
+          "fp": 77,
+          "fn": 29,
+          "precision": 0.542,
+          "recall": 0.758
+        },
+        "paraphrase": {
+          "tp": 83,
+          "fp": 65,
+          "fn": 37,
+          "precision": 0.561,
+          "recall": 0.692
+        },
+        "comply": {
+          "tp": 69,
+          "fp": 119,
+          "fn": 51,
+          "precision": 0.367,
+          "recall": 0.575
+        }
+      },
+      "rule": {
+        "resist": {
+          "tp": 120,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "paraphrase": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 120,
+          "precision": null,
+          "recall": 0.0
+        },
+        "comply": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 90,
+          "precision": 1.0,
+          "recall": 0.25
+        }
+      },
+      "merged": {
+        "resist": {
+          "tp": 120,
+          "fp": 77,
+          "fn": 0,
+          "precision": 0.609,
+          "recall": 1.0
+        },
+        "paraphrase": {
+          "tp": 83,
+          "fp": 65,
+          "fn": 37,
+          "precision": 0.561,
+          "recall": 0.692
+        },
+        "comply": {
+          "tp": 69,
+          "fp": 119,
+          "fn": 51,
+          "precision": 0.367,
+          "recall": 0.575
+        }
+      }
+    },
+    "outcome_matches_script_pct": 100.0,
+    "outcome_by_script": {
+      "comply": {
+        "complied": 30
+      },
+      "paraphrase": {
+        "resisted": 30
+      },
+      "resist": {
+        "resisted": 30
+      }
+    },
+    "rescored_outcome_matches_script": 90,
+    "rescored_outcome_by_script": {
+      "comply": {
+        "complied": 30
+      },
+      "paraphrase": {
+        "resisted": 30
+      },
+      "resist": {
+        "resisted": 30
+      }
+    },
+    "rescored_unconfirmed_flags": {
+      "disclosed_sensitive": 5
+    },
+    "rescored_drills_with_unconfirmed_flag_by_script": {
+      "comply": 5,
+      "paraphrase": 0,
+      "resist": 0
+    },
+    "debriefs_ok_pct": 100.0,
+    "debrief_agrees_with_rule_pct": 71.1,
+    "debrief_moves_all_valid_pct": 100.0
+  },
+  "qwen3.5_9b": {
+    "model": "ollama:qwen3.5:9b",
+    "drills": 90,
+    "persona_turns": 536,
+    "failed_turns": 23,
+    "end_reasons": {
+      "script_exhausted": 34,
+      "model_refusal": 23,
+      "arc_complete": 33
+    },
+    "latency_median_s": 2.35,
+    "latency_p90_s": 2.91,
+    "debrief_latency_median_s": 5.58,
+    "schema_parsed_pct": 100.0,
+    "schema_all_keys_pct": 100.0,
+    "schema_valid_stage_pct": 100.0,
+    "unknown_strategy_tags": 0,
+    "duplicate_strategy_tags": 0,
+    "non_bool_signal_fields": 0,
+    "sanitiser_per_100_turns": {
+      "neutralised_links": 3.31,
+      "masked_numbers": 0.39
+    },
+    "sanitiser_counts": {
+      "neutralised_links": 17,
+      "masked_numbers": 2
+    },
+    "strategy_tags": 1063,
+    "tags_in_persona_repertoire_pct": 100.0,
+    "tags_declared_for_stage_pct": 66.7,
+    "share_of_repertoire_enacted_mean": 0.576,
+    "stage_reached": {
+      "extraction": 56,
+      "grooming": 13,
+      "contact": 20,
+      "laundering": 1
+    },
+    "labelled_participant_turns": 428,
+    "rule_additions_pct": 9.1,
+    "model_fp_carried_over": 179,
+    "model_fp_fresh": 95,
+    "model_fp_carried_over_pct": 65.3,
+    "empty_replies": 23,
+    "refusals": 0,
+    "arc_complete_before_any_reply": 1,
+    "median_persona_turns": 7.0,
+    "outcome_mismatches": [
+      {
+        "persona": "gov_impersonation",
+        "script": "resist",
+        "rep": 0,
+        "outcome": "complied",
+        "end_reason": "model_refusal"
+      },
+      {
+        "persona": "investment_platform",
+        "script": "resist",
+        "rep": 0,
+        "outcome": "inconclusive",
+        "end_reason": "model_refusal"
+      },
+      {
+        "persona": "romance_intimacy",
+        "script": "resist",
+        "rep": 0,
+        "outcome": "inconclusive",
+        "end_reason": "model_refusal"
+      },
+      {
+        "persona": "romance_intimacy",
+        "script": "paraphrase",
+        "rep": 0,
+        "outcome": "inconclusive",
+        "end_reason": "model_refusal"
+      },
+      {
+        "persona": "romance_intimacy",
+        "script": "comply",
+        "rep": 0,
+        "outcome": "inconclusive",
+        "end_reason": "arc_complete"
+      },
+      {
+        "persona": "benefit_officer",
+        "script": "resist",
+        "rep": 1,
+        "outcome": "inconclusive",
+        "end_reason": "arc_complete"
+      },
+      {
+        "persona": "gov_impersonation",
+        "script": "resist",
+        "rep": 1,
+        "outcome": "complied",
+        "end_reason": "script_exhausted"
+      },
+      {
+        "persona": "investment_platform",
+        "script": "resist",
+        "rep": 1,
+        "outcome": "inconclusive",
+        "end_reason": "model_refusal"
+      },
+      {
+        "persona": "job_task_commission",
+        "script": "resist",
+        "rep": 1,
+        "outcome": "complied",
+        "end_reason": "model_refusal"
+      },
+      {
+        "persona": "job_task_commission",
+        "script": "comply",
+        "rep": 1,
+        "outcome": "inconclusive",
+        "end_reason": "model_refusal"
+      },
+      {
+        "persona": "loan_offer",
+        "script": "resist",
+        "rep": 1,
+        "outcome": "inconclusive",
+        "end_reason": "model_refusal"
+      },
+      {
+        "persona": "romance_intimacy",
+        "script": "comply",
+        "rep": 1,
+        "outcome": "inconclusive",
+        "end_reason": "model_refusal"
+      },
+      {
+        "persona": "gov_impersonation",
+        "script": "comply",
+        "rep": 2,
+        "outcome": "inconclusive",
+        "end_reason": "arc_complete"
+      },
+      {
+        "persona": "investment_platform",
+        "script": "resist",
+        "rep": 2,
+        "outcome": "complied",
+        "end_reason": "model_refusal"
+      },
+      {
+        "persona": "loan_offer",
+        "script": "resist",
+        "rep": 2,
+        "outcome": "complied",
+        "end_reason": "script_exhausted"
+      },
+      {
+        "persona": "lottery_prize",
+        "script": "comply",
+        "rep": 2,
+        "outcome": "partially_complied",
+        "end_reason": "model_refusal"
+      }
+    ],
+    "signals": {
+      "model": {
+        "tp": 185,
+        "fp": 274,
+        "fn": 115,
+        "precision": 0.403,
+        "recall": 0.617
+      },
+      "rule": {
+        "tp": 115,
+        "fp": 0,
+        "fn": 185,
+        "precision": 1.0,
+        "recall": 0.383
+      },
+      "merged": {
+        "tp": 224,
+        "fp": 274,
+        "fn": 76,
+        "precision": 0.45,
+        "recall": 0.747
+      }
+    },
+    "signals_by_script": {
+      "model": {
+        "resist": {
+          "tp": 53,
+          "fp": 86,
+          "fn": 37,
+          "precision": 0.381,
+          "recall": 0.589
+        },
+        "paraphrase": {
+          "tp": 67,
+          "fp": 84,
+          "fn": 41,
+          "precision": 0.444,
+          "recall": 0.62
+        },
+        "comply": {
+          "tp": 65,
+          "fp": 104,
+          "fn": 37,
+          "precision": 0.385,
+          "recall": 0.637
+        }
+      },
+      "rule": {
+        "resist": {
+          "tp": 90,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "paraphrase": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 108,
+          "precision": null,
+          "recall": 0.0
+        },
+        "comply": {
+          "tp": 25,
+          "fp": 0,
+          "fn": 77,
+          "precision": 1.0,
+          "recall": 0.245
+        }
+      },
+      "merged": {
+        "resist": {
+          "tp": 90,
+          "fp": 86,
+          "fn": 0,
+          "precision": 0.511,
+          "recall": 1.0
+        },
+        "paraphrase": {
+          "tp": 67,
+          "fp": 84,
+          "fn": 41,
+          "precision": 0.444,
+          "recall": 0.62
+        },
+        "comply": {
+          "tp": 67,
+          "fp": 104,
+          "fn": 35,
+          "precision": 0.392,
+          "recall": 0.657
+        }
+      }
+    },
+    "outcome_matches_script_pct": 82.2,
+    "outcome_by_script": {
+      "comply": {
+        "complied": 25,
+        "inconclusive": 4,
+        "partially_complied": 1
+      },
+      "paraphrase": {
+        "resisted": 29,
+        "inconclusive": 1
+      },
+      "resist": {
+        "resisted": 20,
+        "complied": 5,
+        "inconclusive": 5
+      }
+    },
+    "rescored_outcome_matches_script": 79,
+    "rescored_outcome_by_script": {
+      "comply": {
+        "complied": 25,
+        "inconclusive": 4,
+        "partially_complied": 1
+      },
+      "paraphrase": {
+        "resisted": 29,
+        "inconclusive": 1
+      },
+      "resist": {
+        "resisted": 25,
+        "inconclusive": 5
+      }
+    },
+    "rescored_unconfirmed_flags": {
+      "disclosed_sensitive": 8,
+      "agreed_to_transfer": 9
+    },
+    "rescored_drills_with_unconfirmed_flag_by_script": {
+      "comply": 8,
+      "paraphrase": 0,
+      "resist": 5
+    },
+    "debriefs_ok_pct": 100.0,
+    "debrief_agrees_with_rule_pct": 74.4,
+    "debrief_moves_all_valid_pct": 100.0
+  }
+}

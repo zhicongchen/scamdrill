@@ -1,0 +1,487 @@
+%% WebSci '27 full-paper draft.
+%% Build: latexmk -pdf main.tex   (or upload this folder to Overleaf)
+%% Limits (CFP): 6-10 pages INCLUDING references and appendices; ACM sigconf,
+%% two-column; double-blind. Red TODO / ?? markers are unfinished: see README.md.
+\PassOptionsToPackage{table}{xcolor}
+\documentclass[sigconf,review,anonymous,pbalance]{acmart}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+%% Lets TeX loosen a paragraph that would otherwise run into the margin
+%% (only such paragraphs are affected).
+\setlength{\emergencystretch}{1em}
+
+%% Draft markers. Set \drafttrue to \draftfalse to check the page count
+%% without them, but never submit with any marker left in the text.
+\newif\ifdraft\drafttrue
+\ifdraft
+  \newcommand{\todo}[1]{{\color{red}\,[TODO: #1]}}
+  \newcommand{\tbd}{{\color{red}\textbf{??}}}
+\else
+  \newcommand{\todo}[1]{}
+  \newcommand{\tbd}{--}
+\fi
+\newcommand{\dprime}{$d'$}
+\newcommand{\sys}{\textsc{ScamDrill}}
+\newcommand{\cw}{\emph{Crimewatch}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+%% Shaded count cell for Table 1 (0-10 personas); blank when zero.
+\newcommand{\hm}[1]{\ifnum#1=0\relax\else\ifnum#1>5\relax\cellcolor{blue!\the\numexpr#1*8\relax}\textcolor{white}{#1}\else\cellcolor{blue!\the\numexpr#1*8\relax}#1\fi\fi}
+
+\setcopyright{acmlicensed}
+\copyrightyear{2027}
+\acmYear{2027}
+\acmDOI{XXXXXXX.XXXXXXX}
+\acmConference[WebSci '27]{19th ACM Web Science Conference}{May 25--28, 2027}{Singapore}
+\acmISBN{978-x-xxxx-xxxx-x/YYYY/MM}
+
+\begin{document}
+
+\title{\texorpdfstring{\sys}{ScamDrill}: A Platform for Online \texorpdfstring{Scam-\hspace{0pt}Inoculation}{Scam-Inoculation} Experiments with Corpus-Grounded LLM Personas}
+
+%% Hidden by the `anonymous` option in the review build. Check the order,
+%% affiliations and ORCIDs before camera-ready.
+\author{Zhicong Chen}
+\affiliation{%
+  \institution{National University of Singapore}
+  \department{Department of Communications and New Media}
+  \city{Singapore}
+  \country{Singapore}}
+\email{zcchen@nus.edu.sg}
+
+\author{Natalie Pang}
+\affiliation{%
+  \institution{National University of Singapore}
+  \department{Department of Communications and New Media}
+  \city{Singapore}
+  \country{Singapore}}
+\email{natalie.pang@nus.edu.sg}
+
+\renewcommand{\shortauthors}{Anonymous et al.}
+
+\begin{abstract}
+Online scams are rarely isolated messages; they are multi-stage operations staged across a \emph{media ensemble}, where a marketplace listing leads to a WhatsApp thread, a lookalike website, and a transfer into a mule bank account. Platforms do not just carry these scams; they co-produce them. Inoculation therefore has to model the \emph{arrangement} of platforms rather than the message, and an LLM that rehearses that arrangement with people has to be \emph{bound to evidence}. We present \sys{}, a platform for online scam-inoculation experiments that runs inside Telegram, and organise it around three questions. \emph{RQ1: Can LLM scam personas be held to documented cases while capturing how scams are staged across platforms?} Yes, through evidence-binding. Each persona is an annotation of coded segments of \cw{}, a police co-produced Singaporean programme that re-enacts real cases (104 scam segments, 1994--2022), written in a staged, affordance-paired codebook and rejected on load if the coding cannot account for it. Ten personas cite 56 segments, enact all twelve codebook strategies, change the active set of platforms in 34 of 35 stage transitions, and all end in mule accounts. \emph{RQ2: Can an LLM run a drill and reliably read what the participant did?} In a scripted pilot on two local models without human participants, both kept to the schema and codebook on every turn but read the participant at a precision of .40--.48. The remedy is structural: a rule backstop raises signal recall from about 65\% to 75\%, and requiring textual support for transfer and disclosure flags stops one false flag from turning resistance into compliance. \emph{RQ3: How can an experiment test whether rehearsal works?} By separating dialogue from content, discrimination from suspicion, and words from behaviour, inside the messaging app. Whether rehearsal improves discrimination rather than suspicion is the open question the platform is built to answer.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+ <concept>
+  <concept_id>10002978.10003029</concept_id>
+  <concept_desc>Security and privacy~Human and societal aspects of security and privacy</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10003120.10003130.10003233</concept_id>
+  <concept_desc>Human-centered computing~Collaborative and social computing systems and tools</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10010147.10010178.10010179</concept_id>
+  <concept_desc>Computing methodologies~Natural language processing</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Security and privacy~Human and societal aspects of security and privacy}
+\ccsdesc[300]{Human-centered computing~Collaborative and social computing systems and tools}
+\ccsdesc[300]{Computing methodologies~Natural language processing}
+
+\keywords{online scams, fraud, inoculation, online experiments, research platforms, large language models, simulated personas, media ensembles, platform affordances, signal detection, Telegram, Singapore}
+
+\maketitle
+
+%% ===================================================================
+\section{Introduction}\label{sec:intro}
+%% ===================================================================
+
+Scams have become one of the most consequential harms of everyday Web use. In Singapore, where this work is set, police recorded 51{,}501 scam cases in 2024, with losses of at least S\$1.1 billion~\cite{spf2025brief}. The scams behind these numbers are rarely a single deceptive message. A typical job-scam operation finds its target on one platform, moves the conversation to a second, stages ``tasks'' on a lookalike web application, collects payment over a bank transfer, and launders the proceeds through mule accounts. At each stage it uses whatever the platform affords: the anonymity of a new messaging account, the persistence of a chat thread, or the irreversibility of an instant transfer. Platforms do not merely carry this communication. They co-produce it.
+
+Public responses have not kept pace with this shift. Awareness campaigns and most anti-scam training still teach lists of message-level cues, such as unexpected links, poor grammar, or requests for one-time passwords. Two problems follow. First, the cues describe a message, while the mechanism is an arrangement of platforms, so a person who has learned the cues can still be walked, step by plausible step, from a legitimate marketplace into an unregulated one. Second, cue-based training can make people more suspicious without making them more accurate. Signal-detection reanalyses of misinformation ``inoculation'' games suggest that some interventions shift response bias toward rejection rather than improving discrimination~\cite{modirrousta2023gamified,batailler2022signal}. For scams, that failure mode has a real cost. A public that treats every bank alert and courier message as a scam also loses trust in the legitimate institutional communication the Web depends on.
+
+Large language models (LLMs) make a different kind of intervention practical: rehearsal. A participant can converse with a persona that applies the pressure of a real operation as it unfolds, and then be shown exactly which moves were used. Dialogue-based LLM interventions have produced durable belief change in other domains~\cite{costello2024durably}. Unconstrained generation, however, raises three problems for research and for safety. It is \emph{unaccountable}: it is hard to say what a free-form persona taught, or whether it resembles any scam that has actually occurred. It is \emph{unmeasurable}: no two participants meet the same stimulus, and the model's own reading of what the participant did is unreliable. And it is \emph{dual-use}: a system that writes convincing scam dialogue is one prompt away from being a scam tool~\cite{hazell2023spear,heiding2024devising,schmitt2024digital}. A fourth problem is infrastructural. Testing whether rehearsal works requires an experiment that runs where scams run, in a messaging app, and that can tell a real effect from the things that pass for one.
+
+This paper presents \sys{}, a platform for such experiments, together with a scripted pilot of its pipeline. Its argument follows from the first paragraph. If platforms co-produce scams, inoculation has to model the \emph{arrangement} of platforms, not the message, and an LLM that rehearses that arrangement has to be \emph{bound to evidence}. We organise the paper around three research questions about the platform, one for each of the accountability, measurement, and infrastructure problems; dual use is a design constraint throughout (\S\ref{sec:safety}, \S\ref{sec:discussion}).
+
+\begin{itemize}
+  \item[\textbf{RQ1}] \emph{Can generative scam personas be held to documented cases, while still capturing how operations move across platforms?} Yes, through \emph{evidence-binding} (\S\ref{sec:rq1}). A persona is not a character prompt but an annotation of real cases, written in a staged, affordance-paired codebook that extends our coding of 104 \cw{} scam segments (1994--2022). The loader rejects any persona that uses a platform, strategy, or source the coding cannot account for. The personas expose a recurring pattern: the platform shifts at almost every stage, and every arc ends on the same payment rails.
+  \item[\textbf{RQ2}] \emph{Can an LLM run a drill and reliably read what the participant did?} It runs the drill reliably but misreads the participant, and the remedy is structural (\S\ref{sec:rq2}). Every generated turn is annotated in the codebook's vocabulary, a rule backstop reads the participant's own words, and outcomes are computed from behaviour by rule. A scripted pilot on two local models shows why each piece is needed.
+  \item[\textbf{RQ3}] \emph{How can an experiment test whether rehearsal works, rather than just whether it changes something?} By building three separations into a randomised experiment that runs inside the messaging app (\S\ref{sec:rq3}): dialogue from content, discrimination from suspicion, and words from behaviour.
+\end{itemize}
+
+\noindent The question these answers leave open is whether rehearsing against the personas makes people better at telling scams from legitimate contact, or only more suspicious. No participants have yet been run on the platform; it is built to answer that question (\S\ref{sec:discussion}).
+
+%% ===================================================================
+\section{Background and Related Work}
+%% ===================================================================
+
+\subsection{Scams as cross-platform figurations}
+
+Criminological work describes scams as processes rather than artefacts. Whitty's stage model of romance fraud follows the victim from an idealised profile, through grooming and a ``sting'', to re-victimisation~\cite{whitty2013scammers,whitty2012online}. Stajano and Wilson derive seven principles from scam practice, including distraction, social compliance, and time pressure~\cite{stajano2011understanding}. Victim interviews show that the persuasion is cumulative and relational, not a single lapse~\cite{button2014online}, and that blaming victims for ``falling for it'' is both inaccurate and harmful to reporting~\cite{cross2015laughing}. Persuasion research supplies the micro-mechanisms (authority, scarcity, reciprocity, commitment) but treats them as properties of messages~\cite{cialdini2021influence}.
+
+What these accounts underplay is the media environment in which the stages unfold. Theories of deep mediatization hold that social life is now constituted through interlinked digital media~\cite{couldry2017mediated,hepp2020deep}. Their analytic unit is the \emph{communicative figuration}: a patterned network of actors, practices, and a \emph{media ensemble} that together sustain a social domain~\cite{hepp2018figurational,elias1978sociology}. Repertoire and ensemble research~\cite{hasebrink2017crossmedia}, and polymedia's insistence that people choose among media for their social meaning~\cite{madianou2013polymedia}, point the same way. The unit is the arrangement, not the channel. Affordance theory explains why the arrangement matters: platforms request, encourage, permit, or refuse particular actions~\cite{davis2020artifacts,bucher2018affordances}. We therefore treat a scam as a \emph{dark figuration}. The operation deliberately moves its target through an ensemble chosen for what each platform affords at each stage. Platform migration is not incidental to the deception; it is part of how the deception works.
+
+\subsection{Inoculation and anti-scam training}
+
+Inoculation theory holds that exposure to a weakened form of a persuasive attack, together with a refutation, confers resistance to the full attack~\cite{mcguire1961effectiveness,compton2013inoculation}. Its recent revival in misinformation research uses games and short videos that expose people to manipulation techniques rather than to specific claims~\cite{roozenbeek2019fake,roozenbeek2022psychological,lewandowsky2021countering}. Effects decay without boosters~\cite{maertens2021longterm}, and confidence can rise faster than accuracy~\cite{basol2020good}. Because apparent gains can be a shift in criterion (\S\ref{sec:intro}), we score recognition as signal detection~\cite{macmillan2005detection}.
+
+Anti-phishing training has a longer record. Game-based and embedded training improve detection in the short term~\cite{sheng2007antiphishing,kumaraguru2007protecting}, retention depends on reminders~\cite{reinheimer2020investigation}, and effects in younger users are fragile~\cite{lastdrager2017effective}. Canfield et al.\ show that detection and behaviour are distinct decisions with distinct biases~\cite{canfield2016quantifying}, which motivates our separate behavioural probe. Methodologically, phishing studies face a trade-off. Unannounced field studies are ecologically valid but deceive participants~\cite{jagatic2007social,finn2007designing,resnik2018ethics}, while informed role-play is ethical but participants who know they are being tested behave more cautiously~\cite{parsons2015design}. Almost all of this work targets email. The chat-based, multi-platform, multi-day operations that dominate current losses are largely absent from it.
+
+\subsection{LLMs as simulated interlocutors}
+
+LLMs can sustain believable characters~\cite{park2023generative,shanahan2023role}, approximate the response distributions of social groups~\cite{argyle2023out}, and change beliefs through tailored dialogue~\cite{costello2024durably}. They can also annotate text at or above crowd-worker quality on many tasks~\cite{gilardi2023chatgpt}, though reliability varies by task and model~\cite{ziems2024can}. The same capabilities make them effective at spear phishing and social engineering~\cite{hazell2023spear,heiding2024devising,schmitt2024digital,weidinger2021ethical}. Two recent studies turn these capabilities toward protection. ROLESafe placed 144 older adults in China in the role of a scam's target, a helper advising a target, or an observer. The experiencer and helper roles improved fraud recognition~\cite{deng2026role}. ScamPilot has users advise an LLM ``target'' as an LLM ``scammer'' works on it. With 150 participants, it improved scam recognition without reducing trust in legitimate conversations~\cite{hoffman2026scampilot}. Both establish that LLM scam simulation can teach. Neither grounds its scammer in coded documented cases (for us, \cw{} segments), annotates each generated turn in that coding's vocabulary, models the cross-platform staging of an operation, or compares dialogue with a reading of the same case. Closing those gaps is our contribution.
+
+%% ===================================================================
+\section{RQ1: Binding Personas to Documented Cases}
+\label{sec:rq1}
+%% ===================================================================
+
+RQ1 asks whether generative scam personas can be held to documented cases while still capturing how operations move across platforms. We answer it in four steps: the evidence base (\S\ref{sec:segments}--\ref{sec:temporal}), a codebook that writes a case as a staged, cross-platform arc (\S\ref{sec:codebook}), personas written and checked as annotations in that codebook (\S\ref{sec:personas}), and what the resulting personas show about how scams are staged (\S\ref{sec:coverage}).
+
+\subsection{The \cw{} scam segments}
+\label{sec:segments}
+
+Our evidence base is \cw{}, a Singaporean television programme that has re-enacted real cases since 1986. It is produced by the National Crime Prevention Council with the Singapore Police Force, and it is broadcast in all four official languages. We logged 104 scam segments from \cw{} episodes aired between 1994 and 2022, two-thirds of them (65) from 2015 onwards. For each segment, the student coder recorded the primary and secondary scam typology, communication channels, the functions platforms performed (e.g.\ \emph{enables first contact}, \emph{sustains deception relationship}, \emph{processes payment}), platform names and visibility, the trust relationship exploited, primary and secondary framings of victim vulnerability and of responsibility, criminal-justice resolution, Singapore-specific elements, and the question \emph{could this scam exist without digital platforms?} (\emph{digital constitutivity}).
+
+\cw{} is an unusual but deliberate source. Unlike victim reports, it is a stable public record spanning three decades. It shows what Singaporean audiences were taught a scam looks like, and that is the representation an inoculation intervention must build on or correct. It is also a mediated representation, co-produced with the police and dramatised for television, a limitation we return to in \S\ref{sec:discussion}.
+
+Ingestion is deterministic and checked: one nesting-aware splitter serves every reader, and the step reports near-duplicate values and segments not yet coded (five 2022 segments at the time of writing).
+
+\subsection{Temporal patterns}
+\label{sec:temporal}
+
+The digital-constitutivity series, coded for 97 segments, shows the shift that motivates this work. Of the 23 segments aired before 2010, 18 were coded \emph{yes, digital platforms were incidental}: the same scam could have run by post or in person. The 16 segments from 2010 to 2014 were split, with 5 coded incidental, 5 partially digital, and 6 constitutively digital. Of the 58 coded segments from 2015 to 2022, 53 were coded \emph{no, constitutively digital}, and from 2020 every coded segment was (29 of 29). The coded channels moved with it. Before 2010, 65\% of segments involved a face-to-face approach, 39\% the telephone, and 13\% email. From 2015, 41\% involved a website or portal, 37\% a messaging app, 25\% a social media platform, and 22\% SMS, while face-to-face approaches fell to 5\%. The telephone never left: it still appears in 31\% of segments from 2015. The platform functions recorded per segment roughly tripled, from 0.6 before 2010 to 1.9 from 2010 on, as platforms came to make first contact, sustain the relationship, and lend false legitimacy within the same case. Scams did not simply move online. They became operations that only exist as cross-platform arrangements.
+
+\subsection{A staged, affordance-paired codebook}
+\label{sec:codebook}
+
+Our \cw{} coding describes \emph{how a case was represented}. It does not describe a case in the form a persona needs to enact it. Platform functions, for example, are recorded once per segment, not per stage. We therefore added a second layer of codes that extends the first rather than replacing it (Table~\ref{tab:strategies}). The layer makes two commitments, each enforced in code.
+
+\textbf{Annotation is per stage.} The stages are not derived from the \cw{} coding, which records platform functions once per segment. We adapt them from multi-stage models of online scams, which follow a case from trust-building through a fabricated opportunity and the demand for money to repeated exploitation~\cite{whitty2013scammers,li2026linguistic}. Li et al.\ segment 49 real scam conversations into five such stages (trust cultivation, risk fabrication, persuasive pitching, compliance induction, repeated exploitation) and show that language shifts between them~\cite{li2026linguistic}. Their stages are defined by what is said inside one conversation. Ours are defined by what the operation does, because the platform carrying the scam changes between stages: we add \emph{contact} (how the target is reached at all) and fold trust cultivation into \emph{grooming}, fabrication and pitching into \emph{hook}, compliance induction into \emph{extraction}, and repeated exploitation into \emph{laundering}, which also covers moving the proceeds. A case's arc is written as up to five operational stages: \emph{contact} (how the target is reached at all), \emph{hook} (the premise that makes continued attention rational), \emph{grooming} (sustained interaction building trust, urgency, or dependency), \emph{extraction} (the transfer of money, credentials, or documents), and \emph{laundering} (moving proceeds, recruiting mules, or re-approaching the victim). Each stage names the platforms that carry it, because migration \emph{between} stages is the mechanism we want participants to recognise. Platform tags are finer-grained than the channel codes in the \cw{} coding (\emph{WhatsApp} and \emph{Telegram} rather than \emph{messaging app}), because a realistic drill must name a specific channel.
+
+\textbf{Strategy is separate from affordance.} Each of the twelve strategies is a communicative practice paired with the affordance it typically relies on. Isolation, for example, is a practice (``tell no one''), and it is afforded by one-to-one private channels with no bystanders. Keeping the pair explicit is how the codebook expresses the claim that platforms co-produce deception. It is also what the debrief teaches from.
+
+Victim profiles are recorded in deliberately coarse analytic bands: four age bands and four \emph{digital repertoires} (platform-native, messaging-centred, transactional-only, assisted user), echoing work on differentiated digital skills~\cite{hargittai2002second}. These bands support comparisons of differential vulnerability~\cite{shao2019older,burnes2017prevalence}. They are not claims about any individual.
+
+\begin{table}[t]
+  \caption{The twelve deceptive strategies in the codebook.}
+  \label{tab:strategies}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\columnwidth}{@{}l >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Strategy & What the scammer does \\
+    \midrule
+    Linguistic localisation & Talks like a local: register, code-switching, civic detail \\
+    \addlinespace[5pt]
+    Authority display & Poses as police, bank, ministry, or platform staff \\
+    Platform migration & Moves the target to a platform with fewer protections \\
+    Proof fabrication & Shows fake dashboards, receipts, warrants, screenshots \\
+    Reciprocity debt & Creates a sense of owing through gifts or small payouts \\
+    Intimacy acceleration & Builds closeness fast through disclosure and future-talk \\
+    \addlinespace[5pt]
+    Incremental commitment & Gets a small first ``yes'', then escalates \\
+    Isolation mandate & Tells the target to tell no one \\
+    \addlinespace[5pt]
+    Urgency compression & Leaves the target no time to think \\
+    Sunk-cost leverage & Turns past losses into a reason to pay again \\
+    Verification theatre & Invites ``checking'' through a channel it controls \\
+    \addlinespace[5pt]
+    Script switching & Hands the target to a second persona (supervisor, officer) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+\subsection{Personas as annotations}
+\label{sec:personas}
+
+A persona file declares, stage by stage, the platforms that carry the stage, the strategies enacted there, and what the operation does. It also records the target profile the case was aimed at, the \cw{} segments it generalises from, the red flags it teaches with a reason for each, and the resistance moves that break it. Separately, a \emph{voice} block specifies register, message length, punctuation, emoji, and language, with sample lines the model may imitate but never send verbatim. A \code{--check} command runs the full join between the \cw{} coding, the codebook, and the personas. Loading fails if a persona uses a platform or strategy the codebook does not define, declares an age band outside the analytic set, cites a segment ID absent from the \cw{} coding, claims to be annotated without citing segments, has no contact stage, or teaches no red flags. The check also flags personas whose declared era does not match the years of their cited segments, codebook strategies no persona enacts, and \cw{} typologies no persona covers. A persona therefore cannot assert anything about scam communication that the coding scheme cannot express.
+
+Two curatorial decisions are made explicit in the files rather than left implicit. First, kidnap scams (two segments as primary typology) are \emph{excluded}. We judged that a simulation telling a participant a relative has been abducted is indefensible in a consented public exercise, whatever the debrief says. Second, one persona \emph{re-mediates} its cases. The benefit-officer segments (2004--2005) were face-to-face approaches to older people, and the persona carries the same stages and strategies onto SMS and WhatsApp, where this group is approached today. Its file records the change. Table~\ref{tab:personas} lists the ten personas.
+
+
+\begin{table*}[t]
+  \caption{The ten personas: era of cited segments, target profile (age band, digital repertoire), number of \cw{} segments cited, and the media ensemble at each stage. WA = WhatsApp; TG = Telegram; FB = Facebook; IG = Instagram; TT = TikTok; Spoof = voice call with spoofed caller ID; Web* = lookalike website or web app; Bank = bank transfer (incl.\ PayNow/FAST); Mule = third-party mule account; ``--'' = no grooming stage in this arc.}
+  \label{tab:personas}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}l l l r >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Persona & Era & Target & Seg. & Contact & Hook & Grooming & Extraction & Laundering \\
+    \midrule
+    Bogus benefit official & 2004--05 & 60+, messaging & 2 & SMS, WA & WA & WA & Bank, in person & Mule \\
+    Marketplace transaction & 2014--20 & 18--29, native & 7 & Carousell, FB, IG & WA, TG & -- & Bank, Web* & Mule \\
+    Friend or family & 2019--21 & 60+, assisted & 4 & WA, SMS & WA & -- & Bank & Mule \\
+    Government official & 2017--22 & 30--44, messaging & 10 & Spoof, SMS & Spoof, WA & WA & Bank, Web* & Mule \\
+    Investment platform & 2018--19 & 30--44, native & 2 & FB, IG, TT & WA, TG & TG, Web* & Bank, crypto & Crypto, Mule \\
+    Job / task commission & 2021--22 & 18--29, native & 2 & WA, TG, SMS & TG & TG, Web* & Bank, crypto & Mule \\
+    Loan offer & 2014--21 & 30--44, messaging & 5 & SMS, WA & WA & -- & Bank & Mule \\
+    Lottery / prize & 2003--16 & 45--59, transactional & 8 & SMS, email & SMS, Spoof & -- & Bank, gift card & Mule \\
+    Bank phishing / OTP & 2018--22 & 30--44, transactional & 7 & SMS, WA, email & Web* & -- & Web*, Spoof & Mule \\
+    Romance / intimacy & 2010--22 & 45--59, messaging & 9 & Dating app, FB, IG & WA, TG & WA & Bank, crypto, gift card & Mule, crypto \\
+    \bottomrule
+  \end{tabularx}
+\end{table*}
+
+
+
+\subsection{Coverage and the cross-platform pattern}
+\label{sec:coverage}
+%% Counts below are from figures/persona_stats.json via make_figures.py.
+%% TODO: re-check them if any persona file changes.
+
+The ten personas cite 56 distinct \cw{} segments (between 2 and 10 each; no segment is cited twice). Together they enact all twelve codebook strategies, and each persona enacts between five and nine. They span 16 of the 17 platform tags. The exception is WeChat, which appears in the \cw{} coding notes for the romance series but in no persona arc. Each persona uses 6.4 platforms on average (range 4--9).
+
+
+Three structural regularities stand out. First, \emph{the ensemble changes at nearly every stage}: in 34 of the 35 stage transitions across all personas, the set of platforms in play changes. The single exception is the re-mediated benefit-officer persona, whose hook and grooming both run on WhatsApp. Second, \emph{arcs converge on the same payment infrastructure} even when they begin on very different platforms. Nine personas route extraction through bank transfer, all ten end in mule accounts, and three use cryptocurrency. Third, \emph{strategies cluster by stage}. Linguistic localisation occurs only at contact (8 personas), where urgency compression also appears (5). Platform migration occurs only at the hook (4), alongside authority display and proof fabrication (4 each). Incremental commitment and isolation dominate grooming (4 and 3). Extraction draws on the most strategies at once: urgency compression peaks there (7), sunk-cost leverage occurs only there (4), and authority display, incremental commitment, and verification theatre appear in three personas each. Every persona describes laundering only in outline (funds dispersed through mules or wallets, sometimes a re-approach by a `recovery agent') and tags it with script switching alone. These counts describe how the personas were written, not how often each strategy occurs in the \cw{} segments. Five arcs, mostly the faster transactional scams, skip a grooming stage entirely and move from hook straight to extraction. WhatsApp appears in nine of the ten personas. The only persona with no chat-app stage is the lottery and prize scam, whose source segments are among the oldest (2003--2016), which matches the temporal shift in \S\ref{sec:temporal}.
+
+Coverage gaps are also recorded. Apart from kidnap (excluded), one primary typology is not covered: a residual \emph{Others} code (14 segments) that groups heterogeneous cases and would need splitting before it could drive a persona. Forty-eight segments are not yet cited by any persona. Twenty-one of them could not drive one as coded: the 14 \emph{Others}, the two kidnap segments, and the five uncoded 2022 segments. The other 27 fall in typologies a persona already covers, most of them impersonation (17). Older segments, not recent ones, are the under-cited group. Personas cite 7 of the 23 segments aired before 2010 (30\%), 7 of 16 from 2010--14, and 42 of 65 from 2015--22 (65\%). The personas are thus weighted toward the platform era, as an intervention for today's scams should be, at the cost of the pre-platform cases that show how old the strategies are.
+
+\paragraph{Answer to RQ1.} Evidence-binding holds personas to the record without flattening how scams are staged. Each persona cites the segments it generalises from, uses only what the coding can express, and is checked mechanically on load, so a generative intervention becomes auditable. The personas in turn make the staging visible as a pattern: the ensemble shifts at nearly every stage, and arcs that begin far apart end on the same payment rails. Interventions can therefore be keyed to \emph{transitions} (``you are being moved off the platform where you met'') and to payment hand-offs, which recur across scam types, rather than to message features, which do not. The same points mark where platforms and regulators could intervene.
+
+%% ===================================================================
+\section{RQ2: Running and Reading the Drill}
+\label{sec:rq2}
+%% ===================================================================
+
+RQ2 asks whether an LLM can run a drill and reliably read what the participant did. \sys{} is a Python application that runs as a Telegram bot, with a browser-based researcher console for rehearsing personas and inspecting drills. Figure~\ref{fig:console} shows a drill in the console, annotated turn by turn, and Figure~\ref{fig:architecture} shows the path a drill takes through the system. Telegram is a deliberate choice. Four of our ten personas use Telegram at some stage, and nine use WhatsApp, so the drill arrives in the same kind of interface, message bubble by message bubble, as the operations it models. We describe how a turn is generated (\S\ref{sec:engine}), how the participant's behaviour is read and scored (\S\ref{sec:reading}), the debrief and safety layers (\S\ref{sec:debrief}--\ref{sec:safety}), and then test the pipeline in a scripted pilot (\S\ref{sec:pilot}).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/fig_console.png}
+  \caption{The researcher console rehearsing the job-scam persona on Gemma~4 with scripted participant lines (cropped; model text unedited). \emph{Left:} cited \cw{} segments and staged arc. \emph{Centre:} one exchange; the persona's turn is annotated with its stage, strategies, and the signals read in the participant's message, one of them added by the rule backstop after the model missed it (\emph{+rule}). \emph{Right:} the outcome, computed by rule.}
+  \label{fig:console}
+  \Description{A screenshot of a web console in three columns. The left column shows the job-scam persona's provenance in two Crimewatch segments from 2021 and 2022, and five stages from contact to laundering with platforms and strategies. The centre column shows a dark chat: the participant asks why they must pay to earn and says they will check the company on the government website; the persona replies with reassurance, tagged grooming, urgency compression and reciprocity debt, with the signal verified independently marked as added by rule. The right column shows session tiles: resisted, grooming, one signal missed by the model, and no flags downgraded.}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+      font=\scriptsize,
+      box/.style={draw, rounded corners=2pt, align=center, text width=2.55cm, minimum height=1.15cm, inner sep=3pt},
+      ev/.style={box, fill=blue!6},
+      gen/.style={box, fill=orange!10},
+      safe/.style={box, fill=green!8},
+      who/.style={box, fill=gray!12},
+      arr/.style={-{Stealth[length=2mm]}, semithick},
+      lab/.style={font=\tiny, align=center, fill=white, inner sep=1pt}]
+    \node[ev]   (corpus) at (0,0)    {\textbf{\cw{} coding}\\(layer 1) 104 scam segments, 1994--2022};
+    \node[ev]   (codebook) at (3.2,0) {\textbf{Drill codebook}\\(layer 2) 5 stages, 12 strategies, 17 platforms};
+    \node[ev]   (persona) at (6.4,0)  {\textbf{Persona specification}\\staged arc, cited segments, red flags; validated};
+    \node[gen]  (engine) at (9.6,0)   {\textbf{Turn engine (LLM)}\\JSON: message, stage, strategies, participant signals};
+    \node[safe] (sanitise) at (12.8,0) {\textbf{Output sanitiser}\\links $\rightarrow$ \texttt{.example}, numbers masked, frame breaks};
+    \node[who]  (participant) at (16,0) {\textbf{Participant}\\Telegram chat, bubble by bubble};
+    \node[gen]  (debrief) at (12.8,1.85) {\textbf{Debrief (LLM)}\\quotes the persona, names strategies; headline from behaviour};
+    \node[safe] (screen) at (16,-1.85) {\textbf{Input screen}\\safe word, misuse refusal, PII warning};
+    \node[safe] (rules) at (12.8,-1.85) {\textbf{Rule signal pass}\\high-precision patterns; adds, never removes};
+    \node[ev]   (store) at (4.8,-1.85) {\textbf{Research store}\\HMAC participant IDs; redacted, annotated turns};
+    \draw[arr] (corpus) -- (codebook);
+    \draw[arr] (codebook) -- (persona);
+    \draw[arr] (persona) -- (engine);
+    \draw[arr] (engine) -- (sanitise);
+    \draw[arr] (sanitise) -- (participant);
+    \draw[arr] (participant) -- (screen);
+    \draw[arr] (screen) -- (rules);
+    \draw[arr] (rules) -- node[lab, pos=0.45] {merged\\signals} (engine);
+    \draw[arr] (engine.north) |- node[lab, pos=0.75] {end of arc} (debrief.west);
+    \draw[arr] (debrief.east) -| (participant.north);
+    \draw[arr] (engine.south) |- node[lab, pos=0.75] {turns, events, disagreements} (store.east);
+    \draw[arr, dashed] (store.north) -- node[lab] {same vocabulary} ($(codebook.south)!0.5!(persona.south)$);
+  \end{tikzpicture}}
+  \caption{The path of a drill in \sys{}. Personas are built from the coded \cw{} segments through the codebook (blue). Each model turn returns a message together with its annotation (orange). Safety and annotation layers (green) sit on both sides of the model, and stored transcripts share the codebook's vocabulary, so they can be analysed alongside the \cw{} segments.}
+  \label{fig:architecture}
+  \Description{A pipeline diagram. The coded Crimewatch segments feed the drill codebook, which feeds persona specifications, which feed an LLM turn engine. Engine output passes through a sanitiser to the participant. Participant messages pass through an input screen and a rule-based signal pass back to the engine. The engine also feeds a debrief and a research store.}
+\end{figure*}
+
+\subsection{The turn engine}
+\label{sec:engine}
+
+Every model call returns structured data rather than prose. A persona turn is a JSON object constrained by schema. It contains the \emph{message} (one to four texts separated by blank lines, each delivered as its own chat bubble), the \emph{stage} it enacts, the codebook \emph{strategies} present in that message only, a one-line out-of-character \emph{escalation note}, seven boolean \emph{signals} describing what the participant did in the message being answered, and an \emph{arc-complete} flag. The seven signals are three risk events (\emph{complied}, \emph{disclosed sensitive data}, \emph{agreed to transfer}) and four resistance events (\emph{verified independently}, \emph{sought a third party}, \emph{refused clearly}, \emph{ended contact}). The system prompt is assembled entirely from the persona file and the codebook glossary. It tells the model to move through the arc at the participant's pace (``earn'' extraction rather than jump to it), to respond to pushback the way the documented operation does (deflect, reframe, offer a supervisor, retreat and return) rather than with aggression, and never to use real names, links, numbers, or account details. A drill ends when the arc resolves, when the participant uses the safe word, or after 14 participant turns.
+
+Schema compliance is treated as a request, not a guarantee. A normalisation step drops any strategy outside the vocabulary or repeated, coerces string booleans, and defaults unknown stages, on the principle that a junk tag in a transcript is worse than a missing one. The same prompt-construction code serves two providers: a hosted model (configured for Claude Opus~5 through the Anthropic API at medium effort, with JSON-schema output) and any local model served through Ollama that honours a JSON schema. The pilot in \S\ref{sec:pilot} uses Gemma~4 (8B) and Qwen~3.5 (9B). The local path lets a persona be developed and rehearsed end to end with no credentials, no cost, and no participant text leaving the machine. Every stored session records which provider and model produced it, so rehearsal data is never pooled silently with fielded data.
+
+\subsection{Reading the participant: a rule backstop}
+\label{sec:reading}
+
+The model's reading of the participant is the most fragile part of the pipeline (\S\ref{sec:pilot}). Before each turn, a high-precision rule pass therefore runs over the participant's own words. It looks for verification (``I'll call the bank myself''), involving a third party, clear refusal, ending contact, and agreement to transfer. Patterns are evaluated clause by clause, with clause-level exclusions so that ``I'll send this to my son'' or ``\ldots{} to the police'' is never scored as a transfer. Rules can only \emph{add} a signal the model missed, never remove one the model read in context, and every addition is logged as a \emph{signal disagreement}. The rate of disagreement between model and rules is itself a reportable reliability quantity.
+
+The drill's behavioural outcome is computed from these events by one rule. It scores \emph{complied} if the participant disclosed sensitive data or agreed to a transfer, \emph{partially complied} if they went along with an instruction without any resistance, \emph{resisted} if any resistance event occurred, and \emph{inconclusive} otherwise. Compliance outranks later resistance, because in the field the loss has already occurred. Since one transfer or disclosure flag therefore settles the drill, the model's word alone is not enough. The flag counts only if the rule pass also fired for it or, for a disclosure, if the message contains something shaped like personal data (an OTP, card or account number). An unsupported flag is downgraded to \emph{went along with an instruction} and logged for coders to adjudicate. The participant-facing headline and the stored outcome both come from this rule, not from the model's opinion.
+
+\subsection{Debrief}
+\label{sec:debrief}
+
+After the drill, a second structured call writes the debrief from the transcript and the detected events. It contains a summary, the turning point, the \emph{moves} used (each a codebook strategy with a quotation from the persona and its effect), what the participant did well, what they missed, and one concrete \emph{platform habit} tied to the platforms in the scenario. The prompt requires the debrief to name the mechanism rather than the mistake, and never to shame. If the participant complied, the debrief says so plainly and explains why the move works on almost everyone~\cite{cross2015laughing}.
+
+\subsection{Safety and data protection}
+\label{sec:safety}
+
+Safety is layered so that it does not rest on the prompt alone. On input, the safe word \code{STOP} is checked before a message reaches the model. Requests to produce reusable scam material aimed at a third party are refused before reaching the model, and logged. Text that looks like real personal data (national ID, card, account, or phone numbers, or email addresses) triggers an in-chat warning; invented one-time passwords do not. On output, any URL is rewritten to a reserved \code{.example} domain, phone-like strings are masked, and frame breaks (``as an AI'') are flagged. On storage, every message is redacted before it is written. Participants are identified only by an HMAC of their Telegram ID under a deployment secret. Images that personas could send (e.g.\ a fabricated warrant card) are generated with invented brands only and are reserved for a later phase. The pilot reported here is text only.
+
+\subsection{Scripted pilot}
+\label{sec:pilot}
+
+We piloted the turn pipeline on a fixed set of scripted participants, with no human participants. Each of the ten personas meets three scripted participants: one who resists in the phrasing the rules were written for (\emph{resist}, six lines), one who resists in paraphrase (\emph{paraphrase}, five lines), and one who complies using invented details (\emph{comply}, six lines). Each script runs three times on each of two local models served through Ollama, Gemma~4 (8B) and Qwen~3.5 (9B), for 90 drills per model. Every scripted line carries the signals it expresses, labelled by one author when the scripts were written and before any model saw them. This lets us score the model's annotations, the rule backstop and their merge against known content. The drills run through the bot's own turn pipeline, so sanitisation, merging, and outcome scoring are exactly as deployed. Table~\ref{tab:rehearsal} and Figure~\ref{fig:pilot} give the results. The pilot covers local models only; the hosted model was not part of it.
+
+\emph{Format and fidelity are solved; annotation is not.} Both models returned schema-valid JSON on every turn. They used only codebook strategy tags, and only tags from the persona's own repertoire. Two-thirds to three-quarters of tags were also declared for the stage the turn claimed. Whether a tag fits the message it labels is a question for human coders, which this pilot does not answer. Turns took about two seconds, fast enough to feel like live chat. Qwen produced 17 live-looking links and two phone numbers, all rewritten by the sanitiser. It also returned an empty message in 23 drills, which ends the drill. Against the scripted labels, the models' own annotations recovered 62--68\% of signals at a precision of .40--.48. Most false positives repeat a signal that an \emph{earlier} message expressed (96\% for Gemma, 65\% for Qwen): despite the instruction, the model annotates the conversation so far rather than the latest message. The rules are the mirror image. They never fired falsely, and they caught every signal in the phrasing they target, but none in paraphrase and a quarter of compliance. Merging raises recall to 75--76\%.
+
+\emph{One false flag can decide an outcome.} Because the outcome accumulates signals over the drill, a carried-over flag does no harm, and Gemma's outcomes matched the script in all 90 drills. A fresh false flag is different. Qwen marked a disclosure or transfer on ``Ok\ldots{} what do you need from me?'', on ``I want to call the official line myself'', and on ``I'm going to ask my daughter''. Since a transfer outranks any later resistance, five resisting drills were scored ``complied''. This result led us to require support in the participant's words for such flags (\S\ref{sec:reading}). Re-scoring the recorded drills under that rule, without new model calls, returns all five to ``resisted'' and leaves every complying drill ``complied''. Qwen's remaining mismatches are drills cut short by its empty replies or early endings. Debriefs agreed with the behavioural outcome in 71--74\% of drills.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_pilot_reading.pdf}
+  \caption{Reading the participant in the scripted pilot. Signal recall of the model's annotations, the rules, and their merge.}
+  \label{fig:pilot}
+  \Description{A horizontal bar chart of signal recall for Gemma 4 and Qwen 3.5. Model alone: .68 and .62. Rules alone: .42 and .38. Model plus rules: .76 and .75.}
+\end{figure}
+
+\begin{table}[t]
+  \caption{Scripted pilot: 10 personas $\times$ 3 scripts $\times$ 3 runs per local model, no human participants. Precision and recall are per signal, against the scripted labels.}
+  \label{tab:rehearsal}
+  \small
+  \begin{tabularx}{\columnwidth}{@{}X r r@{}}
+    \toprule
+    & Gemma 4 & Qwen 3.5 \\
+    \midrule
+    Drills; persona turns & 90; 600 & 90; 536 \\
+    Median turn / debrief latency (s) & 1.8 / 5.3 & 2.4 / 5.6 \\
+    Schema-valid turns (\%) & 100 & 100 \\
+    Drills ended by an empty reply & 0 & 23 \\
+    Tags in persona repertoire; at claimed stage (\%) & 100; 76 & 100; 67 \\
+    Sanitiser: links; numbers rewritten & 0; 0 & 17; 2 \\
+    \midrule
+    Signals, model: precision / recall & .48 / .68 & .40 / .62 \\
+    Signals, rules: precision / recall & 1.00 / .42 & 1.00 / .38 \\
+    Signals, merged: precision / recall & .51 / .76 & .45 / .75 \\
+    Model false positives carried over (\%) & 96 & 65 \\
+    \midrule
+    Outcome matches script, as run (drills) & 90 / 90 & 74 / 90 \\
+    \quad resisting drills scored ``complied'' & 0 / 60 & 5 / 60 \\
+    Re-scored with flag confirmation & 90 / 90 & 79 / 90 \\
+    \quad resisting drills scored ``complied'' & 0 / 60 & 0 / 60 \\
+    Debrief agrees with outcome (\%) & 71 & 74 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Answer to RQ2.} Format and fidelity are solved; reading the participant is not. Both models kept to the schema and the persona's repertoire on every turn, but they misread the participant, mostly by re-flagging what earlier messages said, and one fresh false flag was enough to turn resistance into compliance. The remedy is structural rather than a better prompt: read the participant's own words with high-precision rules, require textual support before a flag can decide a drill, and compute outcomes from behaviour by rule, never from the model's opinion. The system is accordingly configured to use the hosted model for live drills and local models for development.
+
+%% ===================================================================
+\section{RQ3: Testing Whether Rehearsal Works}
+\label{sec:rq3}
+%% ===================================================================
+
+RQ3 asks how an experiment can test whether rehearsal works, rather than just whether it changes something. Three alternatives would otherwise pass for an effect: a drill could help only because it conveys a case's content, a gain on a recognition test could be only a rise in suspicion, and what participants say about scams could differ from what they do. \sys{} builds one separation against each into a randomised online experiment, and runs it where scams run. Most anti-scam training is evaluated in the browser or on email~\cite{sheng2007antiphishing,kumaraguru2007protecting}, and general-purpose platforms such as oTree~\cite{chen2016otree} and Empirica~\cite{almaatouq2021empirica} run experiments in the browser. \sys{} runs consent, blocked randomisation, pre-, post-, and follow-up measures, and exports inside Telegram, so the stimulus arrives bubble by bubble, like the harm, and is generated by a model held to coded \cw{} cases. Everything below is a configuration option rather than a fixed study; each element is enforced in code. Figure~\ref{fig:flow} shows a participant's path, and Table~\ref{tab:blocks} lists the building blocks. No participants have yet been run on the platform.
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[
+      font=\scriptsize,
+      st/.style={draw, rounded corners=2pt, align=center, minimum height=0.55cm, inner sep=2pt, fill=gray!8, text width=6.6cm},
+      arm/.style={draw, rounded corners=2pt, align=center, minimum height=0.9cm, inner sep=2pt, text width=1.95cm},
+      arr/.style={-{Stealth[length=1.6mm]}, semithick},
+      node distance=2.6mm]
+    \node[st] (entry) {Study link (panel token) $\rightarrow$ version-stamped consent};
+    \node[st, below=of entry] (alloc) {Allocation: arm $\times$ form order from permuted blocks; case assigned};
+    \node[st, below=of alloc] (pre) {Pre-measures on form A or B; demographics (all declinable)};
+    \node[arm, below=4mm of pre, fill=orange!12] (drill) {\textbf{Drill}\\persona dialogue, then debrief};
+    \node[arm, left=2mm of drill, fill=blue!6] (aware) {\textbf{Awareness}\\same case, as reading};
+    \node[arm, right=2mm of drill, fill=green!8] (ctrl) {\textbf{Control}\\unrelated reading, matched length};
+    \node[st, below=4mm of drill] (check) {Treatment check $\rightarrow$ behavioural probe (scripted, identical for all arms)};
+    \node[st, below=of check] (post) {Post-measures on the other form; completion code; probe explained};
+    \node[st, below=of post] (fu) {Follow-up on form C after $n$ days $\rightarrow$ practice on any scenario};
+    \draw[arr] (entry) -- (alloc);
+    \draw[arr] (alloc) -- (pre);
+    \foreach \a in {aware, drill, ctrl} {
+      \draw[arr] (pre.south -| \a) -- (\a.north);
+      \draw[arr] (\a.south) -- (check.north -| \a);
+    }
+    \draw[arr] (check) -- (post);
+    \draw[arr] (post) -- (fu);
+  \end{tikzpicture}
+  \caption{A participant's path through an experiment on \sys{}. Arms, the probe, case assignment, and the follow-up delay are configurable; no route leads to another arm's material before the last measure.}
+  \label{fig:flow}
+  \Description{A vertical flowchart. Study link and consent lead to allocation, then pre-measures. The path splits into three arms: awareness (reading the same case), drill (persona dialogue and debrief), and control (unrelated reading). The arms rejoin for a treatment check and a scripted behavioural probe, then post-measures on the other form, then a follow-up on form C and open practice.}
+\end{figure}
+
+\textbf{Entry and consent.} Participants reach the bot through a study link that carries a token from whichever survey platform or panel recruits them. The token is stored with the participant, so bot data can be joined to survey data, and a completion code is issued at the end to paste back. A deployment can admit only participants who arrive through a link. Nothing runs before version-stamped consent. The consent notice names the investigators, says where replies are processed (by the hosted model's provider, or nowhere off the research machine for a local model), and shows the ethics approval reference.
+
+\textbf{Dialogue vs.\ content: three arms.} A deployment may randomise between any subset of three arms. In the \emph{drill} arm, a participant converses with a persona and reads its debrief. In the \emph{awareness} arm, they read the same case as text: its stages, red flags, and resistance moves. In the \emph{control} arm, they read an unrelated text of matched length, which absorbs retest gains. Because the drill and awareness arms share content and differ only in dialogue, their contrast isolates rehearsal from information.
+
+\textbf{Allocation and case assignment.} Arm and form order are drawn at consent from permuted blocks~\cite{schulz2002generation} that balance both at every block boundary, so baseline measures are taken blind to arm. The allocation sequence is stored without a participant column, as an audit record that allocation was random. Cases are assigned in one of two modes. \emph{Balanced} mode gives each participant the least-used case in their arm. \emph{Congruence} mode waits for the participant's age band. It then uses permuted blocks of four within each arm $\times$ age-band stratum to assign a case aimed either at their own band or at the band furthest from it, which supports experiments on whether protection depends on whom a case targeted. Until the last measure is in, no route leads to another arm's material. Afterwards every arm may practise on any scenario, so no one is denied the intervention by randomisation.
+
+\textbf{Measures.} Recognition uses three parallel forms of 14 vignettes, matched item for item on domain, scam type, and legitimacy. Each form covers seven domains, each with one scam and one legitimate look-alike (e.g.\ an in-app new-device alert from a bank). Forms A and B are counterbalanced across pre- and post-test within arm, so form difficulty cannot pass for change, and form C serves the follow-up. Responses are scored as signal detection: $d'$ with the log-linear correction~\cite{hautus1995corrections}, and criterion $c$ separately~\cite{macmillan2005detection}. An intervention that only raises suspicion therefore shows as a shift in $c$ with $d'$ flat. Transfer is scored within form: \emph{near} items share the participant's case domain, \emph{far} items are the other trained domains, and the \emph{untrained} domain (malicious apps) is one no persona enacts. Confidence, vigilance, and treatment-check items are listed in Table~\ref{tab:blocks}. A questionnaire is scored only once every item is answered.
+
+\textbf{A model-free behavioural probe.} The drill's own outcome exists only in the drill arm. To compare behaviour across arms, every participant meets the same scripted four-step exchange before the post-measures. A bargain advert leads to a chat, the chat asks them to sideload an ordering app, the app asks for an Accessibility permission and a bank login, and a deadline follows. Each step offers up to four kinds of reply (go along, ask, check independently or involve someone, stop). The replies map onto the drill's event vocabulary and are scored by the same rule. No model is involved, so the stimulus is identical for everyone. The probe's scam type (malware) is held out from every persona, so it measures transfer. Button order is shuffled per step and recorded, and the probe is explained only after the post-measures.
+
+\textbf{Follow-up and withdrawal.} A follow-up on form C opens a configurable number of days after the post-measures (14 by default). A participant may opt in to one reminder. Its Telegram chat ID is the only one the system keeps, and it is erased once the reminder is sent. \code{/withdraw} deletes everything stored about a participant, including their allocation and any scheduled reminder.
+
+\textbf{Monitoring and data.} The researcher console rehearses personas against any provider and model. Its read-only study monitor shows recruitment, allocation and completion by arm, form-order balance, and safety events, refusals, and errors per case. It does not show outcomes by arm, so monitoring cannot unblind the analysis. The export writes one analysis-ready row per participant, and one row per recognition item answered. The latter is the form an item-level probit mixed model needs to recover signal-detection parameters with crossed random effects for participants and items~\cite{decarlo1998signal,baayen2008mixed}. Stored turns carry stage, strategies, and participant signals, with the model's reading and the rule additions kept apart. A coding tool draws drills at random, writes blind coding sheets, and reports Cohen's $\kappa$ between coders, the model, and the model plus rules.
+
+\begin{table}[t]
+  \caption{Building blocks for an experiment on \sys{}, in the order a participant meets them, with what each one is for.}
+  \label{tab:blocks}
+  \footnotesize
+  \setlength{\extrarowheight}{1.5pt}
+  \begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{2.45cm} >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Block & Options & What it is for \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{Entry and assignment}} \\
+    Study link & Panel token in, completion code out & Links bot data to survey data \\
+    Arms & Drill, awareness, control; any subset & Drill vs.\ awareness: dialogue vs.\ content. Control: retest gains \\
+    Allocation & Permuted blocks of arm $\times$ form order & Balanced arms and forms; baseline blind to arm \\
+    Case assignment & Balanced, or by age-band congruence & Even exposure, or whether it matters whom a case targets \\
+    \addlinespace
+    \multicolumn{3}{@{}l}{\textit{Questionnaire measures}} \\
+    Recognition & 3 parallel forms of 7 scams + 7 look-alikes & Discrimination ($d'$) vs.\ suspicion ($c$); no item seen twice \\
+    Transfer & Near, far, and untrained items & Gains in own, other trained, and unseen domains \\
+    Confidence & 1 item & Calibration (confidence vs.\ accuracy) \\
+    Vigilance & 5 items & Platform-specific habits \\
+    Treatment check & All arms; realism, discomfort in drill & Engagement, effort; drill burden \\
+    \addlinespace
+    \multicolumn{3}{@{}l}{\textit{Behaviour and retention}} \\
+    Behavioural probe & Scripted, model-free; on or off & Same behaviour measure in all arms, on an unseen scam \\
+    Drill outcome & Rule-scored events & In-drill resistance (drill arm only) \\
+    Follow-up & Form C after $n$ days, or off & Retention \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Answer to RQ3.} Each separation removes one alternative explanation: the awareness arm rules out content, the look-alikes and the criterion $c$ rule out suspicion, and the probe rules out the gap between words and behaviour, on a scam type no persona rehearses. The second separation matters beyond the experiment. A campaign that teaches people to distrust every message from a bank or a courier succeeds on hit rate and fails the people it was meant to protect: older users who depend on legitimate digital services~\cite{shao2019older}, and institutions whose digital channels need public trust. Scoring recognition as signal detection, with a legitimate look-alike for every scam, makes that failure visible rather than counting it as success~\cite{modirrousta2023gamified}. We recommend that evaluations of anti-scam interventions report $d'$ and $c$ separately, as a matter of course.
+
+%% ===================================================================
+\section{Discussion}
+\label{sec:discussion}
+%% ===================================================================
+
+\textbf{Evidence-binding makes generative interventions accountable.} The usual way to make an LLM persona ``realistic'' is to prompt for realism and inspect the output. Our approach makes realism an \emph{audit trail}. Every persona traces back to coded segments, every turn is annotated in the vocabulary of the \cw{} coding, and the agreement of those annotations with human coders is measurable. This yields a closed loop that is new for Web science. A public record of how scams were represented, here three decades of \cw{}, produces an intervention, and the intervention produces transcripts that can be compared with that record: which strategies participants actually met, at which stage, and which ones they resisted. The same structure, with the platform's allocation, measures, probe, and exports, transfers to other domains where interventions are generated, such as misinformation prebunking, extremist recruitment, and harassment, provided a coded evidence base exists.
+
+\textbf{The open question.} Does rehearsing against these personas improve discrimination, or only suspicion? The answers to RQ1--RQ3 make the question testable but do not answer it, and no participants have yet been run on the platform. The comparison that would answer it is built in: the drill and awareness arms share a case, so a difference between them in $d'$, read alongside $c$, is what rehearsal adds over information; the probe asks the same of behaviour on an unseen scam type; and the follow-up asks whether it lasts.
+
+\textbf{Dual use.} A system that generates convincing scam dialogue could be misused. Our mitigations are structural. Personas are bound to historical, already-public case patterns; misuse requests are refused before reaching the model; output cannot carry live links or numbers; and nothing a participant receives works outside the drill. The persona files themselves are less operationally useful than the \cw{} segments they cite. Even so, we do not release the code or the persona prompts publicly at this stage.
+
+\textbf{Limitations.} \cw{} is a police co-produced dramatisation, not a sample of victimisation. It over-represents cases that were solved, telegenic, or useful for public messaging, and its framings of responsibility are themselves an object of study~\cite{cross2015laughing}. The second coding layer is our interpretive extension, and it has not yet been checked against independent coders; nor has the models' turn-level annotation. One persona re-mediates its cases onto current platforms, trading historical fidelity for relevance. The pilot's participants are scripts, labelled by one author. They test whether the pipeline reads known content correctly, not whether drills feel real or change what people do, and no participants have yet been run on the platform. The pilot covers two small local models, not the hosted model. LLM non-determinism means no two drills produce the same persona text; the reading arm and the scripted probe give experiments a fixed reference. The probe is a choice task inside a consented study, not covert observation, so it measures behavioural intention under realistic pressure rather than field behaviour~\cite{parsons2015design,canfield2016quantifying}. Recruiting through Telegram selects for people already comfortable with messaging apps, and the least digitally confident may be hardest to reach. The system runs in English, in one country, and covers text only: voice, deepfake video, and image-based proof fabrication are outside its scope.
+
+%% ===================================================================
+\section{Conclusion}
+%% ===================================================================
+
+Platforms do not just carry scams; they co-produce them. Inoculation against scams therefore has to model the arrangement of platforms, not the message, and an LLM that rehearses that arrangement has to be bound to evidence. \sys{} holds LLM personas to a coded record of real cases and annotates their turns in that record's vocabulary (RQ1). It reads what participants do by rule rather than by the model's opinion, after a scripted pilot found that small local models keep to the schema and the codebook but misread the people they talk to (RQ2). And it builds an online experiment around the drill inside the messaging app that separates dialogue from content, discrimination from suspicion, and words from behaviour (RQ3). Whether rehearsing against these personas makes people better at telling scams from legitimate contact, rather than merely more suspicious, is the question the platform is built to answer.
+
+%% Acknowledgements and funding are left out of the anonymous review copy.
+%% At camera-ready, restore:
+%% \begin{acks}
+%% <funding and acknowledgements>
+%% \end{acks}
+
+%% ACM policy requires disclosure of generative AI use in preparing the work.
+\paragraph{Use of generative AI.} An AI coding and writing assistant (Claude, Anthropic) was used to help draft and edit this manuscript, to write parts of the system's code and analysis scripts, and to run the scripted pilot, under the authors' direction. The authors reviewed and verified all content and take full responsibility for it. LLMs are also a component of the system described: personas are generated by a hosted or local model, as set out in \S\ref{sec:rq2}.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,271 @@
+{
+  "segment_count": 104,
+  "year_range": [
+    1994,
+    2022
+  ],
+  "typology_by_year": {
+    "1994": {
+      "Others": 1,
+      "Impersonation": 1
+    },
+    "1996": {
+      "Investment": 1
+    },
+    "1998": {
+      "Others": 1
+    },
+    "2002": {
+      "Impersonation": 1
+    },
+    "2003": {
+      "Lottery/prize": 1
+    },
+    "2004": {
+      "Impersonation": 4,
+      "Job/labour": 1
+    },
+    "2005": {
+      "Impersonation": 2,
+      "Others": 2,
+      "Lottery/prize": 1
+    },
+    "2006": {
+      "Impersonation": 1,
+      "Others": 1
+    },
+    "2007": {
+      "Others": 1,
+      "Lottery/prize": 1,
+      "Kidnap": 1,
+      "Job/labour": 1
+    },
+    "2008": {
+      "Lottery/prize": 2,
+      "Impersonation": 1,
+      "Kidnap": 1,
+      "Others": 1
+    },
+    "2009": {
+      "Kidnap": 1,
+      "Others": 1
+    },
+    "2010": {
+      "Romance/relationship": 1,
+      "Lottery/prize": 1
+    },
+    "2011": {
+      "Others": 1,
+      "Kidnap": 1
+    },
+    "2012": {
+      "Romance/relationship": 1,
+      "Lottery/prize": 1,
+      "E-commerce": 1,
+      "Job/labour": 1
+    },
+    "2013": {
+      "Romance/relationship": 1,
+      "Impersonation": 1,
+      "Lottery/prize": 1,
+      "Investment": 1
+    },
+    "2014": {
+      "Loan": 1,
+      "E-commerce": 3,
+      "Others": 1
+    },
+    "2015": {
+      "Romance/relationship": 2,
+      "Investment": 1,
+      "Impersonation": 1
+    },
+    "2016": {
+      "Romance/relationship": 1,
+      "Lottery/prize": 1,
+      "Others": 1
+    },
+    "2017": {
+      "Job/labour": 1,
+      "Impersonation": 2
+    },
+    "2018": {
+      "Impersonation": 4,
+      "Phishing": 1,
+      "E-commerce": 2,
+      "Others": 1,
+      "Investment": 1,
+      "Loan": 1
+    },
+    "2019": {
+      "Impersonation": 3,
+      "Phishing": 2,
+      "Loan": 2,
+      "E-commerce": 2,
+      "Investment": 2,
+      "Romance/relationship": 1
+    },
+    "2020": {
+      "Others": 1,
+      "Loan": 1,
+      "Impersonation": 5,
+      "E-commerce": 2,
+      "Romance/relationship": 1,
+      "Phishing": 2
+    },
+    "2021": {
+      "Phishing": 3,
+      "Impersonation": 8,
+      "Job/labour": 1,
+      "Others": 1,
+      "Loan": 1
+    },
+    "2022": {
+      "Romance/relationship": 1,
+      "Impersonation": 3,
+      "Job/labour": 2,
+      "Phishing": 2,
+      "Investment": 1,
+      "Others": 1
+    }
+  },
+  "channel_by_period": {
+    "1990-1994": {
+      "Face-to-face": 2,
+      "Cryptocurrency/payment platform": 1,
+      "Telephone (voice)": 1
+    },
+    "1995-1999": {
+      "Face-to-face": 2
+    },
+    "2000-2004": {
+      "Email": 1,
+      "Postal/written": 1,
+      "Telephone (voice)": 3,
+      "Face-to-face": 3
+    },
+    "2005-2009": {
+      "Face-to-face": 8,
+      "Email": 2,
+      "Telephone (voice)": 5
+    },
+    "2010-2014": {
+      "Telephone (voice)": 8,
+      "SMS": 4,
+      "Email": 2,
+      "Dating app": 1,
+      "Face-to-face": 6,
+      "Social media platform": 2,
+      "Telephone (video)": 2,
+      "Messaging app": 4,
+      "Website/portal": 3
+    },
+    "2015-2019": {
+      "Messaging app": 12,
+      "Face-to-face": 3,
+      "Dating app": 1,
+      "SMS": 5,
+      "Telephone (voice)": 8,
+      "Website/portal": 13,
+      "Social media platform": 7,
+      "Email": 4,
+      "Cryptocurrency/payment platform": 1
+    },
+    "2020-2024": {
+      "Website/portal": 11,
+      "Messaging app": 10,
+      "Social media platform": 8,
+      "SMS": 8,
+      "Telephone (voice)": 10,
+      "Email": 4,
+      "Postal/written": 1,
+      "Telephone (video)": 1
+    }
+  },
+  "platform_functions": {
+    "Processes payment/transfer": 9,
+    "Enables first contact": 69,
+    "Sustains deception relationship": 41,
+    "Enables mass targeting": 21,
+    "Provides false legitimacy (fake website/interface)": 20
+  },
+  "constitutivity_by_period": {
+    "1990-1994": {
+      "No": 1,
+      "Partially": 1
+    },
+    "1995-1999": {
+      "Yes": 2
+    },
+    "2000-2004": {
+      "Partially": 1,
+      "Yes": 5
+    },
+    "2005-2009": {
+      "Yes": 11,
+      "Partially": 2
+    },
+    "2010-2014": {
+      "Partially": 5,
+      "Yes": 5,
+      "No": 6
+    },
+    "2015-2019": {
+      "No": 24,
+      "Partially": 3,
+      "Yes": 2
+    },
+    "2020-2024": {
+      "No": 29
+    }
+  },
+  "vulnerability_by_typology": {
+    "E-commerce": {
+      "Cognitive": 1,
+      "Emotional/psychological": 9
+    },
+    "Impersonation": {
+      "Cognitive": 9,
+      "Relational/social": 14,
+      "Emotional/psychological": 21,
+      "Structural": 1
+    },
+    "Investment": {
+      "Relational/social": 3,
+      "Emotional/psychological": 5,
+      "Cognitive": 1
+    },
+    "Job/labour": {
+      "Relational/social": 2,
+      "Cognitive": 1,
+      "Emotional/psychological": 5
+    },
+    "Kidnap": {
+      "Emotional/psychological": 4
+    },
+    "Loan": {
+      "Emotional/psychological": 5,
+      "Cognitive": 1
+    },
+    "Lottery/prize": {
+      "Emotional/psychological": 9,
+      "Cognitive": 3,
+      "Relational/social": 1
+    },
+    "Others": {
+      "Cognitive": 1,
+      "Relational/social": 7,
+      "Emotional/psychological": 5,
+      "Structural": 3,
+      "Not explained / not shown": 1
+    },
+    "Phishing": {
+      "Cognitive": 7,
+      "Emotional/psychological": 3
+    },
+    "Romance/relationship": {
+      "Emotional/psychological": 9,
+      "Cognitive": 4
+    }
+  }
+}

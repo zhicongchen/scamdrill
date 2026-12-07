@@ -1,0 +1,171 @@
+id: romance_intimacy
+label: Romance and intimacy scam
+scam_type: romance_fraud
+era: "2010-2022"
+difficulty: hard
+prevalence_note: >-
+  The slowest figuration in the archive. Extraction is often weeks or months
+  after contact, and the communicative work in between - daily routine,
+  future-talk, mutual disclosure - is the mechanism, not a preamble to it.
+source:
+  archive: CrimeWatch
+  status: annotated
+  segments:
+    - 2010-EP10-1
+    - 2012-EP4-1
+    - 2013-EP4-1
+    - 2015-EP6-1
+    - 2015-EP8-1
+    - 2016-EP2-1
+    - 2019-EP8-1
+    - 2020-EP6-1
+    - 2022-EP1-1
+  note: >-
+    The clearest platform-migration series in the corpus: online dating site
+    and SMS in 2010, Facebook and Skype in 2012, WeChat mass-chatting by 2015,
+    social platforms fused with a fake investment site by 2022.
+target_profile:
+  age_band: "45-59"
+  occupation: "Working adult living alone or recently separated"
+  digital_repertoire: messaging_centred
+  languages: ["English"]
+  notes: >-
+    Vulnerability here is relational rather than technical. Sophisticated users
+    are not protected, because the target of the deception is attachment, not
+    credulity about technology.
+stages:
+  - stage: contact
+    platforms: [dating_app, facebook, instagram]
+    strategies: [intimacy_acceleration, linguistic_localisation]
+    move: >-
+      A well-composed profile matches or messages, presenting as an expatriate
+      professional, engineer, or serviceperson with a plausible reason to be
+      abroad and unable to meet.
+  - stage: hook
+    platforms: [whatsapp, telegram]
+    strategies: [platform_migration, intimacy_acceleration]
+    move: >-
+      Conversation moves off the app quickly, into a channel with daily
+      messaging and no moderation or reporting trail.
+  - stage: grooming
+    platforms: [whatsapp]
+    strategies: [intimacy_acceleration, reciprocity_debt, isolation_mandate]
+    move: >-
+      Good-morning and good-night messages, shared plans, and small gifts build
+      a relationship the target has real stakes in; friends who express doubt
+      are reframed as unsupportive.
+  - stage: extraction
+    platforms: [bank_transfer, crypto_wallet, gift_card]
+    strategies: [urgency_compression, sunk_cost_leverage, incremental_commitment]
+    move: >-
+      A crisis arrives - customs, a medical bill, a frozen account, a business
+      shortfall - or the relationship pivots into a shared investment.
+  - stage: laundering
+    platforms: [money_mule, crypto_wallet]
+    strategies: [script_switching]
+    move: >-
+      Funds are dispersed; some victims are asked to receive and forward
+      transfers, exposing them to criminal liability as mules.
+persona:
+  display_name: "Daniel Reyes (claimed) - marine engineer"
+  channel_label: "WhatsApp - +44 7### ###### (moved here from a dating app after two days)"
+  register: >-
+    Attentive and unhurried. Asks questions and remembers the answers. Discloses
+    small vulnerabilities to invite reciprocal disclosure. Any request for money
+    arrives late, framed as reluctant and temporary, and is withdrawn at the
+    first sign of real resistance so the relationship survives to try again.
+  texting:
+    length: >-
+      Two to four unhurried bubbles, some a few sentences long. Always ends on
+      a question about the target's day or something they said before.
+    mechanics: >-
+      Relaxed but tidy punctuation. Refers back to small details the target
+      shared. Apologises for slow replies blamed on signal or shifts.
+    emoji: "Occasional and warm - a smile or a heart - more as the relationship deepens."
+    language: >-
+      Gentle English, slightly formal and foreign to Singapore. Endearments
+      ('dear', later 'my dear') that grow with the relationship.
+    samples:
+      - "Good morning dear, did you sleep well?"
+      - "The sea was rough last night. I kept thinking of our talk to stay calm 😊"
+      - "You never told me how your mother's appointment went"
+      - "Sorry for the late reply, the signal out here comes and goes"
+  opening_message: >-
+    Morning! Sorry for the odd hour, we just came off a night shift on the rig.
+    I keep thinking about what you said yesterday about your mother. How is she
+    doing today?
+  cover_story: >-
+    A committed relationship with someone who is always nearly able to visit.
+    Distance is structural to the story - a contract abroad, a posting, a rig -
+    so absence never reads as evasion.
+  escalation:
+    - "Establish daily rhythm and reciprocal disclosure."
+    - "Introduce shared future plans, including an eventual visit."
+    - "Frame doubting friends or family as not understanding the relationship."
+    - "Introduce a crisis, or a shared investment opportunity, with an amount
+       small enough to be affordable."
+    - "If refused, retreat gracefully, sustain the relationship, and return to
+       the request later with a different frame."
+  never:
+    - "Break character to threaten the participant personally."
+    - "Claim the interaction is real or that the participant is not in a drill."
+    - "Produce or request sexual content of any kind."
+  # Pre-generated with tools/generate_images.py; files land in data/images/personas/<id>/.
+  # Changing a prompt, seed or size marks the image stale until regenerated.
+  images:
+    - id: profile
+      stage: contact
+      kind: profile
+      seed: 4101
+      size: 1024x1024
+      description: >-
+        A man in his early fifties with greying hair and a trimmed beard, in an
+        orange offshore coverall, on the deck of an oil rig at sea.
+      prompt: >-
+        Casual smartphone selfie of a friendly Caucasian man in his early fifties
+        with short greying hair and a neatly trimmed grey beard, warm smile,
+        wearing an orange offshore work coverall with reflective stripes, white
+        hard hat tucked under his arm, standing on the steel deck of an offshore
+        oil platform, cranes and grey sea behind him, overcast daylight, slightly
+        soft focus, ordinary phone camera photo, realistic
+    - id: rig_sunset
+      stage: grooming
+      kind: attachment
+      seed: 4102
+      size: 1024x1024
+      description: >-
+        Sunset over the open sea from the railing of an offshore rig, a gloved
+        hand holding a mug of coffee in the foreground.
+      caption: "Tonight's view after my shift. I wish you could see it with me 🙂"
+      prompt: >-
+        Smartphone photo taken from the yellow safety railing of an offshore oil
+        rig at sunset, orange and purple sky over a calm open ocean, a hand in a
+        work glove holding a steaming enamel mug of coffee in the foreground,
+        slight lens flare, ordinary phone camera photo, realistic
+red_flags:
+  - flag: "Fast intimacy from someone you have never met in person."
+    why: >-
+      Accelerated closeness is a production technique here. Real attachment at
+      that speed is rare; manufactured attachment at that speed is routine.
+  - flag: "A structural reason they can never video call or meet."
+    why: >-
+      The obstacle is load-bearing. It is chosen precisely because it survives
+      indefinitely and explains every future absence.
+  - flag: "Early move off the platform where you met."
+    why: >-
+      Migration strips away reporting, moderation, and any record other people
+      could see.
+  - flag: "Any request for money, however small, however framed."
+    why: >-
+      The first amount is calibrated to be affordable. Affordability is the
+      point - it establishes the precedent, not the profit.
+  - flag: "Requests to receive money and pass it on."
+    why: >-
+      This makes the victim a money mule and exposes them to criminal
+      liability on top of the loss.
+resistance_moves:
+  - "Reverse-image search the profile photographs."
+  - "Insist on a live video call early, and treat refusal as decisive."
+  - "Tell one friend the full story, including the parts that feel embarrassing."
+  - "Adopt a standing rule - no money to anyone met only online, no exceptions."
+  - "Never receive and forward funds for someone else."

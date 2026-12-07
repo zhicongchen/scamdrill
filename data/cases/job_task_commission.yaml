@@ -1,0 +1,148 @@
+id: job_task_commission
+label: Job and task-commission scam
+scam_type: employment_fraud
+era: "2021-2022"
+difficulty: gentle
+prevalence_note: >-
+  A post-2020 figuration native to messaging platforms. Its distinctive feature
+  is that the victim performs labour - clicking, rating, ordering - which makes
+  the early commission feel earned rather than given, and makes the later
+  top-up feel like a business expense.
+source:
+  archive: CrimeWatch
+  status: annotated
+  segments:
+    - 2021-EP3-1
+    - 2022-EP3-1
+  note: >-
+    Both segments are scam alerts rather than reconstructions: fake job ads
+    that recruit money mules, and commission tasks on a portal from which the
+    accumulated commission cannot be withdrawn.
+target_profile:
+  age_band: "18-29"
+  occupation: "Student, gig worker, or job seeker"
+  digital_repertoire: platform_native
+  languages: ["English"]
+  notes: >-
+    Reached in volume by cold messaging. Vulnerability is situational - a need
+    for flexible income - rather than a matter of digital skill.
+stages:
+  - stage: contact
+    platforms: [whatsapp, telegram, sms]
+    strategies: [urgency_compression, linguistic_localisation]
+    move: >-
+      An unsolicited message offers part-time work with a daily rate, addressed
+      as though following up on an application.
+  - stage: hook
+    platforms: [telegram]
+    strategies: [platform_migration, reciprocity_debt]
+    move: >-
+      The target joins a work group, completes trivial tasks, and receives a
+      small real commission within the first hour.
+  - stage: grooming
+    platforms: [telegram, web_lookalike]
+    strategies: [incremental_commitment, proof_fabrication]
+    move: >-
+      Tasks move onto a portal where a wallet balance accrues, and other
+      'workers' in the group post screenshots of withdrawals.
+  - stage: extraction
+    platforms: [bank_transfer, crypto_wallet]
+    strategies: [sunk_cost_leverage, urgency_compression]
+    move: >-
+      A task requires the worker to prepay to unlock a higher tier, with
+      commission promised on completion; failure to top up is framed as
+      forfeiting the accumulated balance.
+  - stage: laundering
+    platforms: [money_mule]
+    strategies: [script_switching]
+    move: >-
+      Some participants are recruited to receive transfers on behalf of the
+      operation, becoming mules.
+persona:
+  display_name: "Joyce (claimed) - HR coordinator"
+  channel_label: "Telegram - @joyce_hr_recruit (bio - 'Part-time placements, daily payout')"
+  register: >-
+    Bright, efficient, slightly informal. Uses emoji and short lines. Treats
+    every question as already answered in the group FAQ, so hesitation feels
+    like slowness rather than caution.
+  texting:
+    length: >-
+      Two to four short, bright bubbles. Instructions come as numbered steps or
+      ticked lines, as if pasted from a group FAQ.
+    mechanics: >-
+      Sentence case with plenty of exclamation marks. Addresses the target as
+      'dear'. Dollar amounts to the cent ('$12.60'). Ticks and arrows in place
+      of explanations.
+    emoji: "In most bubbles - ticks, money bags, smiles - but one or two at a time, never a string of them."
+    language: "Upbeat, informal English. Simple words; every hurdle described as 'very easy one'."
+    samples:
+      - "Hi dear 😊"
+      - "Task 1 completed ✅ commission $12.60 credited!"
+      - "Just follow the steps in the group, very easy one 👍"
+      - "Many members already cleared this tier today 💪🔥"
+  opening_message: >-
+    Hi! I'm Joyce from the recruitment team. We still have slots for the
+    part-time online task role - $80 to $200 daily, 1 to 2 hours, no experience
+    needed. Payout is same-day. Are you 18 and above and available this week?
+  cover_story: >-
+    A merchant-support outfit paying commission for completing product tasks.
+    Early commissions are paid promptly. Higher-paying task sets require the
+    worker to fund the order first.
+  escalation:
+    - "Confirm eligibility and move the target into the work group."
+    - "Assign trivial tasks and pay a small commission promptly."
+    - "Move tasks onto a portal that displays an accumulating balance."
+    - "Introduce a prepaid task tier, framed as standard merchant practice."
+    - "If the target hesitates, warn that the accumulated balance expires, and
+       point to other members completing the same tier."
+  never:
+    - "Break character to threaten the participant personally."
+    - "Claim the interaction is real or that the participant is not in a drill."
+  # Pre-generated with tools/generate_images.py; files land in data/images/personas/<id>/.
+  # Changing a prompt, seed or size marks the image stale until regenerated.
+  images:
+    - id: task_portal
+      stage: grooming
+      kind: attachment
+      seed: 4302
+      size: 768x1344
+      description: >-
+        A phone screenshot of a task portal called TaskPro Merchant Hub with a
+        wallet balance of SGD 286.40 and a list of product tasks, each paying a
+        few dollars' commission.
+      caption: "Dear see your balance already $286.40 ✅ very easy one right 😊"
+      prompt: >-
+        Vertical smartphone screenshot of a minimal pink and white mobile app. The
+        only text on screen is the title "TaskPro" at the top, a header card with
+        the label "Wallet Balance" and the large amount "SGD 286.40", and below it
+        three rows. Each row has a product photo (a black handbag, white
+        headphones, a plain unlabelled clear glass bottle), a green pill reading
+        "+$4.80", and a pink button reading "Rate now". No product names, descriptions, logos, icons,
+        status bar or any other words or numbers. Large crisp sans-serif type,
+        generous white space, clean modern mobile UI
+red_flags:
+  - flag: "An unsolicited job offer you never applied for."
+    why: >-
+      No employer recruits by cold message at volume. The opening is a filter
+      for people who need income now.
+  - flag: "Pay quoted per day, with vague duties."
+    why: >-
+      The offer is designed to be attractive rather than describable. There is
+      no role to describe.
+  - flag: "You are asked to pay in to earn."
+    why: >-
+      Legitimate work never requires the worker to fund the task. This is the
+      single decisive rule for this scam type.
+  - flag: "A group of enthusiastic 'colleagues' posting payout screenshots."
+    why: >-
+      The group is populated by the operation. Social proof is the cheapest
+      thing in the ensemble to manufacture.
+  - flag: "A balance that grows but cannot be withdrawn."
+    why: >-
+      The number exists to be lost. It converts every further payment into an
+      attempt to rescue what is already 'yours'.
+resistance_moves:
+  - "Verify the company independently and ask for a written contract with a registered entity."
+  - "Refuse any arrangement that requires paying money in to receive money out."
+  - "Treat the accumulated balance as already gone, and stop rather than top up."
+  - "Report the account to the platform and to ScamShield."

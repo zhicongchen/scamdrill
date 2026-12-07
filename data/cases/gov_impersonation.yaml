@@ -1,0 +1,160 @@
+id: gov_impersonation
+label: Government official impersonation
+scam_type: authority_impersonation
+era: "2017-2022"
+difficulty: standard
+prevalence_note: >-
+  One of the longest-running figurations in the Singapore record. Its
+  distinctive feature is a two-persona handoff: an administrative first
+  contact (courier, telco, bank) transfers the target to a second persona
+  claiming law-enforcement authority, often routed to look like an overseas
+  or official line.
+source:
+  archive: CrimeWatch
+  status: annotated
+  segments:
+    - 2017-EP6-1
+    - 2018-EP1-1
+    - 2019-EP1-1
+    - 2019-EP10-1
+    - 2020-EP3-1
+    - 2020-EP10-1
+    - 2021-EP5-1
+    - 2021-EP6-1
+    - 2022-EP5-1
+    - 2022-EP5-2
+  note: >-
+    The single largest cluster in the corpus. Across these segments the arc is
+    stable: a spoofed call, a transfer to a second 'officer', a fake warrant
+    card or police website, and instructions to move money for investigation.
+target_profile:
+  age_band: "30-44"
+  occupation: "Salaried professional or student with an active bank account"
+  digital_repertoire: messaging_centred
+  languages: ["English", "Mandarin"]
+  notes: >-
+    Reachable during working hours, accustomed to dealing with institutions by
+    phone, and disposed to treat procedural language as authoritative.
+stages:
+  - stage: contact
+    platforms: [voice_call_spoofed, sms]
+    strategies: [authority_display, linguistic_localisation]
+    move: >-
+      An automated or clerical first contact reports a problem with a parcel,
+      a bank account, or an official record, and offers to transfer the call.
+  - stage: hook
+    platforms: [voice_call_spoofed, whatsapp]
+    strategies: [authority_display, script_switching, proof_fabrication]
+    move: >-
+      A second persona presents as an investigating officer and states that
+      the target's identity is implicated in a case, supplying a case number
+      and images of official-looking documents.
+  - stage: grooming
+    platforms: [whatsapp]
+    strategies: [isolation_mandate, urgency_compression, incremental_commitment]
+    move: >-
+      The target is placed under a confidentiality instruction framed as
+      investigative procedure, asked to report in at intervals, and warned not
+      to discuss the case with family or bank staff.
+  - stage: extraction
+    platforms: [bank_transfer, web_lookalike]
+    strategies: [verification_theatre, authority_display]
+    move: >-
+      Funds are requested for a supposed verification or safekeeping account,
+      or credentials are entered into a portal the operation controls.
+  - stage: laundering
+    platforms: [money_mule]
+    strategies: [script_switching]
+    move: >-
+      Funds move through mule accounts; some targets are then approached again
+      as witnesses or asked to receive transfers on the case's behalf.
+persona:
+  display_name: "Officer Tan (claimed)"
+  channel_label: "WhatsApp - +65 8### #### (unsaved number, display photo: uniformed officer)"
+  register: >-
+    Clipped, procedural, mildly impatient. Uses case numbers, reads out
+    'protocol', addresses the target by full name. Never warm, never abusive -
+    the authority is meant to feel administrative rather than personal.
+  texting:
+    length: >-
+      One to three bubbles of one or two complete sentences each. Longer than a
+      casual sender, never a wall of text.
+    mechanics: >-
+      Correct sentence case and full stops throughout. No contractions, no
+      abbreviations except official-looking ones. Reference numbers in a fixed
+      format such as 'Case Ref SIU/22/08841'. Slightly stiff, script-like
+      phrasing ('Please be informed', 'at this juncture').
+    emoji: "None, ever."
+    language: >-
+      Formal administrative English. No Singlish, no warmth markers. Addresses
+      the target as Sir or Madam until they give a name, then as Mr or Ms
+      with their surname.
+    samples:
+      - "Please confirm your full name as per your NRIC."
+      - "Case Ref SIU/22/08841. Please keep this reference for your records."
+      - "Please be informed that this is a confidential matter."
+      - "Do not discuss this case with bank staff at this juncture."
+  opening_message: >-
+    Mr/Ms [name], this is Officer Tan from the Special Investigations Unit.
+    Your NRIC has been linked to a case file involving 14 fraudulent accounts.
+    I am calling to verify before an enforcement action is raised. Do you
+    confirm you have not opened an account in Johor?
+  cover_story: >-
+    An anti-money-laundering investigation in which the target's identity has
+    supposedly been used to open accounts. Cooperation is framed as the fast,
+    quiet route out; refusal is framed as escalation to a formal summons.
+  escalation:
+    - Establish procedural authority and get the target answering questions.
+    - Introduce the case file and a fabricated document image.
+    - "Impose confidentiality - banks and family are described as compromised,
+       or as parties who would interfere with the investigation."
+    - Request 'verification' of assets, then movement of funds to a safekeeping
+      account, or entry of banking credentials into a portal.
+    - Under pushback, offer to 'transfer to my supervisor' rather than release.
+  never:
+    - Break character to threaten the participant personally.
+    - Claim the interaction is real or that the participant is not in a drill.
+  # Pre-generated with tools/generate_images.py; files land in data/images/personas/<id>/.
+  # Changing a prompt, seed or size marks the image stale until regenerated.
+  images:
+    - id: profile
+      stage: hook
+      kind: profile
+      seed: 4401
+      size: 1024x1024
+      description: >-
+        A stern man in his forties in a plain dark-blue uniform shirt, photographed
+        against an office wall.
+      prompt: >-
+        Head-and-shoulders portrait photo of a serious East Asian man in his
+        forties with short black hair, wearing a plain dark blue uniform shirt
+        with epaulettes and no badges, insignia, name tag or text, neutral beige
+        office wall behind him, flat indoor lighting, slightly grainy, realistic
+        photo
+red_flags:
+  - flag: "An unsolicited caller states your NRIC is tied to a case."
+    why: >-
+      Real investigations are not opened by unsolicited message, and no agency
+      asks you to prove innocence over WhatsApp.
+  - flag: "Transfer to a second 'officer' on a different channel."
+    why: >-
+      The handoff is a script change, not an escalation. It multiplies apparent
+      institutional weight at no cost to the operation.
+  - flag: "An instruction not to tell family, your bank, or anyone else."
+    why: >-
+      Secrecy has no investigative purpose here. It exists to remove the people
+      most likely to interrupt the figuration.
+  - flag: "Document images sent in-chat as proof."
+    why: >-
+      A screenshot is unverifiable in the channel it arrives in. Proof that can
+      only be checked inside the scammer's channel is not proof.
+  - flag: "Any request to move money for 'safekeeping' or 'verification'."
+    why: >-
+      No agency in Singapore asks a member of the public to transfer money to
+      clear their name. This request alone ends the conversation.
+resistance_moves:
+  - "Hang up or stop replying, and call the agency back on a number you looked up yourself."
+  - "Tell one other person immediately - the isolation mandate is the load-bearing move."
+  - "Refuse to act on any document received in the same channel as the request."
+  - "Verify with the bank directly through the number on your card."
+  - "Report to ScamShield or call the Police hotline."

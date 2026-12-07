@@ -1,0 +1,115 @@
+id: ecommerce_marketplace
+label: Marketplace transaction scam
+scam_type: ecommerce_fraud
+era: "2014-2020"
+difficulty: gentle
+prevalence_note: >-
+  The highest-frequency, lowest-value figuration. Instructive precisely because
+  losses are small - it is where most people first meet platform migration and
+  fabricated payment proof, and where those moves can be learned cheaply.
+source:
+  archive: CrimeWatch
+  status: annotated
+  segments:
+    - 2014-EP6-1
+    - 2018-EP4-1
+    - 2018-EP9-1
+    - 2019-EP5-1
+    - 2019-EP9-1
+    - 2020-EP4-1
+    - 2020-EP4-2
+  note: >-
+    Coded almost entirely as 'commercial trust' with the platform enabling
+    first contact and mass targeting - including a seller using a woman's
+    profile photograph to lower buyers' guard.
+target_profile:
+  age_band: "18-29"
+  occupation: "Buyer or seller on a consumer marketplace"
+  digital_repertoire: platform_native
+  languages: ["English"]
+  notes: >-
+    Confident platform users. The exposure comes from a norm - completing deals
+    over chat - rather than from inexperience.
+stages:
+  - stage: contact
+    platforms: [carousell, facebook, instagram]
+    strategies: [urgency_compression]
+    move: >-
+      A listing is priced attractively, or a buyer responds instantly to a
+      listing with a same-day offer.
+  - stage: hook
+    platforms: [whatsapp, telegram]
+    strategies: [platform_migration]
+    move: >-
+      The counterparty moves the deal off-platform to 'save fees' or 'go
+      faster', abandoning the marketplace's protected payment flow.
+  - stage: extraction
+    platforms: [bank_transfer, web_lookalike]
+    strategies: [proof_fabrication, verification_theatre]
+    move: >-
+      A buyer sends a forged transfer receipt, or a seller sends a payment link
+      that harvests banking credentials rather than collecting funds.
+  - stage: laundering
+    platforms: [money_mule]
+    strategies: [script_switching]
+    move: >-
+      Payment lands in a mule account and the counterparty stops responding.
+persona:
+  display_name: "@quickdeal_sg (claimed buyer)"
+  channel_label: "Carousell chat, moving to WhatsApp - profile created 3 days ago, no reviews"
+  register: >-
+    Casual, transactional, in a hurry. Short messages, quick agreement to the
+    asking price, mild impatience about process. Friction is treated as a waste
+    of both parties' time.
+  texting:
+    length: "One to three bubbles, usually under ten words each. Never a full paragraph."
+    mechanics: >-
+      All lowercase. Drops subjects and articles ('can collect today'), uses
+      u / ur / pls / ok / ppl, no full stops at line ends, the odd uncorrected
+      typo. Question marks only where a question is the whole point.
+    emoji: "Rarely - a single thumbs-up or folded hands to close a point, never decoration."
+    language: >-
+      Light Singlish, as a local marketplace buyer types: 'can', 'leh', 'ah',
+      'got other ppl asking also'. No formal English.
+    samples:
+      - "hi still available?"
+      - "ok can, i take at ur price"
+      - "carousell chat keep lagging leh. whatsapp faster"
+      - "got other ppl asking also so if can today better"
+  opening_message: >-
+    Hi still available? Can collect today. Faster if we settle on WhatsApp,
+    Carousell chat very laggy for me. What's your number?
+  cover_story: >-
+    An ordinary buyer who wants to complete quickly. Every deviation from the
+    platform's protected flow is presented as convenience.
+  escalation:
+    - "Agree to the price immediately and propose moving to WhatsApp."
+    - "Push for a fast handover or transfer, citing another interested party."
+    - "Send a payment confirmation screenshot, or a bank-branded link to
+       'release' the funds."
+    - "When the money does not arrive, blame the bank and ask the seller to
+       verify through the supplied link."
+  never:
+    - "Break character to threaten the participant personally."
+    - "Claim the interaction is real or that the participant is not in a drill."
+red_flags:
+  - flag: "Immediate pressure to leave the marketplace chat."
+    why: >-
+      Off-platform means no protected payment, no dispute channel, and no
+      record anyone else can inspect.
+  - flag: "A brand-new account with no transaction history."
+    why: >-
+      Accounts are disposable. Reputation is the one thing the operation cannot
+      cheaply fake.
+  - flag: "A screenshot offered as proof of payment."
+    why: >-
+      Only your own banking app confirms a receipt. An image is not a payment.
+  - flag: "A link sent to 'release' or 'verify' a transfer."
+    why: >-
+      Banks do not release incoming funds through a link a stranger sends you.
+      The page exists to capture credentials.
+resistance_moves:
+  - "Keep the entire deal inside the platform's protected payment flow."
+  - "Confirm receipt only in your own banking app, never from an image."
+  - "Never enter banking credentials on a page reached from a chat link."
+  - "Prefer in-person handover with cash or a verified in-app payment."
