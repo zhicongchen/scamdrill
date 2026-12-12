@@ -26,7 +26,7 @@ corpus is coded in.
 | `scamdrill/corpus.py` | The coded CrimeWatch segments, plus the Phase 2 temporal and platform aggregates |
 | `data/cases/*.yaml` | Ten personas, each citing the corpus segments it generalises from |
 | `scamdrill/personas.py` | Loads personas and refuses any that the codebook or corpus cannot account for |
-| `scamdrill/llm.py` | Persona turns and debriefs, via structured outputs so every turn is annotated; Anthropic and local Ollama providers |
+| `scamdrill/llm.py` | Persona turns and debriefs, via structured outputs so every turn is annotated; Anthropic, OpenAI and local Ollama providers |
 | `scamdrill/instruments.py` | Pre/post/follow-up measures on three parallel forms; d′, criterion, and near/far/untrained transfer |
 | `scamdrill/probe.py` | The scripted behavioural probe every arm meets before the post-measures |
 | `scamdrill/safety.py` | Safe word, misuse refusal, link neutralisation, PII redaction |

@@ -42,9 +42,13 @@ LINES = [
 ]
 
 # Chat messages shown in the figure: children FIRST+1 .. LAST-1 of #chat
-# (1-based), i.e. the participant's check and the persona's annotated reply.
-FIRST, LAST, TOTAL = 7, 10, 11
+# (1-based), i.e. the last two exchanges: the participant's check, their
+# refusal, and the persona's annotated replies.
+FIRST, LAST, TOTAL = 7, 12, 11
 WIDTH = 1300
+
+# The closing marker names the later messages left out, if any.
+AFTER = f"\\22EF  {TOTAL - LAST + 1} later messages omitted  \\22EF" if LAST <= TOTAL else ""
 
 PRINT_CSS = f"""
 header.top {{ display: none; }}
@@ -76,7 +80,7 @@ header.top {{ display: none; }}
 #chat > *:nth-child(-n+{FIRST}), #chat > *:nth-child(n+{LAST}) {{ display: none; }}
 #chat::before, #chat::after {{ display: block; text-align: center; color: var(--term-muted); font: 12.5px var(--mono); }}
 #chat::before {{ content: "\\22EF  {FIRST} earlier messages omitted  \\22EF"; margin-bottom: 10px; }}
-#chat::after {{ content: "\\22EF  {TOTAL - LAST + 1} later messages omitted  \\22EF"; margin: -2px 0 12px; }}
+#chat::after {{ content: "{AFTER}"; margin: -2px 0 12px; }}
 .summary-grid {{ grid-template-columns: 1fr !important; gap: 6px; margin-top: 8px; }}
 .stat {{ min-width: 0; padding: 7px 12px; }}
 .stat .v {{ font-size: 19px; }}

@@ -226,7 +226,7 @@ def main() -> int:
     parser.add_argument("--turns", type=int, default=4, help="participant turns before stopping")
     parser.add_argument("--interactive", action="store_true", help="type the replies yourself")
     parser.add_argument("--reply", dest="replies", action="append", help="scripted reply (repeatable)")
-    parser.add_argument("--provider", choices=["anthropic", "ollama"], help="override the provider")
+    parser.add_argument("--provider", choices=["anthropic", "ollama", "openai"], help="override the provider")
     parser.add_argument("--no-debrief", action="store_true")
     return asyncio.run(run(parser.parse_args()))
 

@@ -11,7 +11,9 @@ Always produced (from data/cases/*.yaml, which is committed):
 * persona_stats.json: the per-persona numbers quoted in the paper (stages,
   platforms, platform shifts between stages, strategies, cited segments).
 * fig_pilot_reading.pdf: RQ2 evidence from rehearsal/rehearsal_summary.json,
-  signal recall by pass and model.
+  recall of each signal by reading (model, rules, merged) and model.
+* fig_temporal.pdf: Section 3.2's channels by period (before 2010, from 2010),
+  from the coded corpus in data/corpus/crimewatch_segments.json.
 
 Produced only when the Phase 2 report exists. That report needs the
 unpublished coding workbook: run tools/ingest_coding.py, then
@@ -41,6 +43,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 
 from scamdrill.codebook import PLATFORMS, STRATEGIES, Stage  # noqa: E402
+from scamdrill.corpus import Corpus  # noqa: E402
 
 STAGES = [stage.value for stage in Stage]
 
@@ -49,7 +52,6 @@ STAGES = [stage.value for stage in Stage]
 SEQUENTIAL = ["#f1f0ec", "#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"]
 INK = "#0b0b0b"
 INK_SECONDARY = "#52514e"
-CATEGORICAL = ["#2a78d6", "#eb6834", "#1baf7a"]
 
 plt.rcParams.update(
     {
@@ -218,42 +220,120 @@ def fig_constitutivity(report: dict, out: Path) -> None:
     plt.close(fig)
 
 
-PILOT_MODELS = [("gemma4_latest", "Gemma 4"), ("qwen3.5_9b", "Qwen 3.5")]
-PILOT_PASSES = [("model", "Model alone"), ("rule", "Rules alone"), ("merged", "Model + rules")]
+# Section 3.2's channels by period, computed from the coded corpus
+# (data/corpus/crimewatch_segments.json). Each share is of the segments in the
+# period whose channels were coded. Rows are the corpus's channel codes.
+TEMPORAL_SPLIT = 2010
+TEMPORAL_CHANNELS = [
+    ("Face-to-face", "Face-to-face"),
+    ("Telephone (voice)", "Telephone"),
+    ("Email", "Email"),
+    ("Website/portal", "Website / portal"),
+    ("Messaging app", "Messaging app"),
+    ("Social media platform", "Social media"),
+    ("SMS", "SMS"),
+]
+GRID = "#e4e3de"
+
+
+def channel_shares(corpus: Corpus, split: int = TEMPORAL_SPLIT) -> dict:
+    """Percent of channel-coded segments in each period that involve each channel."""
+    periods = {"before": lambda y: y < split, "from": lambda y: y >= split}
+    out = {}
+    for name, in_period in periods.items():
+        coded = [s for s in corpus if s.year and in_period(s.year) and s.channels]
+        counts = Counter(c for s in coded for c in set(s.channels))
+        out[name] = {"n": len(coded),
+                     "pct": {code: round(100 * counts[code] / len(coded)) for code, _ in TEMPORAL_CHANNELS}}
+    return out
+
+
+def fig_temporal(corpus: Corpus, out: Path) -> dict:
+    """Section 3.2: channels involved in coded segments, before and from 2010."""
+    shares = channel_shares(corpus)
+    light, dark = SEQUENTIAL[2], SEQUENTIAL[6]
+    fig, ax = plt.subplots(figsize=(3.33, 2.1))
+    bar = 0.38
+    for y, (code, _) in enumerate(TEMPORAL_CHANNELS):
+        for offset, period, colour in ((-bar / 2, "before", light), (bar / 2, "from", dark)):
+            yy = y + offset * 1.08
+            value = shares[period]["pct"][code]
+            if value:
+                ax.barh(yy, value, height=bar, color=colour)
+            ax.text(value + 1, yy, f"{value}%", va="center", fontsize=6,
+                    color=INK if value else INK_SECONDARY)
+    ax.set_yticks(range(len(TEMPORAL_CHANNELS)), [label for _, label in TEMPORAL_CHANNELS])
+    ax.set_ylim(len(TEMPORAL_CHANNELS) - 0.5, -0.5)
+    ax.set_xlim(0, 75)
+    ax.set_xticks(range(0, 71, 10), [f"{x}%" for x in range(0, 71, 10)])
+    ax.set_xlabel("Share of segments in period", fontsize=6, color=INK_SECONDARY, labelpad=2)
+    ax.tick_params(length=0, pad=2)
+    ax.tick_params(axis="x", labelsize=6)
+    ax.tick_params(axis="y", labelsize=6.5)
+    ax.xaxis.grid(True, color=GRID, linewidth=0.5)
+    ax.set_axisbelow(True)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.spines["bottom"].set_linewidth(0.6)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in (light, dark)]
+    labels = [f"Before {TEMPORAL_SPLIT} (n={shares['before']['n']})",
+              f"From {TEMPORAL_SPLIT} (n={shares['from']['n']})"]
+    ax.legend(handles, labels, frameon=False, fontsize=6, loc="lower left",
+              bbox_to_anchor=(-0.02, 1.0), ncol=2, handlelength=0.8,
+              handletextpad=0.4, columnspacing=1.2, borderaxespad=0)
+    fig.savefig(out, bbox_inches="tight", pad_inches=0.02)
+    plt.close(fig)
+    return shares
+
+
+PILOT_MODELS = [("gemma4_latest", "Gemma"), ("qwen3.5_9b", "Qwen"), ("gpt-6.2-sol", "GPT")]
+PILOT_PASSES = [("model", "Model"), ("rule", "Rules"), ("merged", "Model + rules")]
+# Resistance signals first, then the risk signals that decide "complied".
+PILOT_SIGNALS = [
+    ("verified_independently", "verified independently"),
+    ("sought_third_party", "sought a third party"),
+    ("refused_clearly", "refused clearly"),
+    ("ended_contact", "ended contact"),
+    ("complied", "complied"),
+    ("disclosed_sensitive", "disclosed sensitive data"),
+    ("agreed_to_transfer", "agreed to transfer"),
+]
 
 
 def fig_pilot_reading(summary: dict, out: Path) -> None:
-    """RQ2 evidence: signal recall by pass and model, against the scripted labels."""
-    fig, ax = plt.subplots(figsize=(3.33, 1.3))
+    """RQ2 evidence: per-signal recall by reading and model, against the scripted labels."""
+    n_models, gap = len(PILOT_MODELS), 0.45
+    bounds = [0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0001]
+    cmap = ListedColormap(SEQUENTIAL)
+    norm = BoundaryNorm(bounds, cmap.N)
 
-    # Horizontal bars, one group per pass, one bar per model.
-    bar_h, gap = 0.34, 0.32
-    yticks, ylabels = [], []
-    y = 0.0
-    for key, label in PILOT_PASSES:
-        for i, (model, _) in enumerate(PILOT_MODELS):
-            value = summary[model]["signals"][key]["recall"]
-            yy = y + i * bar_h
-            ax.barh(yy, value, height=bar_h * 0.86, color=CATEGORICAL[i])
-            ax.text(value + 0.015, yy, f"{value:.2f}".lstrip("0"), va="center",
-                    fontsize=6, color=INK)
-        yticks.append(y + bar_h / 2)
-        ylabels.append(label)
-        y += 2 * bar_h + gap
-    ax.set_yticks(yticks, ylabels)
-    ax.invert_yaxis()
-    ax.set_xlim(0, 1)
-    ax.set_xticks([0, 0.5, 1], ["0", ".5", "1"])
-    ax.tick_params(length=0)
-    ax.xaxis.grid(True, color="#e4e3de", linewidth=0.5)
-    ax.set_axisbelow(True)
-    ax.spines[["top", "right", "left"]].set_visible(False)
-    ax.set_xlabel("Signal recall vs. scripted labels", fontsize=6.5, labelpad=2)
-    handles = [plt.Rectangle((0, 0), 1, 1, color=CATEGORICAL[i]) for i in range(len(PILOT_MODELS))]
-    ax.legend(handles, [name for _, name in PILOT_MODELS], frameon=False, fontsize=6,
-              loc="lower left", bbox_to_anchor=(-0.02, 0.98), ncol=2, handlelength=0.8,
-              handletextpad=0.4, columnspacing=1.2, borderaxespad=0)
-
+    fig, ax = plt.subplots(figsize=(2.93, 1.8))
+    for g, (src, group) in enumerate(PILOT_PASSES):
+        x0 = g * (n_models + gap)
+        for i, (model, name) in enumerate(PILOT_MODELS):
+            x = x0 + i
+            by_signal = summary[model]["signals_by_signal"][src]
+            for y, (key, _) in enumerate(PILOT_SIGNALS):
+                value = by_signal[key]["recall"]
+                ax.add_patch(plt.Rectangle((x, y), 1, 1, facecolor=cmap(norm(value)),
+                                           edgecolor="white", linewidth=1.2))
+                label = "0" if value == 0 else "1" if value == 1 else f"{value:.2f}".lstrip("0")
+                ax.text(x + 0.5, y + 0.5, label,
+                        ha="center", va="center", fontsize=5.5,
+                        color="white" if value >= 0.625 else INK)
+            ax.text(x + 0.5, -0.15, name, ha="center", va="bottom", fontsize=5.5,
+                    rotation=90, color=INK_SECONDARY)
+        ax.text(x0 + n_models / 2, -2.05, group, ha="center", va="bottom", fontsize=6.5,
+                fontweight="bold", color=INK)
+    # A thin rule between the resistance signals and the risk signals.
+    width = len(PILOT_PASSES) * (n_models + gap) - gap
+    ax.plot([0, width], [4, 4], color="white", linewidth=3.0, solid_capstyle="butt")
+    ax.set_xlim(0, width)
+    ax.set_ylim(len(PILOT_SIGNALS), -2.1)
+    ax.set_yticks([y + 0.5 for y in range(len(PILOT_SIGNALS))], [label for _, label in PILOT_SIGNALS])
+    ax.set_xticks([])
+    ax.tick_params(length=0, labelsize=6)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
     fig.savefig(out, bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)
 
@@ -272,6 +352,10 @@ def main() -> int:
     summary = json.loads((ROOT / "rehearsal" / "rehearsal_summary.json").read_text(encoding="utf-8"))
     fig_pilot_reading(summary, HERE / "fig_pilot_reading.pdf")
     print("Wrote fig_pilot_reading.pdf")
+
+    corpus = Corpus.load(ROOT / "data" / "corpus" / "crimewatch_segments.json")
+    shares = fig_temporal(corpus, HERE / "fig_temporal.pdf")
+    print(f"Wrote fig_temporal.pdf: {json.dumps(shares)}")
 
     if args.phase2.is_file():
         report = json.loads(args.phase2.read_text(encoding="utf-8"))

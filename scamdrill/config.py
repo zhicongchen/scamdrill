@@ -22,7 +22,12 @@ DEFAULT_OLLAMA_MODEL = "gemma4:12b"
 DEFAULT_OLLAMA_HOST = "http://localhost:11434"
 DEFAULT_OLLAMA_TIMEOUT = 180.0
 
-PROVIDERS = ("anthropic", "ollama")
+# OpenAI defaults (provider = openai). Reasoning effort is passed through as
+# `reasoning_effort`; "none" sends nothing, for models that do not reason.
+DEFAULT_OPENAI_MODEL = "gpt-6.2-sol"
+DEFAULT_OPENAI_REASONING = "low"
+
+PROVIDERS = ("anthropic", "ollama", "openai")
 
 # Study arms. `drill` is the intervention; `awareness` delivers the same case
 # material as reading, which is the comparison the framework turns on
@@ -81,6 +86,9 @@ class Config:
     images: bool = DEFAULT_IMAGES
     followup_days: int = DEFAULT_FOLLOWUP_DAYS
     ethics_ref: str = ""
+    openai_api_key: str | None = None
+    openai_model: str = DEFAULT_OPENAI_MODEL
+    openai_reasoning: str = DEFAULT_OPENAI_REASONING
 
     @classmethod
     def from_env(cls) -> "Config":
@@ -177,12 +185,21 @@ class Config:
             # The approving committee and reference, e.g. "the NUS Departmental
             # Ethics Review Committee (ref. ...)". Shown in the consent notice.
             ethics_ref=os.getenv("SCAMDRILL_ETHICS_REF", "").strip(),
+            openai_api_key=os.getenv("OPENAI_API_KEY") or None,
+            openai_model=os.getenv("SCAMDRILL_OPENAI_MODEL", DEFAULT_OPENAI_MODEL),
+            openai_reasoning=os.getenv("SCAMDRILL_OPENAI_REASONING", DEFAULT_OPENAI_REASONING)
+            .strip()
+            .lower(),
         )
 
     @property
     def active_model(self) -> str:
         """The model actually in use, whichever provider is selected."""
-        return self.ollama_model if self.provider == "ollama" else self.model
+        if self.provider == "ollama":
+            return self.ollama_model
+        if self.provider == "openai":
+            return self.openai_model
+        return self.model
 
     @property
     def is_local(self) -> bool:

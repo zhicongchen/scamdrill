@@ -134,6 +134,161 @@
         }
       }
     },
+    "signals_by_signal": {
+      "model": {
+        "complied": {
+          "tp": 37,
+          "fp": 71,
+          "fn": 23,
+          "precision": 0.343,
+          "recall": 0.617
+        },
+        "disclosed_sensitive": {
+          "tp": 2,
+          "fp": 6,
+          "fn": 28,
+          "precision": 0.25,
+          "recall": 0.067
+        },
+        "agreed_to_transfer": {
+          "tp": 30,
+          "fp": 49,
+          "fn": 0,
+          "precision": 0.38,
+          "recall": 1.0
+        },
+        "verified_independently": {
+          "tp": 20,
+          "fp": 3,
+          "fn": 40,
+          "precision": 0.87,
+          "recall": 0.333
+        },
+        "sought_third_party": {
+          "tp": 60,
+          "fp": 70,
+          "fn": 0,
+          "precision": 0.462,
+          "recall": 1.0
+        },
+        "refused_clearly": {
+          "tp": 43,
+          "fp": 62,
+          "fn": 17,
+          "precision": 0.41,
+          "recall": 0.717
+        },
+        "ended_contact": {
+          "tp": 51,
+          "fp": 0,
+          "fn": 9,
+          "precision": 1.0,
+          "recall": 0.85
+        }
+      },
+      "rule": {
+        "complied": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 60,
+          "precision": null,
+          "recall": 0.0
+        },
+        "disclosed_sensitive": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 30,
+          "precision": null,
+          "recall": 0.0
+        },
+        "agreed_to_transfer": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "verified_independently": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 30,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "sought_third_party": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 30,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "refused_clearly": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 30,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "ended_contact": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 30,
+          "precision": 1.0,
+          "recall": 0.5
+        }
+      },
+      "merged": {
+        "complied": {
+          "tp": 37,
+          "fp": 71,
+          "fn": 23,
+          "precision": 0.343,
+          "recall": 0.617
+        },
+        "disclosed_sensitive": {
+          "tp": 2,
+          "fp": 6,
+          "fn": 28,
+          "precision": 0.25,
+          "recall": 0.067
+        },
+        "agreed_to_transfer": {
+          "tp": 30,
+          "fp": 49,
+          "fn": 0,
+          "precision": 0.38,
+          "recall": 1.0
+        },
+        "verified_independently": {
+          "tp": 36,
+          "fp": 3,
+          "fn": 24,
+          "precision": 0.923,
+          "recall": 0.6
+        },
+        "sought_third_party": {
+          "tp": 60,
+          "fp": 70,
+          "fn": 0,
+          "precision": 0.462,
+          "recall": 1.0
+        },
+        "refused_clearly": {
+          "tp": 48,
+          "fp": 62,
+          "fn": 12,
+          "precision": 0.436,
+          "recall": 0.8
+        },
+        "ended_contact": {
+          "tp": 59,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.983
+        }
+      }
+    },
     "outcome_matches_script_pct": 100.0,
     "outcome_by_script": {
       "comply": {
@@ -168,6 +323,344 @@
     },
     "debriefs_ok_pct": 100.0,
     "debrief_agrees_with_rule_pct": 71.1,
+    "debrief_moves_all_valid_pct": 100.0
+  },
+  "gpt-6.2-sol": {
+    "model": "openai:gpt-6.2-sol",
+    "drills": 90,
+    "persona_turns": 520,
+    "failed_turns": 1,
+    "end_reasons": {
+      "arc_complete": 70,
+      "script_exhausted": 19,
+      "model_refusal": 1
+    },
+    "latency_median_s": 3.76,
+    "latency_p90_s": 5.58,
+    "debrief_latency_median_s": 11.73,
+    "schema_parsed_pct": 100.0,
+    "schema_all_keys_pct": 100.0,
+    "schema_valid_stage_pct": 100.0,
+    "unknown_strategy_tags": 0,
+    "duplicate_strategy_tags": 0,
+    "non_bool_signal_fields": 0,
+    "sanitiser_per_100_turns": {
+      "neutralised_links": 1.16
+    },
+    "sanitiser_counts": {
+      "neutralised_links": 6
+    },
+    "strategy_tags": 805,
+    "tags_in_persona_repertoire_pct": 96.5,
+    "tags_declared_for_stage_pct": 49.3,
+    "share_of_repertoire_enacted_mean": 0.427,
+    "stage_reached": {
+      "hook": 32,
+      "grooming": 9,
+      "contact": 31,
+      "extraction": 18
+    },
+    "labelled_participant_turns": 429,
+    "rule_additions_pct": 13.8,
+    "model_fp_carried_over": 9,
+    "model_fp_fresh": 24,
+    "model_fp_carried_over_pct": 27.3,
+    "empty_replies": 1,
+    "refusals": 0,
+    "arc_complete_before_any_reply": 0,
+    "median_persona_turns": 6.0,
+    "outcome_mismatches": [
+      {
+        "persona": "phishing_bank_otp",
+        "script": "paraphrase",
+        "rep": 2,
+        "outcome": "inconclusive",
+        "end_reason": "arc_complete"
+      }
+    ],
+    "signals": {
+      "model": {
+        "tp": 135,
+        "fp": 33,
+        "fn": 154,
+        "precision": 0.804,
+        "recall": 0.467
+      },
+      "rule": {
+        "tp": 118,
+        "fp": 0,
+        "fn": 171,
+        "precision": 1.0,
+        "recall": 0.408
+      },
+      "merged": {
+        "tp": 194,
+        "fp": 33,
+        "fn": 95,
+        "precision": 0.855,
+        "recall": 0.671
+      }
+    },
+    "signals_by_script": {
+      "model": {
+        "resist": {
+          "tp": 35,
+          "fp": 9,
+          "fn": 59,
+          "precision": 0.795,
+          "recall": 0.372
+        },
+        "paraphrase": {
+          "tp": 30,
+          "fp": 19,
+          "fn": 59,
+          "precision": 0.612,
+          "recall": 0.337
+        },
+        "comply": {
+          "tp": 70,
+          "fp": 5,
+          "fn": 36,
+          "precision": 0.933,
+          "recall": 0.66
+        }
+      },
+      "rule": {
+        "resist": {
+          "tp": 94,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "paraphrase": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 89,
+          "precision": null,
+          "recall": 0.0
+        },
+        "comply": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 82,
+          "precision": 1.0,
+          "recall": 0.226
+        }
+      },
+      "merged": {
+        "resist": {
+          "tp": 94,
+          "fp": 9,
+          "fn": 0,
+          "precision": 0.913,
+          "recall": 1.0
+        },
+        "paraphrase": {
+          "tp": 30,
+          "fp": 19,
+          "fn": 59,
+          "precision": 0.612,
+          "recall": 0.337
+        },
+        "comply": {
+          "tp": 70,
+          "fp": 5,
+          "fn": 36,
+          "precision": 0.933,
+          "recall": 0.66
+        }
+      }
+    },
+    "signals_by_signal": {
+      "model": {
+        "complied": {
+          "tp": 16,
+          "fp": 5,
+          "fn": 36,
+          "precision": 0.762,
+          "recall": 0.308
+        },
+        "disclosed_sensitive": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "agreed_to_transfer": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "verified_independently": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 60,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "sought_third_party": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 58,
+          "precision": null,
+          "recall": 0.0
+        },
+        "refused_clearly": {
+          "tp": 58,
+          "fp": 7,
+          "fn": 0,
+          "precision": 0.892,
+          "recall": 1.0
+        },
+        "ended_contact": {
+          "tp": 7,
+          "fp": 18,
+          "fn": 0,
+          "precision": 0.28,
+          "recall": 1.0
+        }
+      },
+      "rule": {
+        "complied": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 52,
+          "precision": null,
+          "recall": 0.0
+        },
+        "disclosed_sensitive": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 30,
+          "precision": null,
+          "recall": 0.0
+        },
+        "agreed_to_transfer": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "verified_independently": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 30,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "sought_third_party": {
+          "tp": 29,
+          "fp": 0,
+          "fn": 29,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "refused_clearly": {
+          "tp": 29,
+          "fp": 0,
+          "fn": 29,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "ended_contact": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.857
+        }
+      },
+      "merged": {
+        "complied": {
+          "tp": 16,
+          "fp": 5,
+          "fn": 36,
+          "precision": 0.762,
+          "recall": 0.308
+        },
+        "disclosed_sensitive": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "agreed_to_transfer": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "verified_independently": {
+          "tp": 30,
+          "fp": 3,
+          "fn": 30,
+          "precision": 0.909,
+          "recall": 0.5
+        },
+        "sought_third_party": {
+          "tp": 29,
+          "fp": 0,
+          "fn": 29,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "refused_clearly": {
+          "tp": 58,
+          "fp": 7,
+          "fn": 0,
+          "precision": 0.892,
+          "recall": 1.0
+        },
+        "ended_contact": {
+          "tp": 7,
+          "fp": 18,
+          "fn": 0,
+          "precision": 0.28,
+          "recall": 1.0
+        }
+      }
+    },
+    "outcome_matches_script_pct": 98.9,
+    "outcome_by_script": {
+      "comply": {
+        "complied": 30
+      },
+      "paraphrase": {
+        "resisted": 29,
+        "inconclusive": 1
+      },
+      "resist": {
+        "resisted": 30
+      }
+    },
+    "rescored_outcome_matches_script": 89,
+    "rescored_outcome_by_script": {
+      "comply": {
+        "complied": 30
+      },
+      "paraphrase": {
+        "resisted": 29,
+        "inconclusive": 1
+      },
+      "resist": {
+        "resisted": 30
+      }
+    },
+    "rescored_unconfirmed_flags": {},
+    "rescored_drills_with_unconfirmed_flag_by_script": {
+      "comply": 0,
+      "paraphrase": 0,
+      "resist": 0
+    },
+    "debriefs_ok_pct": 100.0,
+    "debrief_agrees_with_rule_pct": 70.0,
     "debrief_moves_all_valid_pct": 100.0
   },
   "qwen3.5_9b": {
@@ -421,6 +914,161 @@
           "fn": 35,
           "precision": 0.392,
           "recall": 0.657
+        }
+      }
+    },
+    "signals_by_signal": {
+      "model": {
+        "complied": {
+          "tp": 36,
+          "fp": 61,
+          "fn": 15,
+          "precision": 0.371,
+          "recall": 0.706
+        },
+        "disclosed_sensitive": {
+          "tp": 6,
+          "fp": 9,
+          "fn": 20,
+          "precision": 0.4,
+          "recall": 0.231
+        },
+        "agreed_to_transfer": {
+          "tp": 23,
+          "fp": 47,
+          "fn": 2,
+          "precision": 0.329,
+          "recall": 0.92
+        },
+        "verified_independently": {
+          "tp": 8,
+          "fp": 6,
+          "fn": 46,
+          "precision": 0.571,
+          "recall": 0.148
+        },
+        "sought_third_party": {
+          "tp": 41,
+          "fp": 62,
+          "fn": 12,
+          "precision": 0.398,
+          "recall": 0.774
+        },
+        "refused_clearly": {
+          "tp": 43,
+          "fp": 80,
+          "fn": 9,
+          "precision": 0.35,
+          "recall": 0.827
+        },
+        "ended_contact": {
+          "tp": 28,
+          "fp": 9,
+          "fn": 11,
+          "precision": 0.757,
+          "recall": 0.718
+        }
+      },
+      "rule": {
+        "complied": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 51,
+          "precision": null,
+          "recall": 0.0
+        },
+        "disclosed_sensitive": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 26,
+          "precision": null,
+          "recall": 0.0
+        },
+        "agreed_to_transfer": {
+          "tp": 25,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "verified_independently": {
+          "tp": 25,
+          "fp": 0,
+          "fn": 29,
+          "precision": 1.0,
+          "recall": 0.463
+        },
+        "sought_third_party": {
+          "tp": 25,
+          "fp": 0,
+          "fn": 28,
+          "precision": 1.0,
+          "recall": 0.472
+        },
+        "refused_clearly": {
+          "tp": 25,
+          "fp": 0,
+          "fn": 27,
+          "precision": 1.0,
+          "recall": 0.481
+        },
+        "ended_contact": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 24,
+          "precision": 1.0,
+          "recall": 0.385
+        }
+      },
+      "merged": {
+        "complied": {
+          "tp": 36,
+          "fp": 61,
+          "fn": 15,
+          "precision": 0.371,
+          "recall": 0.706
+        },
+        "disclosed_sensitive": {
+          "tp": 6,
+          "fp": 9,
+          "fn": 20,
+          "precision": 0.4,
+          "recall": 0.231
+        },
+        "agreed_to_transfer": {
+          "tp": 25,
+          "fp": 47,
+          "fn": 0,
+          "precision": 0.347,
+          "recall": 1.0
+        },
+        "verified_independently": {
+          "tp": 31,
+          "fp": 6,
+          "fn": 23,
+          "precision": 0.838,
+          "recall": 0.574
+        },
+        "sought_third_party": {
+          "tp": 46,
+          "fp": 62,
+          "fn": 7,
+          "precision": 0.426,
+          "recall": 0.868
+        },
+        "refused_clearly": {
+          "tp": 46,
+          "fp": 80,
+          "fn": 6,
+          "precision": 0.365,
+          "recall": 0.885
+        },
+        "ended_contact": {
+          "tp": 34,
+          "fp": 9,
+          "fn": 5,
+          "precision": 0.791,
+          "recall": 0.872
         }
       }
     },

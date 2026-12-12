@@ -8,7 +8,7 @@ with Corpus-Grounded LLM Personas*
 | Venue | 19th ACM Web Science Conference, 25–28 May 2027, Singapore |
 | Deadline | **15 Dec 2026, firm** (EasyChair). The author list is frozen at submission |
 | Format | ACM `sigconf`, two-column; **6–10 pages including references and appendices**; double-blind |
-| Status | Compiles to **10 pages** with or without draft markers, which is the limit; restructured around RQ1–RQ3 on 4 Dec 2026 to follow `index.html` (§3 RQ1 evidence-binding and coverage, §4 RQ2 drill pipeline and scripted pilot, §5 RQ3 experiment platform); the last page now has a little slack, but any addition still needs an equal cut. **One `\todo` left** (§3.1, see below) |
+| Status | Compiles to **10 pages** with or without draft markers, which is the limit; restructured around RQ1–RQ3 on 4 Dec 2026 to follow `index.html` (§3 RQ1 evidence-binding and coverage, §4 RQ2 drill pipeline and scripted pilot, §5 RQ3 experiment platform); the last page now has a little slack, but any addition still needs an equal cut. No `\todo` markers are left in `main.tex`, but §3.1 still does not say how episodes were selected (see below). The GPT-6.2 Sol pilot column (11 Dec 2026) was fitted by trimming §4.5 |
 
 ## Scope of this draft
 
@@ -79,18 +79,24 @@ snapshot; add `--run` (with the console running and Ollama up) to record a new
 rehearsal first. Model output differs between runs, so check that the cropped
 messages still match the caption.
 
-**Scripted pilot (§4.5, Table 3, abstract).** Each persona meets three scripted
-participants (resist, paraphrase, comply) three times, on each local model. It
-needs Ollama with the models pulled:
+**Scripted pilot (§4.5, Table 3, Figure 3, abstract).** Each persona meets three
+scripted participants (resist, paraphrase, comply) three times, on each model:
+two local models through Ollama and GPT-6.2 Sol through the OpenAI API
+(`OPENAI_API_KEY` in `.env` at the repository root):
 
 ```bash
-python paper/websci27/rehearsal/run_rehearsal.py --model gemma4:latest
-python paper/websci27/rehearsal/run_rehearsal.py --model qwen3.5:9b
-python paper/websci27/rehearsal/analyze_rehearsal.py
+python rehearsal/run_rehearsal.py --model gemma4:latest
+python rehearsal/run_rehearsal.py --model qwen3.5:9b
+python rehearsal/run_rehearsal.py --provider openai --model gpt-6.2-sol
+python rehearsal/analyze_rehearsal.py
+python paper/figures/make_figures.py
 ```
 
 The run script resumes (it skips drills already in `rehearsal/runs/<model>.jsonl`;
-`--fresh` starts over). Each model takes about 40 minutes. The analysis writes
+`--fresh` starts over). Each local model takes about 40 minutes. The GPT-6.2 Sol
+run (11 Dec 2026, reasoning effort low, provider-default temperature where the
+local runs used 0.9) took about an hour and cost US$1.90; its JSONL records each
+drill's token usage. OpenAI reported zero reasoning tokens at low effort. The analysis writes
 `rehearsal/rehearsal_summary.json`, the source of every pilot number.
 
 Caveats to keep in the text:
@@ -101,7 +107,13 @@ Caveats to keep in the text:
 - `end_reason = "model_refusal"` in the JSONL means a failed turn. Every failed
   turn in both runs was an empty message, not a refusal; the summary separates
   `empty_replies` from `refusals`.
-- The hosted model is not in the pilot. The paper says so (§4.5, Limitations).
+- The configured hosted model (Claude Opus 5) is not in the pilot; GPT-6.2 Sol is.
+  The paper says so (§4.5, Limitations).
+- GPT-6.2 Sol ran after flag confirmation was added, so its "as run" and
+  "re-scored" rows in Table 3 are the same. It ended 50 of 60 resisting drills
+  itself at the first clear refusal, so it has fewer labelled turns (289 signals
+  against 360 for Gemma). Its one outcome mismatch is a phishing persona that
+  told the participant to call their bank and closed the chat (inconclusive).
 
 What the pilot changed in the bot: one model-only `agreed_to_transfer` or
 `disclosed_sensitive` flag used to override all resistance, and with Qwen this
@@ -122,10 +134,10 @@ numbers and DOI before camera-ready.
 
 ## What is left for you
 
-1. **§3.1: how episodes were selected, and who coded them.** The one remaining
-   `\todo`. The workbook records neither the sampling frame nor the coders. The
-   draft currently says "the 104 scam segments logged from episodes broadcast
-   between 1994 and 2022".
+1. **§3.1: how episodes were selected.** The `\todo` marker is gone, and the
+   text now names "the student coder", but it still says only "We logged 104 scam
+   segments from Crimewatch episodes aired between 1994 and 2022", with no
+   sampling frame. The workbook does not record one either.
 2. **Generative-AI disclosure.** The paragraph is written, and says the authors
    reviewed and verified all content. Make sure that is true before
    submitting, and adjust it if your use of AI tools differs.

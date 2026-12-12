@@ -9,7 +9,8 @@ the transcript cannot be analysed alongside the coded corpus.
 Two providers implement the same contract. `OllamaEngine` runs a local model
 and is the default when no API key is set, so a persona can be exercised end
 to end - prompts, schema, drill loop, debrief - before any request leaves the
-machine or costs anything. `AnthropicEngine` is what a fielded study runs on.
+machine or costs anything. `AnthropicEngine` is what a fielded study runs on; `OpenAIEngine` runs the
+same contract on OpenAI's models, for comparing hosted models.
 
 The gap between them is real and worth stating: a small local model holds a
 persona less consistently and follows the annotation schema less reliably.
@@ -441,6 +442,93 @@ class AnthropicEngine(PersonaEngine):
         return payload, False
 
 
+class OpenAIEngine(PersonaEngine):
+    """The OpenAI API path, over Chat Completions with strict structured outputs.
+
+    Both schemas already meet strict mode's rules (every property required,
+    no additional properties), so they are sent unchanged. Reasoning models
+    spend part of `max_completion_tokens` on reasoning, so the budget gets
+    headroom on top of the visible-output limit the drill asks for; only the
+    tokens actually used are billed. Every call's token usage is kept in
+    `usage_log`, so a run can be costed from what it consumed.
+    """
+
+    REASONING_HEADROOM = 8000
+
+    def __init__(self, model: str, reasoning: str = "low", api_key: str | None = None):
+        super().__init__(model)
+        try:
+            import openai
+        except ImportError as exc:
+            raise EngineError(
+                "The OpenAI provider is selected but the `openai` package is not installed."
+            ) from exc
+
+        self.reasoning = reasoning
+        self.usage_log: list[dict] = []
+        try:
+            self.client = openai.AsyncOpenAI(api_key=api_key) if api_key else openai.AsyncOpenAI()
+        except openai.OpenAIError as exc:
+            raise EngineError(
+                "The OpenAI provider is selected but no credentials were found. "
+                "Set OPENAI_API_KEY in .env, or use SCAMDRILL_PROVIDER=ollama."
+            ) from exc
+
+    @property
+    def provider(self) -> str:
+        return "openai"
+
+    async def _structured_call(self, system, messages, schema, max_tokens):
+        import openai
+
+        name = "drill_turn" if schema is TURN_SCHEMA else "debrief"
+        kwargs = {}
+        if self.reasoning and self.reasoning != "none":
+            kwargs["reasoning_effort"] = self.reasoning
+        try:
+            response = await self.client.chat.completions.create(
+                model=self.model,
+                messages=[{"role": "system", "content": system}, *messages],
+                response_format={
+                    "type": "json_schema",
+                    "json_schema": {"name": name, "schema": schema, "strict": True},
+                },
+                max_completion_tokens=max_tokens + self.REASONING_HEADROOM,
+                **kwargs,
+            )
+        except openai.AuthenticationError as exc:
+            raise EngineError(f"OpenAI rejected the credentials: {exc}") from exc
+        except openai.APIError as exc:
+            raise EngineError(f"OpenAI request failed: {exc}") from exc
+
+        usage = response.usage
+        if usage is not None:
+            prompt_details = getattr(usage, "prompt_tokens_details", None)
+            completion_details = getattr(usage, "completion_tokens_details", None)
+            self.usage_log.append(
+                {
+                    "call": name,
+                    "input": usage.prompt_tokens,
+                    "cached_input": getattr(prompt_details, "cached_tokens", 0) or 0,
+                    "output": usage.completion_tokens,
+                    "reasoning": getattr(completion_details, "reasoning_tokens", 0) or 0,
+                }
+            )
+
+        choice = response.choices[0]
+        if getattr(choice.message, "refusal", None):
+            LOGGER.warning("Model declined the request: %s", choice.message.refusal)
+            return None, True
+        if choice.finish_reason == "length":
+            LOGGER.warning("OpenAI output hit the token limit; treating the turn as failed.")
+            return None, True
+        parsed = _parse_json_object(choice.message.content or "")
+        if parsed is None:
+            LOGGER.warning("OpenAI returned unparseable output; treating as a refusal.")
+            return None, True
+        return parsed, False
+
+
 class OllamaEngine(PersonaEngine):
     """A local model over Ollama's chat API, for development and rehearsal.
 
@@ -511,6 +599,12 @@ def build_engine(config: Config) -> PersonaEngine:
             host=config.ollama_host,
             timeout=config.ollama_timeout,
             think=config.ollama_think,
+        )
+    if config.provider == "openai":
+        return OpenAIEngine(
+            model=config.openai_model,
+            reasoning=config.openai_reasoning,
+            api_key=config.openai_api_key,
         )
     return AnthropicEngine(
         model=config.model, effort=config.effort, api_key=config.anthropic_api_key

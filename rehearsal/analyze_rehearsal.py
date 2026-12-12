@@ -15,7 +15,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
+ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 
 from run_rehearsal import SCRIPTS  # noqa: E402
@@ -88,6 +88,7 @@ def summarise(rows: list[dict], library: PersonaLibrary) -> dict:
     # Signal recovery against the scripted labels.
     counts = {src: Counter() for src in SOURCES}
     by_script = {src: defaultdict(Counter) for src in SOURCES}
+    by_signal = {src: defaultdict(Counter) for src in SOURCES}
     rule_additions = labelled = 0
     # A model false positive is "carried over" when it repeats a signal an
     # earlier participant message in the same drill really expressed: the
@@ -115,6 +116,7 @@ def summarise(rows: list[dict], library: PersonaLibrary) -> dict:
                     if cell:
                         counts[src][cell] += 1
                         by_script[src][r["script"]][cell] += 1
+                        by_signal[src][k][cell] += 1
 
     outcome_ok = sum(r["outcome"] == r["expected_outcome"] for r in rows)
     replays = [replay(r) for r in rows]
@@ -161,6 +163,8 @@ def summarise(rows: list[dict], library: PersonaLibrary) -> dict:
         "signals": {src: pr(c["tp"], c["fp"], c["fn"]) for src, c in counts.items()},
         "signals_by_script": {src: {s: pr(c["tp"], c["fp"], c["fn"]) for s, c in d.items()}
                               for src, d in by_script.items()},
+        "signals_by_signal": {src: {k: pr(d[k]["tp"], d[k]["fp"], d[k]["fn"]) for k in SIGNAL_KEYS}
+                              for src, d in by_signal.items()},
         "outcome_matches_script_pct": round(100 * outcome_ok / len(rows), 1),
         "outcome_by_script": {s: dict(Counter(r["outcome"] for r in rows if r["script"] == s))
                               for s in sorted({r["script"] for r in rows})},
